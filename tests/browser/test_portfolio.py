@@ -283,6 +283,7 @@ class PortfolioBrowserChecks(unittest.TestCase):
 
     def test_hero_opens_brief_and_focuses_task(self):
         self.visit()
+        expect(self.page.locator('[data-open-brief]')).to_have_accessible_name('Обсудить проект')
         self.page.locator('[data-open-brief]').click()
         expect(self.page.locator('.contact-brief')).to_have_attribute('open', '')
         expect(self.page.locator('#brief-goal')).to_be_focused()

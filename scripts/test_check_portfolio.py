@@ -22,8 +22,8 @@ class MultipageChecks(unittest.TestCase):
             root = Path(folder)
             (root / "projects").mkdir()
             index = root / "index.html"
-            index.write_text(page('<section id="projects"><a href="./projects/case.html#overview">Case</a></section>'))
-            (root / "projects/case.html").write_text(page('<section id="overview">' + nested_content + '</section>'))
+            index.write_text(page('<section id="projects"><a href="./projects/case.html#overview">Case</a></section>'), encoding='utf-8')
+            (root / "projects/case.html").write_text(page('<section id="overview">' + nested_content + '</section>'), encoding='utf-8')
             with patch.object(check_portfolio, "DOCS", root), patch.object(check_portfolio, "INDEX", index), contextlib.redirect_stdout(io.StringIO()):
                 result = check_portfolio.main()
             return result, list(check_portfolio.errors)
@@ -90,7 +90,7 @@ class SitemapChecks(unittest.TestCase):
     def check_map(self, xml):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            (root / 'sitemap.xml').write_text(xml)
+            (root / 'sitemap.xml').write_text(xml, encoding="utf-8")
             parser = check_portfolio.SiteParser()
             parser.canonical = 'https://example.com/'
             check_portfolio.errors.clear()

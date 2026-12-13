@@ -60,3 +60,4 @@ svg { display: none !important; }
 .project-tags > * { padding: 2pt 4pt; border-color: #b6bdc8; font-size: 7pt; }
 .project-role { padding-top: 6pt; border-color: #b6bdc8; font-size: 7pt; }
 .project-access { gap: 4pt; }
+.screen-only, .sculpture, .lab-banner, .engineering, .route-links, #projects > .button { display: none !important; }

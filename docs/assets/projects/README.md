@@ -4,11 +4,11 @@ These are screenshots of the actual public `/login` pages, rendered locally from
 
 | File | Source | Source commit |
 | --- | --- | --- |
-| `testops.webp` | [TestOps Copilot](https://github.com/peetkaa63/TestOps-Copilot) | `f0550a75623408291de9033b9e17ed0d1289dbae` |
-| `warehouse.webp` | [Smart Warehouse](https://github.com/peetkaa63/smart-warehouse) | `f94721eea274ee2835d82b079bfd75f2a25edcac` |
-| `learn.webp` | [Commit to Learn](https://github.com/peetkaa63/pcbweb) | `1131d863b4cdad217886f525ca6fbe192b75d0c6` |
+| `testops.webp` | [TestOps Copilot](https://github.com/savva643/TestOps-Copilot) | `f0550a75623408291de9033b9e17ed0d1289dbae` |
+| `warehouse.webp` | [Smart Warehouse](https://github.com/savva643/smart-warehouse) | `f94721eea274ee2835d82b079bfd75f2a25edcac` |
+| `learn.webp` | [Commit to Learn](https://github.com/savva643/pcbweb) | `1131d863b4cdad217886f525ca6fbe192b75d0c6` |
 
-All three repositories are collaborative forks. Only Commit to Learn explicitly documents my Backend Developer role. Logos visible within the application screenshots are part of those interfaces; they do not imply personal client relationships or endorsements.
+Captures were made from collaborative forks. Links point to the upstream repositories. Only Commit to Learn explicitly documents my Backend Developer role. Logos visible within the application screenshots are part of those interfaces; they do not imply personal client relationships or endorsements.
 
 ## Capture notes
 

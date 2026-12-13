@@ -257,6 +257,30 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             context.close()
 
+    def test_commercial_service_to_private_telegram_draft(self):
+        self.visit('services.html')
+        formats = self.page.locator('article .button').evaluate_all(
+            "links => links.map(link => new URL(link.href).searchParams.get('format'))")
+        self.assertEqual(len(set(formats)), 12)
+        self.page.locator('#mini-apps .button').click()
+        expect(self.page.locator('#brief-type')).to_have_value('mini-apps')
+        self.assertTrue(set(formats) <= set(self.page.locator('#brief-type option').evaluate_all(
+            'items => items.map(item => item.value)')))
+        requests = []
+        self.page.on('request', lambda request: requests.append(request.url))
+        self.page.get_by_label('Личный кабинет', exact=True).check()
+        self.page.get_by_label('Уведомления', exact=True).check()
+        for key in ('design', 'auth', 'admin', 'integrations', 'payments', 'support'):
+            self.page.locator('#brief-' + key).select_option(index=1)
+        self.page.locator('#brief-extra').fill('<private-draft>')
+        message = self.page.locator('#brief-message').input_value()
+        for value in ('Telegram Mini App', 'Функции: Личный кабинет, Уведомления', 'Готов', 'По email', 'Нужна',
+                      'CRM', 'Разовая оплата', 'Регулярная', '<private-draft>'):
+            self.assertIn(value, message)
+        self.assertEqual(self.page.locator('.brief-telegram').get_attribute('href'), 'https://t.me/rove63')
+        self.assertNotIn('private-draft', self.page.evaluate('JSON.stringify([localStorage, sessionStorage, location.href])'))
+        self.assertEqual(requests, [])
+
     def test_hero_opens_brief_and_focuses_task(self):
         self.visit()
         self.page.locator('[data-open-brief]').click()
@@ -462,7 +486,7 @@ class PortfolioBrowserChecks(unittest.TestCase):
         self.page.locator('.project-media').first.click()
         expect(self.page.locator('.viewer-project')).to_have_attribute('href', self.base + 'projects/testops-copilot.html')
         self.page.locator('.viewer-next').click()
-        expect(self.page.locator('.viewer-project')).to_have_attribute('href', 'https://github.com/peetkaa63/smart-warehouse')
+        expect(self.page.locator('.viewer-project')).to_have_attribute('href', 'https://github.com/savva643/smart-warehouse')
         expect(self.page.locator('.viewer-project')).to_have_attribute('target', '_blank')
         expect(self.page.locator('.viewer-project')).to_have_attribute('rel', 'noopener noreferrer')
         self.page.locator('.viewer-next').click()

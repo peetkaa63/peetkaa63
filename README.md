@@ -1,20 +1,10 @@
-<div align="center">
+[![PEETKAA63 · Пётр · Веб-разработка, Telegram и AI](docs/assets/social-profile.png)](https://peetkaa63.github.io/peetkaa63/)
 
-# Пётр
+# PEETKAA63 · Пётр
 
-**Web apps · Telegram bots · AI automation · Digital products**
+Независимый разработчик из Москвы. Создаю сайты, веб-приложения и сервисы в Telegram. Работаю с API, автоматизацией и AI-инструментами.
 
-[**Portfolio Website**](https://peetkaa63.github.io/peetkaa63/) · [**Telegram / Contact**](https://t.me/rove63) · [**Repositories**](https://github.com/peetkaa63?tab=repositories)
-
-</div>
-
----
-
-### About me
-
-I'm a Financial University student exploring software engineering, AI-assisted development and practical digital products.
-
-I work on web applications, Telegram services and automation projects. I'm interested in turning ideas into usable products, with clear requirements, maintainable code and reliable delivery.
+[Обсудить проект](https://t.me/rove63) · [Услуги](https://peetkaa63.github.io/peetkaa63/services.html) · [Product Lab](https://peetkaa63.github.io/peetkaa63/products.html) · [Бриф](https://peetkaa63.github.io/peetkaa63/brief.html) · [Резюме](https://peetkaa63.github.io/peetkaa63/resume.html)
 
 ### Selected projects
 
@@ -22,30 +12,15 @@ I work on web applications, Telegram services and automation projects. I'm inter
 | --- | --- | --- |
 | **StudHubMeet** | Student profiles, matching and communication through a Telegram bot and Mini App | Team project; contributed to bot, API, Mini App and admin workflows. Private source code |
 | **Предложка ФУ** | Telegram bot for student submissions, moderation and scheduled channel posts | Team project; worked on moderation, publication queues and notification reliability. Private source code |
-| [TestOps Copilot](https://github.com/peetkaa63/TestOps-Copilot) | AI-assisted tooling for software testing and QA workflows | Explore the architecture, services and documentation in the repository |
-| [Smart Warehouse](https://github.com/peetkaa63/smart-warehouse) | Warehouse management platform prototype with dashboards, analytics and automation components | Collaborative / forked project |
-| [Commit to Learn](https://github.com/peetkaa63/pcbweb) | Educational web platform for students and instructors | Team project; repository README credits my backend contribution |
+| [TestOps Copilot](https://github.com/savva643/TestOps-Copilot) | AI-assisted tooling for software testing and QA workflows | Explore the architecture, services and documentation in the repository |
+| [Smart Warehouse](https://github.com/savva643/smart-warehouse) | Warehouse management platform prototype with dashboards, analytics and automation components | Collaborative / forked project |
+| [Commit to Learn](https://github.com/savva643/pcbweb) | Educational web platform for students and instructors | Team project; repository README credits my backend contribution |
 
-> Some of these repositories are collaborative forks. See each project's README for team credits and implementation details. A repository description is not a guarantee that every feature is deployed or production-ready.
+> Links to team projects point to the upstream repositories. See each project's README for team credits and implementation details. A repository description is not a guarantee that every feature is deployed or production-ready.
 
-### Currently exploring
+### Site development
 
-- Web applications and APIs
-- Telegram bots and mini apps
-- AI-powered workflows and process automation
-- Secure development, testing and CI/CD
-
-### Let's talk
-
-If you have an idea for a website, web app, Telegram bot or automation, feel free to reach out:
-
-**[Message me on Telegram →](https://t.me/rove63)**
-
----
-
-<sub>Based in Moscow · Learning, building and improving real projects.</sub>
-
-### Portfolio development
+Run `python3 -B scripts/build_studio.py` after editing shared components in `docs/index.html`, products in `scripts/build_studio.py` or the service catalogue in `scripts/services.py`. Commit the generated HTML and sitemap. Python 3.10+ is needed for generation only. Leave `approved_from_rub` unset until the owner approves a public starting price. No estimates are calculated from unapproved inputs.
 
 The public identity is **Пётр** only. Keep it consistent across pages, metadata, credits, print output and social images; do not reintroduce a surname. The static validator checks public text assets for accidental regressions.
 
@@ -65,7 +40,7 @@ The gallery links each screenshot to its case study, or to the source repository
 
 Clipboard writes are serialized across the copy controls. While an OS write is pending, the controls expose `aria-disabled` and the active control exposes `aria-busy`; keyboard focus stays in place. After success or failure, copying is available again. Editing the brief while copying still produces the existing warning to copy the updated text.
 
-The homepage leads with my name, development focus, education and selected projects. Service cards link to concrete project examples, while the about section groups technologies by backend/data, interfaces/Telegram and engineering practice. Contact copy supports project enquiries and team or job proposals without claiming availability or a response time.
+The homepage leads with development services, the brief and Product Lab. Service cards link to concrete project examples, while the about section groups technologies by backend/data, interfaces/Telegram and engineering practice. Contact copy supports project enquiries and team or job proposals without claiming availability or a response time.
 
 The first-screen “Резюме / PDF” action and the “Печать / сохранить в PDF” button in the stack section both open the browser's native print dialog. The homepage's print-only stylesheet reuses the profile, education, stack and all five project cards, and puts GitHub/Telegram URLs below the name. It removes navigation, screenshots, forms and interactive controls, and uses a white background in either theme. The browser's Print command also works without JavaScript; both buttons are then hidden. No separate copy of the CV or PDF file needs to be maintained.
 
@@ -95,7 +70,7 @@ The [TestOps Copilot case study](docs/projects/testops-copilot.html) follows the
 
 `scripts/check_portfolio.py` validates every HTML file under `docs/`, including links between pages, directory/query links, one primary heading, nonempty titles and the targets of labels and ARIA references. It also checks `docs/sitemap.xml` against the canonical URLs of all pages. The sitemap can be submitted to search engines at `https://peetkaa63.github.io/peetkaa63/sitemap.xml`. Its regression tests run with `python3 -B -m unittest discover -s scripts -p 'test_*.py'` and are included in Portfolio CI.
 
-The homepage’s primary “Написать в Telegram” action opens the direct contact in one click. The supporting “Подготовить сообщение” link opens the optional contact brief. Service links preselect the format and focus the task field while preserving entered details. The direct `#project-brief` link also opens the brief with JavaScript; without it, the same link reaches the native disclosure and contact guide. Case links can provide a default `format` query parameter with the `#project-brief` destination. Telegram cases use `bot`; TestOps uses `automation`. Only values offered by the format selector are accepted, and only an empty selector is initialized. Edits and restored fields are preserved; user-entered content is never written to the URL. Without JavaScript, these links still reach the native contact guide. Section navigation transfers keyboard focus to the destination. A theme selected when browser storage is blocked remains active when the current page is restored.
+The homepage’s primary “Обсудить проект” action opens the local brief. The Telegram link opens a direct chat. Service links preselect the format and focus the task field while preserving entered details. The direct `#project-brief` link also opens the brief with JavaScript; without it, the same link reaches the native disclosure and contact guide. Case links can provide a default `format` query parameter with the `#project-brief` destination. Telegram cases use `bot`; TestOps uses `automation`. Only values offered by the format selector are accepted, and only an empty selector is initialized. Edits and restored fields are preserved; user-entered content is never written to the URL. Without JavaScript, these links still reach the native contact guide. Section navigation transfers keyboard focus to the destination. A theme selected when browser storage is blocked remains active when the current page is restored.
 
 Browser checks discover every HTML page under `docs/` and check them at 320, 390, 760 and 1440 pixels in both themes. They also cover short/landscape screens, keyboard navigation, the gallery, brief generation, clipboard races/fallback, blocked storage, restored pages, case navigation, privacy and the no-JavaScript version. axe-core checks WCAG 2 A/AA, 2.1 AA, 2.2 AA and best-practice rules in both themes, with the brief and gallery open as well. To run them locally:
 

@@ -25,12 +25,13 @@
   <link rel="stylesheet" href="../assets/themes.css">
   <script src="../assets/main.js" defer></script>
   <title>Commit to Learn — backend-разбор · Пётр</title>
+  <link rel="stylesheet" href="../assets/studio.css" media="screen">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../index.html#top" aria-label="Пётр — главная страница"><span class="brand-mark" aria-hidden="true">p<span>.</span></span><span class="brand-name">peetkaa63<span>IT-разработчик</span></span></a>
+      <a class="brand" href="../index.html#top" aria-label="Пётр — главная страница"><span class="monogram" aria-hidden="true"></span><span class="wordmark">PEETKAA<span>63</span></span></a>
       <nav class="desktop-nav" aria-label="Разделы кейса"><a href="#architecture">Путь запроса</a><a href="#data">Данные</a><a href="#sources">Исходники</a></nav>
       <a class="header-contact" href="https://t.me/rove63" target="_blank" rel="noopener noreferrer">На связи <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="sr-only"> в Telegram, новая вкладка</span></a>
       <button class="theme-toggle" type="button" aria-label="Включить светлую тему" title="Включить светлую тему" hidden>
@@ -62,10 +63,10 @@
   courseValidators.create,
   courseController.createCourse
 );</code></pre>
-          <a href="https://github.com/peetkaa63/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/routes/courses.js#L86" target="_blank" rel="noopener noreferrer">Посмотреть этот маршрут в коде<span class="sr-only">, новая вкладка</span></a>
+          <a href="https://github.com/savva643/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/routes/courses.js#L86" target="_blank" rel="noopener noreferrer">Посмотреть этот маршрут в коде<span class="sr-only">, новая вкладка</span></a>
         </div>
       </div>
-      <dl class="case-facts"><div><dt>Моя роль в README</dt><dd>Backend Developer</dd></div><div><dt>Формат</dt><dd>Командный проект · fork</dd></div><div><dt>Фокус разбора</dt><dd>API, доступ и данные</dd></div></dl>
+      <dl class="case-facts"><div><dt>Моя роль в README</dt><dd>Backend Developer</dd></div><div><dt>Формат</dt><dd>Командный проект</dd></div><div><dt>Фокус разбора</dt><dd>API, доступ и данные</dd></div></dl>
       <div class="case-context reveal">
         <div><p class="section-kicker">01 / Контекст</p><h2 class="section-title">Один продукт.<br>Две роли.</h2><p>Преподаватель создаёт курс и задания. Студент записывается на курс и отправляет работу. Сервер связывает эти действия с пользователем и проверяет доступ.</p><p class="case-attribution">Моя роль Backend Developer указана в README команды «Сваровски». Ниже — технический разбор проверенной версии командного репозитория.</p></div>
         <figure class="case-screen"><a href="../assets/projects/learn.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть оригинал скриншота Commit to Learn, новая вкладка"><img src="../assets/projects/learn.webp" alt="Общедоступный экран входа Commit to Learn с пустой формой" width="1440" height="1000" loading="lazy" decoding="async"></a><figcaption>Экран входа · локальный запуск командного проекта</figcaption></figure>
@@ -91,19 +92,19 @@
         <div class="reveal"><dt><code>CourseEnrollment</code><span>Запись на курс</span></dt><dd>Связывает студента с курсом. Для пары «студент — курс» в схеме задано ограничение уникальности.</dd></div>
         <div class="reveal"><dt><code>Assignment</code><span>Задание</span></dt><dd>Связано с курсом, содержит описание, срок сдачи и максимальный балл. Объединяет отправленные работы.</dd></div>
         <div class="reveal"><dt><code>Submission</code><span>Работа студента</span></dt><dd>Связана со студентом и заданием. Хранит ссылку на файл и статус; может иметь оценку, комментарии и версии.</dd></div>
-        <div class="entity-source reveal"><dt>Связи в коде<span>Источник модели</span></dt><dd><p>Полная схема содержит и другие сущности: материалы, оценки, тесты и группы.</p><a href="https://github.com/peetkaa63/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/prisma/schema.prisma" target="_blank" rel="noopener noreferrer">Открыть Prisma-схему<span class="sr-only">, новая вкладка</span></a></dd></div>
+        <div class="entity-source reveal"><dt>Связи в коде<span>Источник модели</span></dt><dd><p>Полная схема содержит и другие сущности: материалы, оценки, тесты и группы.</p><a href="https://github.com/savva643/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/prisma/schema.prisma" target="_blank" rel="noopener noreferrer">Открыть Prisma-схему<span class="sr-only">, новая вкладка</span></a></dd></div>
       </dl>
     </section>
 
     <section class="case-section container" id="sources" aria-labelledby="sources-title">
       <div class="section-heading reveal"><div><p class="section-kicker">04 / Исходники и команда</p><h2 class="section-title" id="sources-title">Разбор, который<br>можно проверить.</h2></div><p class="section-intro">Ссылки закреплены на версии <code>1131d86</code>. Технические описания относятся к исходникам этой версии; работа развёрнутого приложения здесь не оценивается.</p></div>
       <div class="source-grid">
-        <a class="source-card reveal" href="https://github.com/peetkaa63/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/README.md" target="_blank" rel="noopener noreferrer"><span>01 / Команда и роль</span><h3>README проекта</h3><p>Пётр — Backend Developer. Савва Бартеньев — Full Stack Developer. Дарья Петрова — Frontend Developer.</p><span class="source-action">Открыть на GitHub<span class="sr-only">, новая вкладка</span></span></a>
-        <a class="source-card reveal" href="https://github.com/peetkaa63/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/routes/courses.js" target="_blank" rel="noopener noreferrer"><span>02 / Контракт API</span><h3>Маршруты курса</h3><p>Методы и пути запросов, проверка роли, валидаторы и подключение контроллера.</p><span class="source-action">Открыть на GitHub<span class="sr-only">, новая вкладка</span></span></a>
-        <a class="source-card reveal" href="https://github.com/peetkaa63/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/controllers/courseController.js" target="_blank" rel="noopener noreferrer"><span>03 / Логика обработки</span><h3>Контроллер курса</h3><p>Валидация, проверки доступа, обращения к репозиторию и формирование HTTP-ответа.</p><span class="source-action">Открыть на GitHub<span class="sr-only">, новая вкладка</span></span></a>
-        <a class="source-card reveal" href="https://github.com/peetkaa63/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/repositories/baseRepository.js" target="_blank" rel="noopener noreferrer"><span>04 / Работа с данными</span><h3>Базовый репозиторий</h3><p>Общие операции с моделями Prisma, используемые репозиториями проекта.</p><span class="source-action">Открыть на GitHub<span class="sr-only">, новая вкладка</span></span></a>
+        <a class="source-card reveal" href="https://github.com/savva643/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/README.md" target="_blank" rel="noopener noreferrer"><span>01 / Команда и роль</span><h3>README проекта</h3><p>Пётр — Backend Developer. Савва Бартеньев — Full Stack Developer. Дарья Петрова — Frontend Developer.</p><span class="source-action">Открыть на GitHub<span class="sr-only">, новая вкладка</span></span></a>
+        <a class="source-card reveal" href="https://github.com/savva643/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/routes/courses.js" target="_blank" rel="noopener noreferrer"><span>02 / Контракт API</span><h3>Маршруты курса</h3><p>Методы и пути запросов, проверка роли, валидаторы и подключение контроллера.</p><span class="source-action">Открыть на GitHub<span class="sr-only">, новая вкладка</span></span></a>
+        <a class="source-card reveal" href="https://github.com/savva643/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/controllers/courseController.js" target="_blank" rel="noopener noreferrer"><span>03 / Логика обработки</span><h3>Контроллер курса</h3><p>Валидация, проверки доступа, обращения к репозиторию и формирование HTTP-ответа.</p><span class="source-action">Открыть на GitHub<span class="sr-only">, новая вкладка</span></span></a>
+        <a class="source-card reveal" href="https://github.com/savva643/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/repositories/baseRepository.js" target="_blank" rel="noopener noreferrer"><span>04 / Работа с данными</span><h3>Базовый репозиторий</h3><p>Общие операции с моделями Prisma, используемые репозиториями проекта.</p><span class="source-action">Открыть на GitHub<span class="sr-only">, новая вкладка</span></span></a>
       </div>
-      <div class="case-contact reveal"><div><h2>Есть похожая задача?</h2><p>Расскажите о своём веб-приложении или API. Обсудим, с чего начать.</p></div><a class="button button-primary" href="https://t.me/rove63" target="_blank" rel="noopener noreferrer">Написать в Telegram<span class="sr-only">, новая вкладка</span></a></div>
+      <div class="case-contact reveal"><div><h2>Есть похожая задача?</h2><a class="text-link" href="../services.html#api">Условия разработки →</a><p>Расскажите о своём веб-приложении или API. Обсудим, с чего начать.</p></div><a class="button button-primary" href="https://t.me/rove63" target="_blank" rel="noopener noreferrer">Написать в Telegram<span class="sr-only">, новая вкладка</span></a></div>
       <nav class="case-related" aria-label="Другой разбор проекта"><a href="./testops-copilot.html"><span class="case-related-label">Следующий проект / AI &amp; QA</span><strong>TestOps Copilot <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></strong><span>FastAPI, фоновая генерация и результаты задач</span></a></nav>
       <a class="case-return" href="../index.html#projects">Вернуться ко всем проектам</a>
     </section>

@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://peetkaa63.github.io/peetkaa63/about.html</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/brief.html</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/contacts.html</loc></url>
   <url><loc>https://peetkaa63.github.io/peetkaa63/</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/notes.html</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/products.html</loc></url>
   <url><loc>https://peetkaa63.github.io/peetkaa63/projects/commit-to-learn.html</loc></url>
-  <url><loc>https://peetkaa63.github.io/peetkaa63/projects/testops-copilot.html</loc></url>
-  <url><loc>https://peetkaa63.github.io/peetkaa63/projects/studhubmeet.html</loc></url>
   <url><loc>https://peetkaa63.github.io/peetkaa63/projects/predlozhka-fu.html</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/projects/studhubmeet.html</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/projects/testops-copilot.html</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/projects.html</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/resume.html</loc></url>
+  <url><loc>https://peetkaa63.github.io/peetkaa63/services.html</loc></url>
 </urlset>

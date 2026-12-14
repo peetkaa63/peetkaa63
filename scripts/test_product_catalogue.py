@@ -1,7 +1,7 @@
 """Keep the published Product Lab in sync with its source catalogue."""
 import unittest
 
-from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, lab, product_visual
+from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page
 from services import SERVICES
 
 
@@ -44,6 +44,16 @@ class ProductCatalogueTest(unittest.TestCase):
             selector = page.split('id="brief-example"', 1)[1].split("</select>", 1)[0]
             for slug, name, *_ in PRODUCTS:
                 self.assertIn(f'<option value="{slug}">{name}</option>', selector)
+
+    def test_case_pages_match_generator_and_link_back(self):
+        self.assertEqual(set(PRODUCT_CASES), {row[0] for row in PRODUCTS})
+        for row in PRODUCTS:
+            slug, name, _, _, scenario, *_ = row
+            html = (DOCS / f"product-{slug}.html").read_text(encoding="utf-8")
+            self.assertEqual(html, render_page(f"product-{slug}", name, scenario, product_case(row)))
+            self.assertIn(f'href="./products.html#{slug}"', html)
+            self.assertIn(f'&amp;example={slug}#project-brief', html)
+            self.assertIn(f'href="./product-{slug}.html"', lab())
 
     def test_product_ids_and_service_links(self):
         ids = [row[0] for row in PRODUCTS]

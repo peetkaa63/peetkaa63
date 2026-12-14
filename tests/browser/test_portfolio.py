@@ -322,6 +322,21 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             no_js.close()
 
+    def test_product_case_routes_and_context(self):
+        self.page.set_viewport_size({'width': 390, 'height': 850})
+        for slug in ('vexlo', 'zadly', 'support', 'chistivo', 'tender-hunter', 'studhub-editor'):
+            with self.subTest(slug=slug):
+                self.visit('products.html')
+                self.page.locator(f'#{slug} .lab-case-link').click()
+                expect(self.page).to_have_url(self.base + f'product-{slug}.html')
+                expect(self.page.locator('h1')).to_be_visible()
+                expect(self.page.locator('.product-detail-grid .lab-flow li')).to_have_count(4)
+                expect(self.page.locator('.product-related li')).to_have_count(5)
+                expect(self.page.locator('.product-limits')).to_be_visible()
+                self.assert_no_overflow()
+                self.page.locator('.product-context .button').click()
+                expect(self.page.locator('#brief-example')).to_have_value(slug)
+
     def test_product_brief_context_and_private_progress(self):
         self.page.set_viewport_size({'width': 390, 'height': 850})
         self.visit('products.html')

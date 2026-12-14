@@ -16,7 +16,7 @@ def fragment(start, end):
     return HOME[first:HOME.index(end, first)]
 
 
-def page(slug, title, description, body, *, gallery=False):
+def render_page(slug, title, description, body, *, gallery=False):
     header = HOME[:HOME.index('<main')]
     header = header.replace('href="#top"', 'href="./index.html"').replace("в начало", "главная")
     for section in ("services", "projects", "about", "contact"):
@@ -44,7 +44,12 @@ def page(slug, title, description, body, *, gallery=False):
 </body>
 </html>
 """
-    (DOCS / f"{slug}.html").write_text("\n".join(line.rstrip() for line in html.splitlines()) + "\n", encoding="utf-8")
+    return "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
+
+
+def page(slug, title, description, body, *, gallery=False):
+    (DOCS / f"{slug}.html").write_text(
+        render_page(slug, title, description, body, gallery=gallery), encoding="utf-8")
 
 
 EXAMPLES = {
@@ -132,6 +137,58 @@ def product_visual(slug):
             f'fill="none" stroke-width="1.5">{glyph}</svg></div>')
 
 
+PRODUCT_CASES = {
+    "vexlo": ("От каталога к заявке",
+        "Каталог и обработка обращений связывают публичный интерфейс с рабочим пространством менеджера. Клиенту не нужно создавать аккаунт только ради заявки.",
+        "Публичная витрина → форма заявки → серверная обработка → панель менеджера.",
+        "Доступность внешних уведомлений и рабочего стенда проверяется отдельно. Публичная демонстрация не подтверждена."),
+    "zadly": ("Работа с учебными материалами",
+        "Вопросы по документам и продолжение диалога собраны в одном сценарии. Консультация специалиста — отдельный маршрут, а не обещание, что AI решит любую задачу.",
+        "Telegram → обработка материалов и контекст диалога → ответ; отдельная ветка для заявки на консультацию.",
+        "Качество ответов зависит от материалов и модели. Точность AI и доступность публичного бота здесь не подтверждаются."),
+    "support": ("От обращения до ответа",
+        "Пользователь выбирает сервис, оператор работает с темой обращения. Разделение пользовательских ответов и внутренних заметок важно для конфиденциальности.",
+        "Личный диалог → тема оператора → ответ пользователю → закрытие обращения.",
+        "Закрытый пилот. Внутренние диалоги, данные пользователей и рабочие адреса не публикуются."),
+    "chistivo": ("От заказа до приёмки",
+        "Клиент оформляет уборку, диспетчер назначает исполнителя, исполнитель отмечает ход работ. Диспетчерский интерфейс отделён от клиентского сценария.",
+        "Telegram / Mini App → серверная логика и PostgreSQL → кабинеты диспетчера и исполнителя.",
+        "Оплата, возвраты и выплаты подтверждаются вручную. Сценарий описан по документации MVP, без утверждения о текущей доступности сервиса."),
+    "tender-hunter": ("Поиск и отбор закупок",
+        "Пользователь уточняет профиль и фильтры, изучает карточки и документы, сохраняет подходящие закупки. Это инструмент командной разработки, а не гарантия выигрыша тендера.",
+        "React / TypeScript → FastAPI → PostgreSQL; Celery и Redis обслуживают фоновые задачи.",
+        "Набор данных зависит от подключённых источников. Внешний AI-анализ и Telegram-рассылки не заявлены как готовые функции."),
+    "studhub-editor": ("Редакционный цикл",
+        "Материал проходит согласование, очередь и проверку доставки. Одобрение редактором не равнозначно фактической публикации.",
+        "Подготовка карточек → модуль согласования → публикация → проверка подтверждения доставки.",
+        "Внутренний инструмент редакции. Приватные рабочие данные, доступы и служебные адреса не раскрываются."),
+}
+
+
+def product_case(row):
+    slug, name, status, audience, scenario, architecture, service = row
+    headline, context, pipeline, limitation = PRODUCT_CASES[slug]
+    fmt = "bot" if service == "telegram" else service
+    steps = "".join(f'<li><span aria-hidden="true">{i:02}</span>{escape(step)}</li>'
+                    for i, step in enumerate(PRODUCT_FLOWS[slug], 1))
+    related = "".join(f'<li><a href="./product-{escape(other_slug, quote=True)}.html">{escape(other_name)} ↗</a></li>'
+                      for other_slug, other_name, *_ in PRODUCTS if other_slug != slug)
+    return f"""<div class="product-case">
+      <nav class="route-links product-back" aria-label="Навигация по кейсу"><a href="./products.html#{escape(slug, quote=True)}">← Product Lab</a><a href="./services.html#{service}">Направление разработки ↗</a></nav>
+      <section class="tile lab-card product-case-hero" id="{escape(slug, quote=True)}" aria-labelledby="product-context-title">
+        <div class="product-context"><p class="eyebrow">{escape(status)}</p><h2 id="product-context-title">{escape(headline)}</h2><p>{escape(context)}</p><p><strong>Для кого.</strong> {escape(audience)}</p><div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Обсудить похожий проект →</a></div></div>
+        <div>{product_visual(slug)}<p class="product-art-note">Концептуальная иллюстрация, не скриншот.</p></div>
+      </section>
+      <div class="tiles product-detail-grid">
+        <section class="tile product-detail"><p class="eyebrow">01 / Сценарий</p><h2>Как работает продукт</h2><p>{escape(scenario)}</p><div class="lab-flow"><ol role="list">{steps}</ol></div></section>
+        <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>{escape(architecture)}</p><div class="product-pipeline"><p>{escape(pipeline)}</p></div></section>
+        <section class="tile product-detail product-limits"><p class="eyebrow">03 / Границы кейса</p><h2>Что важно знать</h2><p>{escape(limitation)}</p><p>Описание основано на проектной документации. Реальные пользовательские данные и закрытый код не публикуются.</p></section>
+      </div>
+      <section class="tile product-next"><div><p class="eyebrow">Обсудим вашу задачу</p><h2>Нужен похожий сервис?</h2><p>Бриф поможет описать требования. Стоимость и сроки определяются после уточнения объёма.</p></div><div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Подготовить бриф →</a><a href="{TELEGRAM}">Написать в Telegram ↗</a></div></section>
+      <nav class="product-related" aria-label="Другие продукты"><h2>Другие продукты</h2><ul class="route-links" role="list">{related}</ul></nav>
+    </div>"""
+
+
 def lab():
     links = "\n".join(f'<a href="#{escape(slug, quote=True)}">{escape(name)}</a>'
                       for slug, name, *_ in PRODUCTS)
@@ -148,7 +205,7 @@ def lab():
       <p>{escape(scenario)}</p>
       <div class="lab-flow"><h3>Как это работает</h3><ol role="list">{steps}</ol><p>Схема сценария, не скриншот интерфейса.</p></div>
       <details class="lab-tech"><summary>Архитектура и технологии</summary><p>{escape(architecture)}</p></details>
-      <div class="route-links lab-actions"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Обсудить похожий проект <span aria-hidden="true">→</span><span class="sr-only"> — {escape(name)}</span></a><a href="./services.html#{service}">Услуги<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="{TELEGRAM}">Запросить показ<span class="sr-only"> — {escape(name)}</span> ↗</a></div>
+      <div class="route-links lab-actions"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Обсудить похожий проект <span aria-hidden="true">→</span><span class="sr-only"> — {escape(name)}</span></a><a class="lab-case-link" href="./product-{escape(slug, quote=True)}.html">Разбор продукта<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="./services.html#{service}">Услуги<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="{TELEGRAM}">Запросить показ<span class="sr-only"> — {escape(name)}</span> ↗</a></div>
     </article>""")
     return directory + '<div class="tiles lab-grid">' + "\n".join(cards) + "</div>"
 
@@ -158,6 +215,9 @@ def build():
          "От разработки сайта на заказ до автоматизации бизнеса. Выберите задачу, посмотрите пример и соберите бриф для оценки.", service_catalogue())
     page("products", "Product Lab",
          "Собственные и командные продукты, MVP и внутренние инструменты. Описания показывают реализованные сценарии по документации, а не гарантируют доступность публичной версии. Возможность показа обсуждается лично.", lab())
+    for row in PRODUCTS:
+        slug, name, _, _, scenario, *_ = row
+        page(f"product-{slug}", name, scenario, product_case(row))
     projects = fragment('<section class="section container" id="projects"', '<section class="section container" id="about"')
     projects = projects.replace('<a class="button button-secondary" href="./projects.html">Каталог проектов →</a>',
                                 '<a class="button button-primary" href="./brief.html">Обсудить похожий проект →</a>')

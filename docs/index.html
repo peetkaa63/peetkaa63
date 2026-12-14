@@ -354,9 +354,13 @@ next();</code></pre>
               <fieldset class="brief-fieldset" aria-describedby="brief-privacy">
                 <legend>Коротко о вашей задаче</legend>
                 <p class="brief-help" id="brief-privacy">Все поля необязательны. Данные остаются на этой странице. Готовое сообщение вы копируете и отправляете в Telegram самостоятельно.</p>
+                <div class="brief-overview"><p id="brief-progress" class="brief-progress">Пока без деталей</p><a href="#brief-message">К черновику ↓</a></div>
                 <div class="brief-fields">
                   <div class="brief-field brief-field-wide"><label for="brief-type">Формат проекта</label>
                     <select id="brief-type" data-brief-label="Формат" autocomplete="off"><option value="">Пока не определился</option><option value="web">Сайт / веб-приложение</option><option value="bot">Telegram-бот / интеграция</option><option value="automation">Автоматизация / AI</option><option value="landing">Лендинг</option><option value="corporate">Корпоративный сайт</option><option value="max">MAX-бот</option><option value="mini-apps">Telegram Mini App</option><option value="api">Backend и REST API</option><option value="ai">AI-ассистент</option><option value="integrations">Интеграции</option><option value="mvp">MVP</option><option value="upgrade">Доработка проекта</option></select>
+                  </div>
+                  <div class="brief-field brief-field-wide"><label for="brief-example">Пример похожего проекта (необязательно)</label>
+                    <select id="brief-example" data-brief-label="Пример проекта" autocomplete="off"><option value="">Не выбран</option><option value="vexlo">Vexlo</option><option value="zadly">Zadly</option><option value="support">StudHubSupport</option><option value="chistivo">Чистиво</option><option value="tender-hunter">Tender Hunter</option><option value="studhub-editor">StudHub · редакция</option></select>
                   </div>
                   <div class="brief-field brief-field-wide"><label for="brief-goal">Что хотите создать или улучшить?</label><textarea id="brief-goal" data-brief-label="Задача" rows="3" maxlength="800" autocomplete="off" placeholder="Какую задачу нужно решить?"></textarea></div>
                   <div class="brief-field brief-field-wide"><label for="brief-audience">Для кого это решение?</label><input id="brief-audience" data-brief-label="Для кого" type="text" maxlength="180" autocomplete="off" placeholder="Например, для команды или посетителей сайта"></div>

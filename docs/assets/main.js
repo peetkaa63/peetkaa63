@@ -204,6 +204,7 @@
     const fields = [...briefBuilder.querySelectorAll('[data-brief-label]')];
     const briefDetails = briefBuilder.closest('details');
     const emptyTemplate = briefCopy.dataset.copy;
+    const briefProgress = document.getElementById('brief-progress');
     const feedback = document.getElementById(briefCopy.dataset.feedback);
     const updateBrief = () => {
       const lines = fields.flatMap((field) => {
@@ -220,6 +221,8 @@
       const message = lines.length
         ? `Здравствуйте, Пётр! Хочу обсудить проект.\n\n${lines.join('\n')}`
         : emptyTemplate;
+      if (briefProgress) briefProgress.textContent = lines.length
+        ? `Заполнено полей: ${lines.length} из ${fields.length}` : 'Пока без деталей';
       briefMessage.value = message;
       briefCopy.dataset.copy = message;
       if (feedback) feedback.textContent = '';
@@ -227,10 +230,17 @@
     briefBuilder.addEventListener('input', updateBrief);
     briefBuilder.addEventListener('change', updateBrief);
     // Case links provide a default format; entered/restored values stay intact.
-    const incomingFormat = new URLSearchParams(window.location.search).get('format');
-    if (window.location.hash === '#project-brief' && !briefType.value && incomingFormat &&
-        [...briefType.options].some((option) => option.value === incomingFormat)) {
-      briefType.value = incomingFormat;
+    const incoming = new URLSearchParams(window.location.search);
+    const applyDefault = (select, key) => {
+      const values = incoming.getAll(key);
+      if (!select || select.value || values.length !== 1 || !values[0]) return;
+      if ([...select.options].some((option) => option.value === values[0])) {
+        select.value = values[0];
+      }
+    };
+    if (window.location.hash === '#project-brief') {
+      applyDefault(briefType, 'format');
+      applyDefault(document.getElementById('brief-example'), 'example');
     }
     // Browsers may restore form values after deferred scripts have initialized.
     window.addEventListener('pageshow', updateBrief);

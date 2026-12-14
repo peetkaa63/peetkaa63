@@ -322,6 +322,42 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             no_js.close()
 
+    def test_product_brief_context_and_private_progress(self):
+        self.page.set_viewport_size({'width': 390, 'height': 850})
+        self.visit('products.html')
+        self.page.locator('#chistivo .lab-actions .button').click()
+        expect(self.page.locator('#brief-type')).to_have_value('mini-apps')
+        expect(self.page.locator('#brief-example')).to_have_value('chistivo')
+        expect(self.page.locator('#brief-progress')).to_contain_text('Заполнено полей: 2 из')
+        requests = []
+        self.page.on('request', lambda request: requests.append(request.url))
+        self.page.locator('#brief-goal').fill('Локальный черновик')
+        expect(self.page.locator('#brief-progress')).to_contain_text('Заполнено полей: 3 из')
+        self.assertIn('Пример проекта: Чистиво', self.page.locator('#brief-message').input_value())
+        self.page.locator('.brief-overview a').click()
+        expect(self.page.locator('#brief-message')).to_be_focused()
+        self.page.locator('#brief-example').select_option('')
+        expect(self.page.locator('#brief-progress')).to_contain_text('Заполнено полей: 2 из')
+        self.assertNotIn('Пример проекта:', self.page.locator('#brief-message').input_value())
+        self.assertNotIn('Локальный черновик', self.page.evaluate('JSON.stringify([localStorage, sessionStorage, location.href])'))
+        self.assertEqual(self.page.locator('.brief-telegram').get_attribute('href'), 'https://t.me/rove63')
+        self.assertEqual(requests, [])
+        self.assert_no_overflow()
+
+    def test_product_brief_context_rejects_unknown_and_duplicate_values(self):
+        for query in ('?example=unknown#project-brief',
+                      '?example=%3Cscript%3E#project-brief',
+                      '?example=chistivo&example=zadly#project-brief',
+                      '?example=chistivo'):
+            with self.subTest(query=query):
+                self.visit('brief.html' + query)
+                expect(self.page.locator('#brief-example')).to_have_value('')
+        self.visit('brief.html?example=chistivo#project-brief')
+        self.page.locator('#brief-example').select_option('zadly')
+        self.page.evaluate('window.dispatchEvent(new PageTransitionEvent("pageshow", {persisted: true}))')
+        expect(self.page.locator('#brief-example')).to_have_value('zadly')
+        self.assertIn('Пример проекта: Zadly', self.page.locator('#brief-message').input_value())
+
     def test_commercial_service_to_private_telegram_draft(self):
         self.visit('services.html')
         formats = self.page.locator('article .button').evaluate_all(

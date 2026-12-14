@@ -38,6 +38,13 @@ class ProductCatalogueTest(unittest.TestCase):
             self.assertEqual(page.split("<main", 1)[0].count(
                 f'href="./{slug}.html" aria-current="page"'), count)
 
+    def test_brief_examples_match_product_catalogue(self):
+        for path in ("index.html", "brief.html"):
+            page = (DOCS / path).read_text(encoding="utf-8")
+            selector = page.split('id="brief-example"', 1)[1].split("</select>", 1)[0]
+            for slug, name, *_ in PRODUCTS:
+                self.assertIn(f'<option value="{slug}">{name}</option>', selector)
+
     def test_product_ids_and_service_links(self):
         ids = [row[0] for row in PRODUCTS]
         self.assertEqual(len(ids), len(set(ids)))

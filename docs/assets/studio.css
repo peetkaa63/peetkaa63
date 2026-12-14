@@ -228,3 +228,14 @@
   .lab-showcase-grid { grid-template-columns: minmax(0,1fr); }
   .lab-showcase-link { min-height: 100px; }
 }
+
+/* Private brief: clearer progress and a direct route to the live draft. */
+.brief-overview { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.brief-overview .brief-progress { color: var(--text); font-size: 13px; font-weight: 700; margin: 0; }
+.brief-overview a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-hover); font-size: 13px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.brief-overview + .brief-fields { margin-top: 16px; }
+.brief-preview textarea { scroll-margin-block: 100px 20px; }
+.feature-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.feature-options label { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 13px; }
+.feature-options label:has(input:checked) { border-color: var(--accent-hover); background: var(--surface-raised); }
+.feature-options label:focus-within { outline: 2px solid var(--accent-hover); outline-offset: 2px; }

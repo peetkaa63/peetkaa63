@@ -148,7 +148,7 @@ def lab():
       <p>{escape(scenario)}</p>
       <div class="lab-flow"><h3>Как это работает</h3><ol role="list">{steps}</ol><p>Схема сценария, не скриншот интерфейса.</p></div>
       <details class="lab-tech"><summary>Архитектура и технологии</summary><p>{escape(architecture)}</p></details>
-      <div class="route-links lab-actions"><a class="button button-primary" href="./brief.html?format={fmt}#project-brief">Обсудить похожий проект <span aria-hidden="true">→</span><span class="sr-only"> — {escape(name)}</span></a><a href="./services.html#{service}">Услуги<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="{TELEGRAM}">Запросить показ<span class="sr-only"> — {escape(name)}</span> ↗</a></div>
+      <div class="route-links lab-actions"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Обсудить похожий проект <span aria-hidden="true">→</span><span class="sr-only"> — {escape(name)}</span></a><a href="./services.html#{service}">Услуги<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="{TELEGRAM}">Запросить показ<span class="sr-only"> — {escape(name)}</span> ↗</a></div>
     </article>""")
     return directory + '<div class="tiles lab-grid">' + "\n".join(cards) + "</div>"
 

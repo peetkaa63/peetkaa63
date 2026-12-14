@@ -257,6 +257,28 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             context.close()
 
+    def test_product_lab_scenarios_and_brief(self):
+        self.page.set_viewport_size({'width': 320, 'height': 850})
+        self.visit('products.html')
+        expect(self.page.locator('.lab-card')).to_have_count(6)
+        for card in self.page.locator('.lab-card').all():
+            expect(card.locator('.lab-flow li')).to_have_count(4)
+            expect(card.locator('.lab-flow')).to_contain_text('не скриншот')
+        self.assert_no_overflow()
+        self.page.locator('#chistivo .lab-tech summary').click()
+        expect(self.page.locator('#chistivo .lab-tech p')).to_be_visible()
+        self.page.locator('#chistivo .lab-actions .button').click()
+        expect(self.page.locator('#brief-type')).to_have_value('mini-apps')
+        no_js = self.browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
+        try:
+            page = no_js.new_page()
+            page.goto(self.base + 'products.html')
+            expect(page.locator('#tender-hunter .lab-flow li')).to_have_count(4)
+            page.locator('#tender-hunter .lab-tech summary').click()
+            expect(page.locator('#tender-hunter .lab-tech p')).to_be_visible()
+        finally:
+            no_js.close()
+
     def test_commercial_service_to_private_telegram_draft(self):
         self.visit('services.html')
         formats = self.page.locator('article .button').evaluate_all(

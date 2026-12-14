@@ -103,17 +103,34 @@ PRODUCTS = [
 ]
 
 
+PRODUCT_FLOWS = {
+    "vexlo": ("Каталог услуг", "Выбор услуги", "Заявка", "Обработка менеджером"),
+    "zadly": ("Документ или вопрос", "Диалог с AI", "Уточнение", "Запрос консультации"),
+    "support": ("Выбор сервиса", "Обращение", "Ответ оператора", "Закрытие темы"),
+    "chistivo": ("Параметры уборки", "Заявка", "Назначение", "Проверка результата"),
+    "tender-hunter": ("Поиск закупок", "Фильтрация", "Документы", "Избранное"),
+    "studhub-editor": ("Карточка поста", "Согласование", "Очередь", "Подтверждение доставки"),
+}
+
+
 def lab():
     links = "\n".join(f'<a href="#{escape(slug, quote=True)}">{escape(name)}</a>'
                       for slug, name, *_ in PRODUCTS)
     directory = '<nav class="route-links directory" aria-label="Продукты">' + links + '</nav>'
-    return directory + '<div class="tiles">' + "\n".join(
-        f"""<article class="tile" id="{slug}">
-      <p class="eyebrow">{status}</p><h2>{name}</h2><p><strong>{audience}</strong></p>
-      <p>{scenario}</p><p><strong>Архитектура.</strong> {architecture}</p>
-      <div class="route-links"><a href="./services.html#{service}">Похожая разработка →</a><a href="{TELEGRAM}">Запросить показ ↗</a></div>
-    </article>""" for slug, name, status, audience, scenario, architecture, service in PRODUCTS
-    ) + "</div>"
+    cards = []
+    for number, (slug, name, status, audience, scenario, architecture, service) in enumerate(PRODUCTS, 1):
+        steps = "".join(f'<li><span aria-hidden="true">{i:02}</span>{escape(step)}</li>'
+                        for i, step in enumerate(PRODUCT_FLOWS[slug], 1))
+        fmt = "bot" if service == "telegram" else service
+        cards.append(f"""<article class="tile lab-card" id="{escape(slug, quote=True)}">
+      <div class="lab-card-head"><p class="eyebrow">{escape(status)}</p><span class="lab-index" aria-hidden="true">{number:02}</span></div>
+      <h2>{escape(name)}</h2><p class="lab-audience">{escape(audience)}</p>
+      <p>{escape(scenario)}</p>
+      <div class="lab-flow"><h3>Как это работает</h3><ol>{steps}</ol><p>Схема сценария, не скриншот интерфейса.</p></div>
+      <details class="lab-tech"><summary>Архитектура и технологии</summary><p>{escape(architecture)}</p></details>
+      <div class="route-links lab-actions"><a class="button button-primary" href="./brief.html?format={fmt}#project-brief">Обсудить похожий проект <span aria-hidden="true">→</span><span class="sr-only"> — {escape(name)}</span></a><a href="./services.html#{service}">Услуги<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="{TELEGRAM}">Запросить показ<span class="sr-only"> — {escape(name)}</span> ↗</a></div>
+    </article>""")
+    return directory + '<div class="tiles lab-grid">' + "\n".join(cards) + "</div>"
 
 
 def build():

@@ -117,3 +117,29 @@
   .directory { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
   .directory a { display: flex; align-items: center; font-size: 12px; line-height: 1.4; padding: 10px; min-height: 48px; }
 }
+
+
+/* Product Lab: real scenario diagrams, not simulated application screens. */
+.lab-grid { align-items: stretch; gap: clamp(14px, 2vw, 24px); }
+.lab-card { display: flex; flex-direction: column; min-width: 0; gap: 14px; padding: clamp(18px, 3vw, 38px); }
+.lab-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.lab-card-head .eyebrow { margin: 0; letter-spacing: .09em; }
+.lab-index { color: var(--muted); font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.lab-card h2 { margin: 0; font-size: clamp(29px, 3.3vw, 46px); }
+.lab-card > p { margin: 0; }
+.lab-card p.lab-audience { color: var(--text); font-weight: 700; font-size: 14px; }
+.lab-flow { margin-top: 6px; padding: clamp(14px, 2vw, 22px); border: 1px solid var(--border); border-radius: 16px; background: var(--surface-raised); }
+.lab-flow h3 { margin: 0 0 14px; color: var(--text); font-size: 14px; letter-spacing: -.01em; }
+.lab-flow ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lab-flow li { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 60px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 650; line-height: 1.4; }
+.lab-flow li span { color: var(--accent-hover); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+.lab-flow p { font-size: 12px; line-height: 1.5; margin: 12px 0 0; }
+.lab-tech p { margin-bottom: 12px; }
+.lab-actions { margin-top: auto; padding-top: 8px; gap: 12px 18px; }
+.lab-actions .button { flex: 1 1 100%; justify-content: center; text-align: center; white-space: normal; min-width: 0; }
+.lab-actions > a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+.lab-card:target { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
+@media (max-width: 420px) {
+  .lab-flow ol { grid-template-columns: minmax(0, 1fr); }
+  .lab-flow li { min-height: 44px; }
+}

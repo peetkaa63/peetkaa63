@@ -143,3 +143,51 @@
   .lab-flow ol { grid-template-columns: minmax(0, 1fr); }
   .lab-flow li { min-height: 44px; }
 }
+
+
+/* Editorial product artwork: decorative concepts, not screenshots or product logos. */
+.lab-card {
+  --lab-ink: #a7b6ff;
+  --lab-glow: #5368e477;
+  --lab-night: #10172e;
+  padding: clamp(18px, 2.4vw, 32px);
+  border-radius: 24px;
+}
+#zadly { --lab-ink: #d3b3ff; --lab-glow: #9657e277; --lab-night: #211632; }
+#support { --lab-ink: #85e7e9; --lab-glow: #239ba477; --lab-night: #12282e; }
+#chistivo { --lab-ink: #9ce8bf; --lab-glow: #31a16d77; --lab-night: #102b24; }
+#tender-hunter { --lab-ink: #ffd18a; --lab-glow: #c4933477; --lab-night: #2a2318; }
+#studhub-editor { --lab-ink: #ffb5d5; --lab-glow: #b2498077; --lab-night: #2c1724; }
+.lab-visual {
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  aspect-ratio: 2 / 1; min-height: 146px; overflow: hidden;
+  border-radius: 15px; color: var(--lab-ink); background: var(--lab-night);
+  border: 1px solid #ffffff26;
+}
+.lab-visual::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 52% 80%, var(--lab-glow), transparent 70%),
+    linear-gradient(#ffffff09 1px, transparent 1px) center/28px 28px,
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px) center/28px 28px;
+}
+.lab-visual > span {
+  position: absolute; top: 10px; left: 12px; z-index: 1;
+  font-size: 9px; font-weight: 800; letter-spacing: .12em; color: #e9e9f5;
+}
+.lab-visual svg {
+  width: min(74%, 312px); height: 100%; max-height: 220px;
+  padding-block: 18px 4px; filter: drop-shadow(0 10px 20px #00000066);
+}
+.lab-card-head { margin-top: 5px; }
+.lab-card h2 { letter-spacing: -.05em; }
+.lab-card:focus-visible { outline: 3px solid var(--accent-hover); outline-offset: 4px; }
+.lab-tech summary { min-height: 44px; }
+.lab-actions .button { min-height: 48px; }
+@media (max-width: 420px) {
+  .lab-visual { aspect-ratio: 1.65 / 1; }
+  .lab-visual svg { width: 82%; }
+}
+@media print {
+  .lab-visual { display: none; }
+  .lab-card { break-inside: avoid; }
+}

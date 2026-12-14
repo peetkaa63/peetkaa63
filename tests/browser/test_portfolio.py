@@ -257,6 +257,25 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             context.close()
 
+    def test_product_lab_artwork_and_keyboard_navigation(self):
+        for width in (320, 1440):
+            self.page.set_viewport_size({'width': width, 'height': 850})
+            self.visit('products.html')
+            expect(self.page.locator('.lab-visual')).to_have_count(6)
+            for artwork in self.page.locator('.lab-visual').all():
+                expect(artwork).to_have_attribute('aria-hidden', 'true')
+                expect(artwork.locator('svg')).to_have_attribute('focusable', 'false')
+                expect(artwork).to_be_visible()
+            self.assert_no_overflow()
+            jump = self.page.locator('.directory a[href="#tender-hunter"]')
+            jump.focus()
+            self.page.keyboard.press('Enter')
+            expect(self.page.locator('#tender-hunter')).to_be_focused()
+            expect(self.page.locator('#tender-hunter')).to_have_attribute('aria-labelledby', 'tender-hunter-title')
+            self.page.locator('#tender-hunter .lab-tech summary').click()
+            expect(self.page.locator('#tender-hunter .lab-tech p')).to_be_visible()
+            self.assert_accessible()
+
     def test_product_lab_scenarios_and_brief(self):
         self.page.set_viewport_size({'width': 320, 'height': 850})
         self.visit('products.html')

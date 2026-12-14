@@ -113,6 +113,23 @@ PRODUCT_FLOWS = {
 }
 
 
+PRODUCT_VISUALS = {
+    "vexlo": ("SERVICE PLATFORM", "<rect x=\"48\" y=\"34\" width=\"216\" height=\"132\" rx=\"14\" fill=\"#121a35\" stroke=\"currentColor\"/><path d=\"M48 61h216\" stroke=\"currentColor\"/><circle cx=\"64\" cy=\"48\" r=\"3\" fill=\"currentColor\"/><circle cx=\"75\" cy=\"48\" r=\"3\" fill=\"currentColor\" opacity=\".55\"/><rect x=\"62\" y=\"76\" width=\"80\" height=\"70\" rx=\"8\" fill=\"currentColor\" opacity=\".18\"/><rect x=\"154\" y=\"76\" width=\"94\" height=\"30\" rx=\"7\" stroke=\"currentColor\"/><rect x=\"154\" y=\"116\" width=\"94\" height=\"30\" rx=\"7\" fill=\"currentColor\" opacity=\".35\"/><path d=\"M88 101h28m-14-14v28\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/>"),
+    "zadly": ("DOCUMENT INTELLIGENCE", "<rect x=\"87\" y=\"20\" width=\"104\" height=\"160\" rx=\"14\" fill=\"#1e1533\" stroke=\"currentColor\"/><path d=\"M105 55h68M105 66h42M105 77h55\" stroke=\"currentColor\" opacity=\".7\" stroke-linecap=\"round\"/><rect x=\"103\" y=\"94\" width=\"72\" height=\"31\" rx=\"8\" fill=\"currentColor\" opacity=\".22\"/><rect x=\"126\" y=\"137\" width=\"48\" height=\"18\" rx=\"6\" fill=\"currentColor\" opacity=\".5\"/><path d=\"M221 58l7 16 17 7-17 7-7 16-7-16-17-7 17-7z\" fill=\"currentColor\"/><path d=\"M248 35l4 9 9 4-9 4-4 9-4-9-9-4 9-4z\" fill=\"currentColor\" opacity=\".65\"/>"),
+    "support": ("SUPPORT WORKFLOW", "<rect x=\"31\" y=\"43\" width=\"133\" height=\"84\" rx=\"14\" fill=\"#102730\" stroke=\"currentColor\"/><path d=\"M57 127v15l20-15\" fill=\"#102730\" stroke=\"currentColor\" stroke-linejoin=\"round\"/><path d=\"M51 67h91M51 83h66M51 99h79\" stroke=\"currentColor\" stroke-linecap=\"round\" opacity=\".65\"/><rect x=\"156\" y=\"92\" width=\"125\" height=\"75\" rx=\"14\" fill=\"#122d35\" stroke=\"currentColor\"/><path d=\"M258 167v12l-15-12\" fill=\"#122d35\" stroke=\"currentColor\" stroke-linejoin=\"round\"/><circle cx=\"219\" cy=\"128\" r=\"17\" fill=\"currentColor\" opacity=\".23\"/><path d=\"M211 128l6 6 11-13\" stroke=\"currentColor\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"),
+    "chistivo": ("SERVICE OPERATIONS", "<rect x=\"52\" y=\"29\" width=\"208\" height=\"143\" rx=\"14\" fill=\"#102a24\" stroke=\"currentColor\"/><path d=\"M52 59h208\" stroke=\"currentColor\"/><rect x=\"66\" y=\"73\" width=\"80\" height=\"84\" rx=\"7\" fill=\"currentColor\" opacity=\".15\"/><path d=\"M83 112l23-21 23 21v29H83z\" stroke=\"currentColor\" fill=\"none\" stroke-linejoin=\"round\" stroke-width=\"2\"/><rect x=\"157\" y=\"73\" width=\"88\" height=\"23\" rx=\"6\" fill=\"currentColor\" opacity=\".3\"/><rect x=\"157\" y=\"106\" width=\"88\" height=\"23\" rx=\"6\" stroke=\"currentColor\"/><path d=\"M164 143h70\" stroke=\"currentColor\" opacity=\".55\"/><circle cx=\"245\" cy=\"38\" r=\"23\" fill=\"#102a24\" stroke=\"currentColor\"/><path d=\"M235 38l7 7 12-15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"),
+    "tender-hunter": ("PROCUREMENT SEARCH", "<rect x=\"42\" y=\"31\" width=\"225\" height=\"138\" rx=\"13\" fill=\"#292318\" stroke=\"currentColor\"/><rect x=\"56\" y=\"45\" width=\"196\" height=\"25\" rx=\"6\" stroke=\"currentColor\"/><path d=\"M72 58h79M57 92h110M57 116h110M57 140h110\" stroke=\"currentColor\" opacity=\".65\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M177 82v73\" stroke=\"currentColor\" opacity=\".35\"/><rect x=\"188\" y=\"94\" width=\"10\" height=\"44\" rx=\"3\" fill=\"currentColor\" opacity=\".35\"/><rect x=\"204\" y=\"111\" width=\"10\" height=\"27\" rx=\"3\" fill=\"currentColor\" opacity=\".6\"/><rect x=\"220\" y=\"83\" width=\"10\" height=\"55\" rx=\"3\" fill=\"currentColor\"/><circle cx=\"247\" cy=\"54\" r=\"8\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\"/><path d=\"M253 60l9 9\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>"),
+    "studhub-editor": ("EDITORIAL AUTOMATION", "<rect x=\"36\" y=\"30\" width=\"240\" height=\"140\" rx=\"13\" fill=\"#2b1923\" stroke=\"currentColor\"/><path d=\"M36 58h240M116 58v112M196 58v112\" stroke=\"currentColor\" opacity=\".45\"/><rect x=\"47\" y=\"70\" width=\"58\" height=\"31\" rx=\"5\" fill=\"currentColor\" opacity=\".32\"/><rect x=\"47\" y=\"111\" width=\"58\" height=\"31\" rx=\"5\" stroke=\"currentColor\"/><rect x=\"127\" y=\"70\" width=\"58\" height=\"31\" rx=\"5\" fill=\"currentColor\" opacity=\".2\"/><rect x=\"207\" y=\"70\" width=\"58\" height=\"31\" rx=\"5\" fill=\"currentColor\" opacity=\".4\"/><path d=\"M222 85l7 7 13-15\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M139 119h34m-17-8v16\" stroke=\"currentColor\" opacity=\".7\" stroke-linecap=\"round\"/>"),
+}
+
+
+def product_visual(slug):
+    label, glyph = PRODUCT_VISUALS[slug]
+    return (f'<div class="lab-visual" aria-hidden="true"><span>{escape(label)}</span>'
+            f'<svg viewBox="0 0 312 200" focusable="false" aria-hidden="true" '
+            f'fill="none" stroke-width="1.5">{glyph}</svg></div>')
+
+
 def lab():
     links = "\n".join(f'<a href="#{escape(slug, quote=True)}">{escape(name)}</a>'
                       for slug, name, *_ in PRODUCTS)
@@ -122,11 +139,12 @@ def lab():
         steps = "".join(f'<li><span aria-hidden="true">{i:02}</span>{escape(step)}</li>'
                         for i, step in enumerate(PRODUCT_FLOWS[slug], 1))
         fmt = "bot" if service == "telegram" else service
-        cards.append(f"""<article class="tile lab-card" id="{escape(slug, quote=True)}">
+        cards.append(f"""<article class="tile lab-card" id="{escape(slug, quote=True)}" aria-labelledby="{escape(slug, quote=True)}-title">
+      {product_visual(slug)}
       <div class="lab-card-head"><p class="eyebrow">{escape(status)}</p><span class="lab-index" aria-hidden="true">{number:02}</span></div>
-      <h2>{escape(name)}</h2><p class="lab-audience">{escape(audience)}</p>
+      <h2 id="{escape(slug, quote=True)}-title">{escape(name)}</h2><p class="lab-audience">{escape(audience)}</p>
       <p>{escape(scenario)}</p>
-      <div class="lab-flow"><h3>Как это работает</h3><ol>{steps}</ol><p>Схема сценария, не скриншот интерфейса.</p></div>
+      <div class="lab-flow"><h3>Как это работает</h3><ol role="list">{steps}</ol><p>Схема сценария, не скриншот интерфейса.</p></div>
       <details class="lab-tech"><summary>Архитектура и технологии</summary><p>{escape(architecture)}</p></details>
       <div class="route-links lab-actions"><a class="button button-primary" href="./brief.html?format={fmt}#project-brief">Обсудить похожий проект <span aria-hidden="true">→</span><span class="sr-only"> — {escape(name)}</span></a><a href="./services.html#{service}">Услуги<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="{TELEGRAM}">Запросить показ<span class="sr-only"> — {escape(name)}</span> ↗</a></div>
     </article>""")

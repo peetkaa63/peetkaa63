@@ -1,0 +1,23 @@
+"""Keep the published Product Lab in sync with its source catalogue."""
+import unittest
+
+from build_studio import DOCS, PRODUCTS, lab
+from services import SERVICES
+
+
+class ProductCatalogueTest(unittest.TestCase):
+    def test_published_catalogue_matches_generator(self):
+        self.assertIn(lab(), (DOCS / "products.html").read_text(encoding="utf-8"))
+
+    def test_product_ids_and_service_links(self):
+        ids = [row[0] for row in PRODUCTS]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue({"vexlo", "zadly", "support", "chistivo",
+                         "tender-hunter", "studhub-editor"}.issubset(ids))
+        service_ids = {service.slug for service in SERVICES}
+        for row in PRODUCTS:
+            self.assertIn(row[-1], service_ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

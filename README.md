@@ -18,6 +18,17 @@
 
 > Links to team projects point to the upstream repositories. See each project's README for team credits and implementation details. A repository description is not a guarantee that every feature is deployed or production-ready.
 
+### Product Lab
+
+- [Vexlo](https://peetkaa63.github.io/peetkaa63/products.html#vexlo) · каталог услуг и приём заявок.
+- [Zadly](https://peetkaa63.github.io/peetkaa63/products.html#zadly) · учебный помощник в Telegram.
+- [StudHubSupport](https://peetkaa63.github.io/peetkaa63/products.html#support) · обработка обращений.
+- [Чистиво](https://peetkaa63.github.io/peetkaa63/products.html#chistivo) · заказ уборки и рабочие кабинеты.
+- [Tender Hunter](https://peetkaa63.github.io/peetkaa63/products.html#tender-hunter) · командный инструмент поиска IT-тендеров.
+- [StudHub · редакция](https://peetkaa63.github.io/peetkaa63/products.html#studhub-editor) · согласование и очередь публикаций.
+
+Описания основаны на проектной документации; публичная доступность и возможность демонстрации проверяются отдельно. Закрытые исходники не публикуются.
+
 ### Site development
 
 Run `python3 -B scripts/build_studio.py` after editing shared components in `docs/index.html`, products in `scripts/build_studio.py` or the service catalogue in `scripts/services.py`. Commit the generated HTML and sitemap. Python 3.10+ is needed for generation only. Leave `approved_from_rub` unset until the owner approves a public starting price. No estimates are calculated from unapproved inputs.

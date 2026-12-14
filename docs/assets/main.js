@@ -410,7 +410,9 @@
       if (section.getBoundingClientRect().top <= (header?.offsetHeight || 88) + 100) current = section.id;
     });
     navLinks.forEach((link) => {
-      if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
+      // Page-level selection comes from generated HTML; section tracking must not erase it.
+      if (link.getAttribute('aria-current') === 'page') return;
+      if (link.pathname === window.location.pathname && link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   };

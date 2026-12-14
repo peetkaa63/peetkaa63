@@ -257,6 +257,30 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             context.close()
 
+    def test_homepage_product_showcase_and_current_page(self):
+        self.page.set_viewport_size({'width': 320, 'height': 850})
+        self.visit()
+        expect(self.page.locator('.lab-showcase-link')).to_have_count(6)
+        expect(self.page.locator('.hero-direct-contact')).to_have_attribute('href', 'https://t.me/rove63')
+        self.assert_no_overflow()
+        self.page.locator('.lab-preview-chistivo').click()
+        expect(self.page).to_have_url(self.base + 'products.html#chistivo')
+        expect(self.page.locator('#mobile-nav a[aria-current="page"]')).to_have_attribute('href', './products.html')
+        self.page.set_viewport_size({'width': 1440, 'height': 900})
+        expect(self.page.locator('.desktop-nav a[aria-current="page"]')).to_be_visible()
+        self.page.locator('#studhub-editor').scroll_into_view_if_needed()
+        expect(self.page.locator('.desktop-nav a[aria-current="page"]')).to_have_attribute('href', './products.html')
+        self.assert_no_overflow()
+        no_js = self.browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
+        try:
+            page = no_js.new_page()
+            page.goto(self.base)
+            page.locator('.lab-preview-tender-hunter').click()
+            expect(page).to_have_url(self.base + 'products.html#tender-hunter')
+            expect(page.locator('#mobile-nav a[aria-current="page"]')).to_be_visible()
+        finally:
+            no_js.close()
+
     def test_product_lab_artwork_and_keyboard_navigation(self):
         for width in (320, 1440):
             self.page.set_viewport_size({'width': width, 'height': 850})

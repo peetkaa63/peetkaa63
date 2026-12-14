@@ -191,3 +191,40 @@
   .lab-visual { display: none; }
   .lab-card { break-inside: avoid; }
 }
+
+
+/* Homepage: product index and direct contact, without runtime dependencies. */
+.hero-support-links .hero-direct-contact { color: var(--accent-hover); font-weight: 800; }
+.hero-support-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.hero-support-links a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.lab-showcase { display: block; padding: clamp(20px, 4vw, 52px); }
+.lab-showcase-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.lab-showcase-head > div { min-width: 0; }
+.lab-showcase-head h2 { max-width: 19ch; margin-bottom: 12px; }
+.lab-showcase-head p:last-child { margin-bottom: 0; }
+.lab-showcase-grid { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding: 0; margin: 0; }
+.lab-showcase-grid li { min-width: 0; }
+.lab-showcase-link { display: flex; flex-direction: column; min-height: 136px; height: 100%; gap: 8px; padding: clamp(14px, 2vw, 24px); border-radius: 16px; border: 1px solid #ffffff26; background: var(--preview-bg); color: #f4f3ef; overflow-wrap: anywhere; }
+.lab-preview-top { display: flex; justify-content: space-between; align-items: center; color: var(--preview-ink); font-size: 15px; }
+.lab-preview-index { font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+.lab-showcase-link strong { margin-top: auto; font-size: clamp(17px, 2vw, 24px); line-height: 1.2; letter-spacing: -.035em; }
+.lab-showcase-link > span:last-child { color: var(--preview-ink); font-size: 12px; line-height: 1.4; font-weight: 650; }
+.lab-showcase-link:hover { border-color: var(--preview-ink); box-shadow: inset 0 0 0 1px var(--preview-ink); }
+.lab-showcase-link:focus-visible { outline: 3px solid var(--accent-hover); outline-offset: 3px; }
+.lab-preview-vexlo { --preview-bg: #141b34; --preview-ink: #a7b6ff; }
+.lab-preview-zadly { --preview-bg: #241a37; --preview-ink: #d3b3ff; }
+.lab-preview-support { --preview-bg: #142a30; --preview-ink: #85e7e9; }
+.lab-preview-chistivo { --preview-bg: #142b25; --preview-ink: #9ce8bf; }
+.lab-preview-tender-hunter { --preview-bg: #2c2418; --preview-ink: #ffd18a; }
+.lab-preview-studhub-editor { --preview-bg: #2c1925; --preview-ink: #ffb5d5; }
+.desktop-nav a[aria-current="page"] { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 7px; }
+.mobile-nav a[aria-current="page"] { color: var(--accent-hover); font-weight: 800; }
+@media (max-width:760px) {
+  .lab-showcase-head { align-items: flex-start; flex-direction: column; }
+  .lab-showcase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .lab-showcase-link { min-height: 118px; }
+}
+@media (max-width:360px) {
+  .lab-showcase-grid { grid-template-columns: minmax(0,1fr); }
+  .lab-showcase-link { min-height: 100px; }
+}

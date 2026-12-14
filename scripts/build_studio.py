@@ -22,6 +22,8 @@ def page(slug, title, description, body, *, gallery=False):
     for section in ("services", "projects", "about", "contact"):
         path = "contacts" if section == "contact" else section
         header = header.replace(f'href="#{section}"', f'href="./{path}.html"')
+    # Static current-page state is available before JavaScript, in both menus.
+    header = header.replace(f'href="./{slug}.html"', f'href="./{slug}.html" aria-current="page"')
     url = BASE + slug + ".html"
     heading = escape(title) + " | PEETKAA63"
     header = re.sub(r"<title>.*?</title>", f"<title>{heading}</title>", header)

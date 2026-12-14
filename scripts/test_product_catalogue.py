@@ -26,6 +26,18 @@ class ProductCatalogueTest(unittest.TestCase):
             for forbidden in ('<script', 'href=', 'src=', '<foreignObject', 'onload='):
                 self.assertNotIn(forbidden, artwork)
 
+    def test_homepage_showcase_has_a_link_for_every_product(self):
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        for slug, *_ in PRODUCTS:
+            self.assertIn(f'href="./products.html#{slug}"', home)
+
+    def test_standalone_navigation_marks_current_page(self):
+        for slug, count in (("services", 2), ("products", 2), ("projects", 2),
+                            ("about", 2), ("brief", 2), ("contacts", 2), ("resume", 1)):
+            page = (DOCS / f"{slug}.html").read_text(encoding="utf-8")
+            self.assertEqual(page.split("<main", 1)[0].count(
+                f'href="./{slug}.html" aria-current="page"'), count)
+
     def test_product_ids_and_service_links(self):
         ids = [row[0] for row in PRODUCTS]
         self.assertEqual(len(ids), len(set(ids)))

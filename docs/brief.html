@@ -35,7 +35,7 @@
         <span class="monogram" aria-hidden="true"></span><span class="wordmark">PEETKAA<span>63</span></span>
       </a>
       <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="./services.html">Услуги</a><a href="./projects.html">Проекты</a><a href="./products.html">Product Lab</a><a href="./about.html">Обо мне</a><a href="./brief.html">Бриф</a><a href="./contacts.html">Контакты</a>
+        <a href="./services.html">Услуги</a><a href="./projects.html">Проекты</a><a href="./products.html">Product Lab</a><a href="./about.html">Обо мне</a><a href="./brief.html" aria-current="page">Бриф</a><a href="./contacts.html">Контакты</a>
       </nav>
       <a class="header-contact" href="https://t.me/rove63" target="_blank" rel="noopener noreferrer">Telegram <span class="arrow" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span><span class="sr-only"> в Telegram, новая вкладка</span></a>
       <button class="theme-toggle" type="button" aria-label="Включить светлую тему" title="Включить светлую тему" hidden>
@@ -48,7 +48,7 @@
       <a href="./projects.html">Проекты <span aria-hidden="true">01</span></a>
       <a href="./services.html">Услуги <span aria-hidden="true">02</span></a>
       <a href="./about.html">Обо мне <span aria-hidden="true">03</span></a>
-      <a href="./products.html">Product Lab</a><a href="./brief.html">Бриф</a><a href="./resume.html">Резюме</a>
+      <a href="./products.html">Product Lab</a><a href="./brief.html" aria-current="page">Бриф</a><a href="./resume.html">Резюме</a>
       <a href="./contacts.html">Контакт <span aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
     </nav>
   </header>
@@ -68,9 +68,13 @@
               <fieldset class="brief-fieldset" aria-describedby="brief-privacy">
                 <legend>Коротко о вашей задаче</legend>
                 <p class="brief-help" id="brief-privacy">Все поля необязательны. Данные остаются на этой странице. Готовое сообщение вы копируете и отправляете в Telegram самостоятельно.</p>
+                <div class="brief-overview"><p id="brief-progress" class="brief-progress">Пока без деталей</p><a href="#brief-message">К черновику ↓</a></div>
                 <div class="brief-fields">
                   <div class="brief-field brief-field-wide"><label for="brief-type">Формат проекта</label>
                     <select id="brief-type" data-brief-label="Формат" autocomplete="off"><option value="">Пока не определился</option><option value="web">Сайт / веб-приложение</option><option value="bot">Telegram-бот / интеграция</option><option value="automation">Автоматизация / AI</option><option value="landing">Лендинг</option><option value="corporate">Корпоративный сайт</option><option value="max">MAX-бот</option><option value="mini-apps">Telegram Mini App</option><option value="api">Backend и REST API</option><option value="ai">AI-ассистент</option><option value="integrations">Интеграции</option><option value="mvp">MVP</option><option value="upgrade">Доработка проекта</option></select>
+                  </div>
+                  <div class="brief-field brief-field-wide"><label for="brief-example">Пример похожего проекта (необязательно)</label>
+                    <select id="brief-example" data-brief-label="Пример проекта" autocomplete="off"><option value="">Не выбран</option><option value="vexlo">Vexlo</option><option value="zadly">Zadly</option><option value="support">StudHubSupport</option><option value="chistivo">Чистиво</option><option value="tender-hunter">Tender Hunter</option><option value="studhub-editor">StudHub · редакция</option></select>
                   </div>
                   <div class="brief-field brief-field-wide"><label for="brief-goal">Что хотите создать или улучшить?</label><textarea id="brief-goal" data-brief-label="Задача" rows="3" maxlength="800" autocomplete="off" placeholder="Какую задачу нужно решить?"></textarea></div>
                   <div class="brief-field brief-field-wide"><label for="brief-audience">Для кого это решение?</label><input id="brief-audience" data-brief-label="Для кого" type="text" maxlength="180" autocomplete="off" placeholder="Например, для команды или посетителей сайта"></div>

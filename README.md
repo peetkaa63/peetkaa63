@@ -18,6 +18,17 @@
 
 > Links to team projects point to the upstream repositories. See each project's README for team credits and implementation details. A repository description is not a guarantee that every feature is deployed or production-ready.
 
+### Product Lab
+
+- [Vexlo](https://peetkaa63.github.io/peetkaa63/products.html#vexlo) · каталог услуг и приём заявок.
+- [Zadly](https://peetkaa63.github.io/peetkaa63/products.html#zadly) · учебный помощник в Telegram.
+- [StudHubSupport](https://peetkaa63.github.io/peetkaa63/products.html#support) · обработка обращений.
+- [Чистиво](https://peetkaa63.github.io/peetkaa63/products.html#chistivo) · заказ уборки и рабочие кабинеты.
+- [Tender Hunter](https://peetkaa63.github.io/peetkaa63/products.html#tender-hunter) · командный инструмент поиска IT-тендеров.
+- [StudHub · редакция](https://peetkaa63.github.io/peetkaa63/products.html#studhub-editor) · согласование и очередь публикаций.
+
+Описания основаны на проектной документации; публичная доступность и возможность демонстрации проверяются отдельно. Закрытые исходники не публикуются. Для каждого продукта есть самостоятельный кейс `docs/product-*.html` с контекстом, архитектурой, ограничениями, ссылками на другие продукты и бриф. Все шесть страниц генерируются из каталога, добавляются в sitemap и сравниваются с генератором в статических тестах. Главная содержит компактный индекс всех шести продуктов с прямыми ссылками на карточки, быстрые переходы к Telegram и странице резюме. На отдельных страницах активный пункт меню определяется статически и сохраняется при прокрутке. Карточки Product Lab включают схемы из четырёх шагов, подписанные как схемы, а не скриншоты. Ссылки на бриф выбирают тип разработки и пример продукта из фиксированного списка, технические детали раскрываются без JavaScript. В брифе показано число заполненных полей и доступен переход к черновику; введённые посетителем данные по-прежнему не записываются в URL или хранилище. Источник карточек и схем — `scripts/build_studio.py`. У каждой карточки есть декоративная векторная иллюстрация с индивидуальным цветом. Это концептуальная графика, не подтверждение внешнего вида или работоспособности приложения; она исключена из дерева доступности и не загружается с внешних сайтов.
+
 ### Site development
 
 Run `python3 -B scripts/build_studio.py` after editing shared components in `docs/index.html`, products in `scripts/build_studio.py` or the service catalogue in `scripts/services.py`. Commit the generated HTML and sitemap. Python 3.10+ is needed for generation only. Leave `approved_from_rub` unset until the owner approves a public starting price. No estimates are calculated from unapproved inputs.

@@ -16,12 +16,14 @@ def fragment(start, end):
     return HOME[first:HOME.index(end, first)]
 
 
-def page(slug, title, description, body, *, gallery=False):
+def render_page(slug, title, description, body, *, gallery=False):
     header = HOME[:HOME.index('<main')]
     header = header.replace('href="#top"', 'href="./index.html"').replace("в начало", "главная")
     for section in ("services", "projects", "about", "contact"):
         path = "contacts" if section == "contact" else section
         header = header.replace(f'href="#{section}"', f'href="./{path}.html"')
+    # Static current-page state is available before JavaScript, in both menus.
+    header = header.replace(f'href="./{slug}.html"', f'href="./{slug}.html" aria-current="page"')
     url = BASE + slug + ".html"
     heading = escape(title) + " | PEETKAA63"
     header = re.sub(r"<title>.*?</title>", f"<title>{heading}</title>", header)
@@ -42,7 +44,12 @@ def page(slug, title, description, body, *, gallery=False):
 </body>
 </html>
 """
-    (DOCS / f"{slug}.html").write_text("\n".join(line.rstrip() for line in html.splitlines()) + "\n", encoding="utf-8")
+    return "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
+
+
+def page(slug, title, description, body, *, gallery=False):
+    (DOCS / f"{slug}.html").write_text(
+        render_page(slug, title, description, body, gallery=gallery), encoding="utf-8")
 
 
 EXAMPLES = {
@@ -91,24 +98,126 @@ PRODUCTS = [
     ("support", "StudHubSupport", "Закрытый пилот · поддержка", "Пользователи и операторы StudHub",
      "Пользователь выбирает сервис и открывает обращение. Оператор берёт его в работу, отвечает и закрывает тему.",
      "Telegram-бот связывает личный диалог с отдельной темой в закрытой группе операторов. Внутренние заметки остаются в группе.", "telegram"),
+    ("chistivo", "Чистиво", "MVP · сервис заказа услуг", "Клиенты, диспетчеры и исполнители",
+     "Клиент выбирает параметры уборки и оформляет заявку в Telegram. Диспетчер назначает исполнителя, который отмечает этапы работы в кабинете.",
+     "Telegram-бот и Mini App, веб-кабинеты сотрудников и PostgreSQL. Оплата и выплаты подтверждаются вручную.", "mini-apps"),
+    ("tender-hunter", "Tender Hunter", "Командная разработка · веб-приложение", "Разработчики и команды, ищущие IT-заказы",
+     "Поиск закупок по профилю, сохранённые фильтры, избранное и изучение документов. Доступность источников зависит от подключения; внешний AI-анализ не заявляется как готовая функция.",
+     "React и TypeScript → FastAPI → PostgreSQL; Celery и Redis для фоновых задач.", "web"),
+    ("studhub-editor", "StudHub · редакция", "Внутренний инструмент · автоматизация", "Редакторы Telegram-каналов",
+     "Редактор согласовывает карточки публикаций и правки, просматривает очередь и проверяет подтверждение доставки. Система отделяет одобрение материала от факта публикации.",
+     "Python: модули согласования и публикации, отдельная пересылка и проверки редакционных пакетов.", "automation"),
 ]
 
 
+PRODUCT_FLOWS = {
+    "vexlo": ("Каталог услуг", "Выбор услуги", "Заявка", "Обработка менеджером"),
+    "zadly": ("Документ или вопрос", "Диалог с AI", "Уточнение", "Запрос консультации"),
+    "support": ("Выбор сервиса", "Обращение", "Ответ оператора", "Закрытие темы"),
+    "chistivo": ("Параметры уборки", "Заявка", "Назначение", "Проверка результата"),
+    "tender-hunter": ("Поиск закупок", "Фильтрация", "Документы", "Избранное"),
+    "studhub-editor": ("Карточка поста", "Согласование", "Очередь", "Подтверждение доставки"),
+}
+
+
+PRODUCT_VISUALS = {
+    "vexlo": ("SERVICE PLATFORM", "<rect x=\"48\" y=\"34\" width=\"216\" height=\"132\" rx=\"14\" fill=\"#121a35\" stroke=\"currentColor\"/><path d=\"M48 61h216\" stroke=\"currentColor\"/><circle cx=\"64\" cy=\"48\" r=\"3\" fill=\"currentColor\"/><circle cx=\"75\" cy=\"48\" r=\"3\" fill=\"currentColor\" opacity=\".55\"/><rect x=\"62\" y=\"76\" width=\"80\" height=\"70\" rx=\"8\" fill=\"currentColor\" opacity=\".18\"/><rect x=\"154\" y=\"76\" width=\"94\" height=\"30\" rx=\"7\" stroke=\"currentColor\"/><rect x=\"154\" y=\"116\" width=\"94\" height=\"30\" rx=\"7\" fill=\"currentColor\" opacity=\".35\"/><path d=\"M88 101h28m-14-14v28\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/>"),
+    "zadly": ("DOCUMENT INTELLIGENCE", "<rect x=\"87\" y=\"20\" width=\"104\" height=\"160\" rx=\"14\" fill=\"#1e1533\" stroke=\"currentColor\"/><path d=\"M105 55h68M105 66h42M105 77h55\" stroke=\"currentColor\" opacity=\".7\" stroke-linecap=\"round\"/><rect x=\"103\" y=\"94\" width=\"72\" height=\"31\" rx=\"8\" fill=\"currentColor\" opacity=\".22\"/><rect x=\"126\" y=\"137\" width=\"48\" height=\"18\" rx=\"6\" fill=\"currentColor\" opacity=\".5\"/><path d=\"M221 58l7 16 17 7-17 7-7 16-7-16-17-7 17-7z\" fill=\"currentColor\"/><path d=\"M248 35l4 9 9 4-9 4-4 9-4-9-9-4 9-4z\" fill=\"currentColor\" opacity=\".65\"/>"),
+    "support": ("SUPPORT WORKFLOW", "<rect x=\"31\" y=\"43\" width=\"133\" height=\"84\" rx=\"14\" fill=\"#102730\" stroke=\"currentColor\"/><path d=\"M57 127v15l20-15\" fill=\"#102730\" stroke=\"currentColor\" stroke-linejoin=\"round\"/><path d=\"M51 67h91M51 83h66M51 99h79\" stroke=\"currentColor\" stroke-linecap=\"round\" opacity=\".65\"/><rect x=\"156\" y=\"92\" width=\"125\" height=\"75\" rx=\"14\" fill=\"#122d35\" stroke=\"currentColor\"/><path d=\"M258 167v12l-15-12\" fill=\"#122d35\" stroke=\"currentColor\" stroke-linejoin=\"round\"/><circle cx=\"219\" cy=\"128\" r=\"17\" fill=\"currentColor\" opacity=\".23\"/><path d=\"M211 128l6 6 11-13\" stroke=\"currentColor\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"),
+    "chistivo": ("SERVICE OPERATIONS", "<rect x=\"52\" y=\"29\" width=\"208\" height=\"143\" rx=\"14\" fill=\"#102a24\" stroke=\"currentColor\"/><path d=\"M52 59h208\" stroke=\"currentColor\"/><rect x=\"66\" y=\"73\" width=\"80\" height=\"84\" rx=\"7\" fill=\"currentColor\" opacity=\".15\"/><path d=\"M83 112l23-21 23 21v29H83z\" stroke=\"currentColor\" fill=\"none\" stroke-linejoin=\"round\" stroke-width=\"2\"/><rect x=\"157\" y=\"73\" width=\"88\" height=\"23\" rx=\"6\" fill=\"currentColor\" opacity=\".3\"/><rect x=\"157\" y=\"106\" width=\"88\" height=\"23\" rx=\"6\" stroke=\"currentColor\"/><path d=\"M164 143h70\" stroke=\"currentColor\" opacity=\".55\"/><circle cx=\"245\" cy=\"38\" r=\"23\" fill=\"#102a24\" stroke=\"currentColor\"/><path d=\"M235 38l7 7 12-15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"),
+    "tender-hunter": ("PROCUREMENT SEARCH", "<rect x=\"42\" y=\"31\" width=\"225\" height=\"138\" rx=\"13\" fill=\"#292318\" stroke=\"currentColor\"/><rect x=\"56\" y=\"45\" width=\"196\" height=\"25\" rx=\"6\" stroke=\"currentColor\"/><path d=\"M72 58h79M57 92h110M57 116h110M57 140h110\" stroke=\"currentColor\" opacity=\".65\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M177 82v73\" stroke=\"currentColor\" opacity=\".35\"/><rect x=\"188\" y=\"94\" width=\"10\" height=\"44\" rx=\"3\" fill=\"currentColor\" opacity=\".35\"/><rect x=\"204\" y=\"111\" width=\"10\" height=\"27\" rx=\"3\" fill=\"currentColor\" opacity=\".6\"/><rect x=\"220\" y=\"83\" width=\"10\" height=\"55\" rx=\"3\" fill=\"currentColor\"/><circle cx=\"247\" cy=\"54\" r=\"8\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\"/><path d=\"M253 60l9 9\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>"),
+    "studhub-editor": ("EDITORIAL AUTOMATION", "<rect x=\"36\" y=\"30\" width=\"240\" height=\"140\" rx=\"13\" fill=\"#2b1923\" stroke=\"currentColor\"/><path d=\"M36 58h240M116 58v112M196 58v112\" stroke=\"currentColor\" opacity=\".45\"/><rect x=\"47\" y=\"70\" width=\"58\" height=\"31\" rx=\"5\" fill=\"currentColor\" opacity=\".32\"/><rect x=\"47\" y=\"111\" width=\"58\" height=\"31\" rx=\"5\" stroke=\"currentColor\"/><rect x=\"127\" y=\"70\" width=\"58\" height=\"31\" rx=\"5\" fill=\"currentColor\" opacity=\".2\"/><rect x=\"207\" y=\"70\" width=\"58\" height=\"31\" rx=\"5\" fill=\"currentColor\" opacity=\".4\"/><path d=\"M222 85l7 7 13-15\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M139 119h34m-17-8v16\" stroke=\"currentColor\" opacity=\".7\" stroke-linecap=\"round\"/>"),
+}
+
+
+def product_visual(slug):
+    label, glyph = PRODUCT_VISUALS[slug]
+    return (f'<div class="lab-visual" aria-hidden="true"><span>{escape(label)}</span>'
+            f'<svg viewBox="0 0 312 200" focusable="false" aria-hidden="true" '
+            f'fill="none" stroke-width="1.5">{glyph}</svg></div>')
+
+
+PRODUCT_CASES = {
+    "vexlo": ("От каталога к заявке",
+        "Каталог и обработка обращений связывают публичный интерфейс с рабочим пространством менеджера. Клиенту не нужно создавать аккаунт только ради заявки.",
+        "Публичная витрина → форма заявки → серверная обработка → панель менеджера.",
+        "Доступность внешних уведомлений и рабочего стенда проверяется отдельно. Публичная демонстрация не подтверждена."),
+    "zadly": ("Работа с учебными материалами",
+        "Вопросы по документам и продолжение диалога собраны в одном сценарии. Консультация специалиста — отдельный маршрут, а не обещание, что AI решит любую задачу.",
+        "Telegram → обработка материалов и контекст диалога → ответ; отдельная ветка для заявки на консультацию.",
+        "Качество ответов зависит от материалов и модели. Точность AI и доступность публичного бота здесь не подтверждаются."),
+    "support": ("От обращения до ответа",
+        "Пользователь выбирает сервис, оператор работает с темой обращения. Разделение пользовательских ответов и внутренних заметок важно для конфиденциальности.",
+        "Личный диалог → тема оператора → ответ пользователю → закрытие обращения.",
+        "Закрытый пилот. Внутренние диалоги, данные пользователей и рабочие адреса не публикуются."),
+    "chistivo": ("От заказа до приёмки",
+        "Клиент оформляет уборку, диспетчер назначает исполнителя, исполнитель отмечает ход работ. Диспетчерский интерфейс отделён от клиентского сценария.",
+        "Telegram / Mini App → серверная логика и PostgreSQL → кабинеты диспетчера и исполнителя.",
+        "Оплата, возвраты и выплаты подтверждаются вручную. Сценарий описан по документации MVP, без утверждения о текущей доступности сервиса."),
+    "tender-hunter": ("Поиск и отбор закупок",
+        "Пользователь уточняет профиль и фильтры, изучает карточки и документы, сохраняет подходящие закупки. Это инструмент командной разработки, а не гарантия выигрыша тендера.",
+        "React / TypeScript → FastAPI → PostgreSQL; Celery и Redis обслуживают фоновые задачи.",
+        "Набор данных зависит от подключённых источников. Внешний AI-анализ и Telegram-рассылки не заявлены как готовые функции."),
+    "studhub-editor": ("Редакционный цикл",
+        "Материал проходит согласование, очередь и проверку доставки. Одобрение редактором не равнозначно фактической публикации.",
+        "Подготовка карточек → модуль согласования → публикация → проверка подтверждения доставки.",
+        "Внутренний инструмент редакции. Приватные рабочие данные, доступы и служебные адреса не раскрываются."),
+}
+
+
+def product_case(row):
+    slug, name, status, audience, scenario, architecture, service = row
+    headline, context, pipeline, limitation = PRODUCT_CASES[slug]
+    fmt = "bot" if service == "telegram" else service
+    steps = "".join(f'<li><span aria-hidden="true">{i:02}</span>{escape(step)}</li>'
+                    for i, step in enumerate(PRODUCT_FLOWS[slug], 1))
+    related = "".join(f'<li><a href="./product-{escape(other_slug, quote=True)}.html">{escape(other_name)} ↗</a></li>'
+                      for other_slug, other_name, *_ in PRODUCTS if other_slug != slug)
+    return f"""<div class="product-case">
+      <nav class="route-links product-back" aria-label="Навигация по кейсу"><a href="./products.html#{escape(slug, quote=True)}">← Product Lab</a><a href="./services.html#{service}">Направление разработки ↗</a></nav>
+      <section class="tile lab-card product-case-hero" id="{escape(slug, quote=True)}" aria-labelledby="product-context-title">
+        <div class="product-context"><p class="eyebrow">{escape(status)}</p><h2 id="product-context-title">{escape(headline)}</h2><p>{escape(context)}</p><p><strong>Для кого.</strong> {escape(audience)}</p><div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Обсудить похожий проект →</a></div></div>
+        <div>{product_visual(slug)}<p class="product-art-note">Концептуальная иллюстрация, не скриншот.</p></div>
+      </section>
+      <div class="tiles product-detail-grid">
+        <section class="tile product-detail"><p class="eyebrow">01 / Сценарий</p><h2>Как работает продукт</h2><p>{escape(scenario)}</p><div class="lab-flow"><ol role="list">{steps}</ol></div></section>
+        <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>{escape(architecture)}</p><div class="product-pipeline"><p>{escape(pipeline)}</p></div></section>
+        <section class="tile product-detail product-limits"><p class="eyebrow">03 / Границы кейса</p><h2>Что важно знать</h2><p>{escape(limitation)}</p><p>Описание основано на проектной документации. Реальные пользовательские данные и закрытый код не публикуются.</p></section>
+      </div>
+      <section class="tile product-next"><div><p class="eyebrow">Обсудим вашу задачу</p><h2>Нужен похожий сервис?</h2><p>Бриф поможет описать требования. Стоимость и сроки определяются после уточнения объёма.</p></div><div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Подготовить бриф →</a><a href="{TELEGRAM}">Написать в Telegram ↗</a></div></section>
+      <nav class="product-related" aria-label="Другие продукты"><h2>Другие продукты</h2><ul class="route-links" role="list">{related}</ul></nav>
+    </div>"""
+
+
 def lab():
-    return '<div class="tiles">' + "\n".join(
-        f"""<article class="tile" id="{slug}">
-      <p class="eyebrow">{status}</p><h2>{name}</h2><p><strong>{audience}</strong></p>
-      <p>{scenario}</p><p><strong>Архитектура.</strong> {architecture}</p>
-      <div class="route-links"><a href="./services.html#{service}">Похожая разработка →</a><a href="{TELEGRAM}">Запросить показ ↗</a></div>
-    </article>""" for slug, name, status, audience, scenario, architecture, service in PRODUCTS
-    ) + "</div>"
+    links = "\n".join(f'<a href="#{escape(slug, quote=True)}">{escape(name)}</a>'
+                      for slug, name, *_ in PRODUCTS)
+    directory = '<nav class="route-links directory" aria-label="Продукты">' + links + '</nav>'
+    cards = []
+    for number, (slug, name, status, audience, scenario, architecture, service) in enumerate(PRODUCTS, 1):
+        steps = "".join(f'<li><span aria-hidden="true">{i:02}</span>{escape(step)}</li>'
+                        for i, step in enumerate(PRODUCT_FLOWS[slug], 1))
+        fmt = "bot" if service == "telegram" else service
+        cards.append(f"""<article class="tile lab-card" id="{escape(slug, quote=True)}" aria-labelledby="{escape(slug, quote=True)}-title">
+      {product_visual(slug)}
+      <div class="lab-card-head"><p class="eyebrow">{escape(status)}</p><span class="lab-index" aria-hidden="true">{number:02}</span></div>
+      <h2 id="{escape(slug, quote=True)}-title">{escape(name)}</h2><p class="lab-audience">{escape(audience)}</p>
+      <p>{escape(scenario)}</p>
+      <div class="lab-flow"><h3>Как это работает</h3><ol role="list">{steps}</ol><p>Схема сценария, не скриншот интерфейса.</p></div>
+      <details class="lab-tech"><summary>Архитектура и технологии</summary><p>{escape(architecture)}</p></details>
+      <div class="route-links lab-actions"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Обсудить похожий проект <span aria-hidden="true">→</span><span class="sr-only"> — {escape(name)}</span></a><a class="lab-case-link" href="./product-{escape(slug, quote=True)}.html">Разбор продукта<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="./services.html#{service}">Услуги<span class="sr-only"> — {escape(name)}</span> ↗</a><a href="{TELEGRAM}">Запросить показ<span class="sr-only"> — {escape(name)}</span> ↗</a></div>
+    </article>""")
+    return directory + '<div class="tiles lab-grid">' + "\n".join(cards) + "</div>"
 
 
 def build():
     page("services", "Услуги разработки",
          "От разработки сайта на заказ до автоматизации бизнеса. Выберите задачу, посмотрите пример и соберите бриф для оценки.", service_catalogue())
     page("products", "Product Lab",
-         "Мои продукты на стадии MVP и закрытого пилота. Публичных демоверсий пока нет. Возможность показа можно обсудить лично.", lab())
+         "Собственные и командные продукты, MVP и внутренние инструменты. Описания показывают реализованные сценарии по документации, а не гарантируют доступность публичной версии. Возможность показа обсуждается лично.", lab())
+    for row in PRODUCTS:
+        slug, name, _, _, scenario, *_ = row
+        page(f"product-{slug}", name, scenario, product_case(row))
     projects = fragment('<section class="section container" id="projects"', '<section class="section container" id="about"')
     projects = projects.replace('<a class="button button-secondary" href="./projects.html">Каталог проектов →</a>',
                                 '<a class="button button-primary" href="./brief.html">Обсудить похожий проект →</a>')

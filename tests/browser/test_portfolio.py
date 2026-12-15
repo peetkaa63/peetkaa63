@@ -257,6 +257,122 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             context.close()
 
+    def test_homepage_product_showcase_and_current_page(self):
+        self.page.set_viewport_size({'width': 320, 'height': 850})
+        self.visit()
+        expect(self.page.locator('.lab-showcase-link')).to_have_count(6)
+        expect(self.page.locator('.hero-direct-contact')).to_have_attribute('href', 'https://t.me/rove63')
+        self.assert_no_overflow()
+        self.page.locator('.lab-preview-chistivo').click()
+        expect(self.page).to_have_url(self.base + 'products.html#chistivo')
+        expect(self.page.locator('#mobile-nav a[aria-current="page"]')).to_have_attribute('href', './products.html')
+        self.page.set_viewport_size({'width': 1440, 'height': 900})
+        expect(self.page.locator('.desktop-nav a[aria-current="page"]')).to_be_visible()
+        self.page.locator('#studhub-editor').scroll_into_view_if_needed()
+        expect(self.page.locator('.desktop-nav a[aria-current="page"]')).to_have_attribute('href', './products.html')
+        self.assert_no_overflow()
+        no_js = self.browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
+        try:
+            page = no_js.new_page()
+            page.goto(self.base)
+            page.locator('.lab-preview-tender-hunter').click()
+            expect(page).to_have_url(self.base + 'products.html#tender-hunter')
+            expect(page.locator('#mobile-nav a[aria-current="page"]')).to_be_visible()
+        finally:
+            no_js.close()
+
+    def test_product_lab_artwork_and_keyboard_navigation(self):
+        for width in (320, 1440):
+            self.page.set_viewport_size({'width': width, 'height': 850})
+            self.visit('products.html')
+            expect(self.page.locator('.lab-visual')).to_have_count(6)
+            for artwork in self.page.locator('.lab-visual').all():
+                expect(artwork).to_have_attribute('aria-hidden', 'true')
+                expect(artwork.locator('svg')).to_have_attribute('focusable', 'false')
+                expect(artwork).to_be_visible()
+            self.assert_no_overflow()
+            jump = self.page.locator('.directory a[href="#tender-hunter"]')
+            jump.focus()
+            self.page.keyboard.press('Enter')
+            expect(self.page.locator('#tender-hunter')).to_be_focused()
+            expect(self.page.locator('#tender-hunter')).to_have_attribute('aria-labelledby', 'tender-hunter-title')
+            self.page.locator('#tender-hunter .lab-tech summary').click()
+            expect(self.page.locator('#tender-hunter .lab-tech p')).to_be_visible()
+            self.assert_accessible()
+
+    def test_product_lab_scenarios_and_brief(self):
+        self.page.set_viewport_size({'width': 320, 'height': 850})
+        self.visit('products.html')
+        expect(self.page.locator('.lab-card')).to_have_count(6)
+        for card in self.page.locator('.lab-card').all():
+            expect(card.locator('.lab-flow li')).to_have_count(4)
+            expect(card.locator('.lab-flow')).to_contain_text('не скриншот')
+        self.assert_no_overflow()
+        self.page.locator('#chistivo .lab-tech summary').click()
+        expect(self.page.locator('#chistivo .lab-tech p')).to_be_visible()
+        self.page.locator('#chistivo .lab-actions .button').click()
+        expect(self.page.locator('#brief-type')).to_have_value('mini-apps')
+        no_js = self.browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
+        try:
+            page = no_js.new_page()
+            page.goto(self.base + 'products.html')
+            expect(page.locator('#tender-hunter .lab-flow li')).to_have_count(4)
+            page.locator('#tender-hunter .lab-tech summary').click()
+            expect(page.locator('#tender-hunter .lab-tech p')).to_be_visible()
+        finally:
+            no_js.close()
+
+    def test_product_case_routes_and_context(self):
+        self.page.set_viewport_size({'width': 390, 'height': 850})
+        for slug in ('vexlo', 'zadly', 'support', 'chistivo', 'tender-hunter', 'studhub-editor'):
+            with self.subTest(slug=slug):
+                self.visit('products.html')
+                self.page.locator(f'#{slug} .lab-case-link').click()
+                expect(self.page).to_have_url(self.base + f'product-{slug}.html')
+                expect(self.page.locator('h1')).to_be_visible()
+                expect(self.page.locator('.product-detail-grid .lab-flow li')).to_have_count(4)
+                expect(self.page.locator('.product-related li')).to_have_count(5)
+                expect(self.page.locator('.product-limits')).to_be_visible()
+                self.assert_no_overflow()
+                self.page.locator('.product-context .button').click()
+                expect(self.page.locator('#brief-example')).to_have_value(slug)
+
+    def test_product_brief_context_and_private_progress(self):
+        self.page.set_viewport_size({'width': 390, 'height': 850})
+        self.visit('products.html')
+        self.page.locator('#chistivo .lab-actions .button').click()
+        expect(self.page.locator('#brief-type')).to_have_value('mini-apps')
+        expect(self.page.locator('#brief-example')).to_have_value('chistivo')
+        expect(self.page.locator('#brief-progress')).to_contain_text('Заполнено полей: 2 из')
+        requests = []
+        self.page.on('request', lambda request: requests.append(request.url))
+        self.page.locator('#brief-goal').fill('Локальный черновик')
+        expect(self.page.locator('#brief-progress')).to_contain_text('Заполнено полей: 3 из')
+        self.assertIn('Пример проекта: Чистиво', self.page.locator('#brief-message').input_value())
+        self.page.locator('.brief-overview a').click()
+        expect(self.page.locator('#brief-message')).to_be_focused()
+        self.page.locator('#brief-example').select_option('')
+        expect(self.page.locator('#brief-progress')).to_contain_text('Заполнено полей: 2 из')
+        self.assertNotIn('Пример проекта:', self.page.locator('#brief-message').input_value())
+        self.assertNotIn('Локальный черновик', self.page.evaluate('JSON.stringify([localStorage, sessionStorage, location.href])'))
+        self.assertEqual(self.page.locator('.brief-telegram').get_attribute('href'), 'https://t.me/rove63')
+        self.assertEqual(requests, [])
+        self.assert_no_overflow()
+
+    def test_product_brief_context_rejects_unknown_and_duplicate_values(self):
+        for query in ('?example=unknown#project-brief',
+                      '?example=%3Cscript%3E#project-brief',
+                      '?example=chistivo&example=zadly#project-brief',
+                      '?example=chistivo'):
+            with self.subTest(query=query):
+                self.visit('brief.html' + query)
+                expect(self.page.locator('#brief-example')).to_have_value('')
+        self.visit('brief.html?example=chistivo#project-brief')
+        self.page.locator('#brief-example').select_option('zadly')
+        self.page.evaluate('window.dispatchEvent(new PageTransitionEvent("pageshow", {persisted: true}))')
+        expect(self.page.locator('#brief-example')).to_have_value('zadly')
+        self.assertIn('Пример проекта: Zadly', self.page.locator('#brief-message').input_value())
+
     def test_commercial_service_to_private_telegram_draft(self):
         self.visit('services.html')
         formats = self.page.locator('article .button').evaluate_all(

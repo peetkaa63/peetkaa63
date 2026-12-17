@@ -25,7 +25,7 @@ def render_page(slug, title, description, body, *, gallery=False):
     # Static current-page state is available before JavaScript, in both menus.
     header = header.replace(f'href="./{slug}.html"', f'href="./{slug}.html" aria-current="page"')
     url = BASE + slug + ".html"
-    heading = escape(title) + " | PEETKAA63"
+    heading = escape(title) if title.startswith("Пётр Кабанов") else escape(title) + " | Пётр Кабанов"
     header = re.sub(r"<title>.*?</title>", f"<title>{heading}</title>", header)
     for key, value in [("og:title", heading), ("og:description", escape(description)),
                        ("description", escape(description)), ("og:url", url)]:
@@ -34,7 +34,7 @@ def render_page(slug, title, description, body, *, gallery=False):
     footer = fragment("<footer", "</footer>") + "</footer>"
     dialog = fragment("<dialog", "</dialog>") + "</dialog>" if gallery else ""
     html = f"""{header}<main class="inner container" id="main">
-    <p class="eyebrow" id="top"><a href="./index.html">← Главная</a> / PEETKAA63</p>
+    <p class="eyebrow" id="top"><a href="./index.html">← Главная</a> / Пётр Кабанов</p>
     <h1>{escape(title)}</h1>
     <p class="intro">{escape(description)}</p>
     {body}
@@ -62,30 +62,53 @@ EXAMPLES = {
 }
 
 
+SERVICE_GROUPS = (
+    ("sites", "Сайты и веб-приложения", "Представить услугу, принимать заявки и работать с данными.", ("landing", "corporate", "web")),
+    ("messengers", "Боты и Mini Apps", "Перенести общение и пользовательские сценарии в мессенджер.", ("telegram", "mini-apps", "max")),
+    ("automation", "Автоматизация и AI", "Связать системы, обработать данные и сократить ручные операции.", ("automation", "integrations", "ai")),
+    ("engineering", "Развитие продуктов", "Запустить первую версию, разработать API или улучшить существующий сервис.", ("mvp", "api", "upgrade")),
+)
+
+
+def grouped_services(cards):
+    """Render every catalogue entry once; fail on missing or duplicate membership."""
+    slugs = [slug for _, _, _, members in SERVICE_GROUPS for slug in members]
+    if len(slugs) != len(set(slugs)) or set(slugs) != set(cards):
+        raise ValueError("Every service must belong to exactly one group")
+    links, groups = [], []
+    for number, (key, title, description, members) in enumerate(SERVICE_GROUPS, 1):
+        links.append(f'<a href="#service-group-{key}"><span class="service-route-number">{number:02} /</span><strong>{escape(title)}</strong><small>{escape(description)}</small><span class="service-route-arrow" aria-hidden="true">↓</span></a>')
+        groups.append(f'''<section class="service-catalogue-group" id="service-group-{key}" aria-labelledby="service-group-{key}-title">
+      <div class="service-group-heading"><p class="eyebrow">{number:02} / Направление</p><h2 id="service-group-{key}-title">{escape(title)}</h2><p>{escape(description)}</p></div>
+      <div class="tiles service-catalogue-grid">{chr(10).join(cards[slug] for slug in members)}</div>
+    </section>''')
+    return '''<nav class="service-route-index" aria-label="Выбрать направление">''' + "\n".join(links) + '''</nav>
+    <section class="service-estimate" aria-labelledby="service-estimate-title"><div><p class="eyebrow">Стоимость и сроки</p><h2 id="service-estimate-title">Сначала задача, потом оценка.</h2><p>Фиксированная цена без требований может ввести в заблуждение. Опишите ожидаемый результат, сроки и интеграции — уточним объём, критерии готовности и стоимость до начала работ.</p></div><div class="service-estimate-actions"><a class="button button-primary" href="./brief.html#project-brief">Подготовить бриф →</a><a href="https://t.me/rove63">Написать в Telegram ↗</a></div></section>
+    <div class="service-catalogue">''' + "\n".join(groups) + '</div>'
+
+
 def service_catalogue():
-    links, cards = [], []
+    cards = {}
     for number, item in enumerate(SERVICES, 1):
         path, example = EXAMPLES[item.example]
         fmt = "bot" if item.slug == "telegram" else item.slug
-        links.append(f'<a href="#{item.slug}">{escape(item.title)}</a>')
         price = ""
         if item.approved_from_rub is not None:
             if type(item.approved_from_rub) is not int or item.approved_from_rub <= 0:
                 raise ValueError(item.slug)
             price = f"<p>От {item.approved_from_rub:,} ₽</p>".replace(",", " ")
-        cards.append(f"""<article class="tile" id="{item.slug}">
+        cards[item.slug] = f"""<article class="tile" id="{item.slug}">
       <p class="eyebrow">{number:02} / <a href="./{path}">{example} ↗</a></p>
-      <h2>{escape(item.title)}</h2>
+      <h3>{escape(item.title)}</h3>
       <p>{escape(item.task)}</p>
       <p><strong>Возможный состав.</strong> {escape(item.scope)}</p>
       <p><strong>Этапы.</strong> {escape(item.steps)}</p>
       <p><strong>Результат.</strong> {escape(item.result)}</p>
       {price}
       <details><summary>{escape(item.question)}</summary><p>{escape(item.answer)}</p></details>
-      <details><summary>Как узнать стоимость?</summary><p>Заполните бриф и пришлите его в Telegram. Для оценки уточним объём, сроки и внешние зависимости.</p></details>
       <div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}#project-brief">Обсудить проект →</a><a href="{TELEGRAM}">Telegram ↗</a></div>
-    </article>""")
-    return '<nav class="route-links directory" aria-label="Направления">' + "\n".join(links) + '</nav><div class="tiles">' + "\n".join(cards) + '</div>'
+    </article>"""
+    return grouped_services(cards)
 
 
 PRODUCTS = [
@@ -165,12 +188,48 @@ PRODUCT_CASES = {
 }
 
 
+PRODUCT_STEP_DETAILS = {
+    "vexlo": ("Посетитель видит услуги, сгруппированные по категориям.", "Выбирает нужную услугу и знакомится с предложением.", "Оставляет обращение без регистрации.", "Менеджер получает обращение в рабочей панели."),
+    "zadly": ("Пользователь отправляет учебный материал или формулирует вопрос.", "Бот формирует ответ с учётом доступного контекста.", "Пользователь продолжает диалог по материалу.", "При необходимости открывает отдельный сценарий консультации."),
+    "support": ("Пользователь указывает, по какому сервису нужна помощь.", "Создаётся обращение, связанное с темой операторов.", "Оператор отвечает пользователю, не раскрывая внутренние заметки.", "После завершения работы обращение закрывается."),
+    "chistivo": ("Клиент задаёт параметры необходимой уборки.", "Оформляет заказ через клиентский интерфейс.", "Диспетчер назначает исполнителя в рабочем кабинете.", "Исполнитель отмечает ход работ; результат проверяется."),
+    "tender-hunter": ("Пользователь задаёт профиль поиска интересующих закупок.", "Уточняет параметры и отбирает подходящие карточки.", "Изучает условия и доступные документы закупки.", "Сохраняет интересные позиции для дальнейшей работы."),
+    "studhub-editor": ("Редактор подготавливает карточку материала.", "Материал проходит согласование и правки.", "Одобренная карточка попадает в очередь публикаций.", "Факт доставки проверяется отдельно от согласования."),
+}
+
+PRODUCT_DISCOVERY = {
+    "vexlo": ("Каталог и путь до заявки", ("Какие услуги нужно представить и как их группировать?", "Какие поля нужны в заявке и кому она поступает?", "Кто будет обновлять каталог и обрабатывать обращения?")),
+    "zadly": ("Ассистент для работы с материалами", ("С какими форматами документов и темами предстоит работать?", "Как проверять качество ответа и когда передавать вопрос человеку?", "Какие данные допустимо передавать модели?")),
+    "support": ("Единая очередь поддержки", ("Из каких сервисов и каналов приходят обращения?", "Кто отвечает на вопросы и как распределяются темы?", "Какие заметки и данные должны оставаться внутри команды?")),
+    "chistivo": ("Приём и сопровождение заказов", ("Какие параметры, этапы и роли есть у заказа?", "Как назначаются исполнители и принимается результат?", "Какие правила оплаты, отмены и возвратов нужно учесть?")),
+    "tender-hunter": ("Поиск и отбор данных", ("Какие источники доступны и на каких условиях?", "По каким критериям пользователь отбирает подходящие записи?", "Какие документы и действия нужны после отбора?")),
+    "studhub-editor": ("Редакционный процесс", ("Кто готовит, согласует и выпускает материалы?", "Какие каналы, правила очереди и статусы нужны?", "Как подтверждать доставку и обрабатывать сбои?")),
+}
+
+
+def product_steps(slug):
+    """Expand the documented four-step flow without changing the product catalogue."""
+    labels, descriptions = PRODUCT_FLOWS[slug], PRODUCT_STEP_DETAILS[slug]
+    if len(labels) != 4 or len(descriptions) != 4 or not all(text.strip() for text in descriptions):
+        raise ValueError(f"Invalid product flow: {slug}")
+    return "".join(f'<li><span class="case-step-number" aria-hidden="true">{i:02}</span><div><strong>{escape(label)}</strong><p>{escape(description)}</p></div></li>'
+                   for i, (label, description) in enumerate(zip(labels, descriptions), 1))
+
+
+def product_discovery(slug):
+    title, questions = PRODUCT_DISCOVERY[slug]
+    if len(questions) != 3 or not all(question.strip() for question in questions):
+        raise ValueError(f"Invalid discovery questions: {slug}")
+    items = "".join(f'<li><span aria-hidden="true">{i:02}</span><p>{escape(question)}</p></li>'
+                    for i, question in enumerate(questions, 1))
+    return f'''<section class="tile product-discovery" aria-labelledby="product-discovery-title"><div><p class="eyebrow">04 / Для вашего проекта</p><h2 id="product-discovery-title">{escape(title)}</h2><p>Если вам нужен похожий сервис, эти вопросы помогут определить объём работ. Это вопросы для нового проекта, а не утверждения о текущих возможностях продукта.</p></div><div><h3>Что уточнить перед оценкой</h3><ol>{items}</ol></div></section>'''
+
+
 def product_case(row):
     slug, name, status, audience, scenario, architecture, service = row
     headline, context, pipeline, limitation = PRODUCT_CASES[slug]
     fmt = "bot" if service == "telegram" else service
-    steps = "".join(f'<li><span aria-hidden="true">{i:02}</span>{escape(step)}</li>'
-                    for i, step in enumerate(PRODUCT_FLOWS[slug], 1))
+    steps = product_steps(slug)
     related = "".join(f'<li><a href="./product-{escape(other_slug, quote=True)}.html">{escape(other_name)} ↗</a></li>'
                       for other_slug, other_name, *_ in PRODUCTS if other_slug != slug)
     return f"""<div class="product-case">
@@ -184,6 +243,7 @@ def product_case(row):
         <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>{escape(architecture)}</p><div class="product-pipeline"><p>{escape(pipeline)}</p></div></section>
         <section class="tile product-detail product-limits"><p class="eyebrow">03 / Границы кейса</p><h2>Что важно знать</h2><p>{escape(limitation)}</p><p>Описание основано на проектной документации. Реальные пользовательские данные и закрытый код не публикуются.</p></section>
       </div>
+      {product_discovery(slug)}
       <section class="tile product-next"><div><p class="eyebrow">Обсудим вашу задачу</p><h2>Нужен похожий сервис?</h2><p>Бриф поможет описать требования. Стоимость и сроки определяются после уточнения объёма.</p></div><div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Подготовить бриф →</a><a href="{TELEGRAM}">Написать в Telegram ↗</a></div></section>
       <nav class="product-related" aria-label="Другие продукты"><h2>Другие продукты</h2><ul class="route-links" role="list">{related}</ul></nav>
     </div>"""
@@ -210,6 +270,78 @@ def lab():
     return directory + '<div class="tiles lab-grid">' + "\n".join(cards) + "</div>"
 
 
+def project_directory():
+    """Index the five project cards and six Product Lab case pages by user task."""
+    return """<nav class="project-directory screen-only" aria-labelledby="project-directory-title">
+        <div class="project-directory-head"><p class="eyebrow">11 проектов / 4 задачи</p><h3 id="project-directory-title">Найдите близкий вам сценарий.</h3><p>Пять командных работ раскрываются ниже, ещё шесть продуктов — на отдельных страницах с описанием сценариев и ограничений.</p></div>
+        <form class="project-search" role="search" aria-label="Поиск по проектам" hidden>
+          <div class="project-search-field"><label for="project-search-input">Найти проект</label><input id="project-search-input" type="search" placeholder="Например, Telegram или заявки" autocomplete="off" maxlength="120" aria-controls="project-directory-results"></div>
+          <div class="project-search-field"><label for="project-search-group">Направление</label><select id="project-search-group" aria-controls="project-directory-results"><option value="">Все направления</option></select></div>
+          <button class="project-search-reset" type="button">Сбросить</button>
+          <p class="project-search-status" role="status" aria-live="polite" aria-atomic="true">Показано 11 из 11 проектов</p>
+        </form>
+        <div class="project-directory-grid" id="project-directory-results">
+          <section class="project-directory-group" aria-labelledby="directory-community"><p class="directory-index" aria-hidden="true">01</p><h4 id="directory-community">Сообщества и поддержка</h4><ul>
+            <li data-search="StudHubMeet Telegram телеграм бот Mini App знакомства"><a href="#studmeet-project"><span><strong>StudMeet</strong><small>Анкеты, поиск и общение</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот очередь редакция модерация"><a href="#predlozhka-project"><span><strong>Предложка ФУ</strong><small>Модерация и публикации</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот поддержка обращения"><a href="./product-support.html"><span><strong>StudHubSupport</strong><small>Обращения и работа операторов</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-operations"><p class="directory-index" aria-hidden="true">02</p><h4 id="directory-operations">Заявки и операционные процессы</h4><ul>
+            <li data-search="сайт веб web каталог заявки"><a href="./product-vexlo.html"><span><strong>Vexlo</strong><small>Каталог услуг и приём заявок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="Telegram телеграм Mini App бот уборка заявки"><a href="./product-chistivo.html"><span><strong>Чистиво</strong><small>Заказы и назначение исполнителя</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="веб web склад учет учёт"><a href="#warehouse-project"><span><strong>Smart Warehouse</strong><small>Прототип учёта запасов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-data"><p class="directory-index" aria-hidden="true">03</p><h4 id="directory-data">Данные и автоматизация</h4><ul>
+            <li data-search="веб web тендеры закупки поиск фильтры"><a href="./product-tender-hunter.html"><span><strong>Tender Hunter</strong><small>Поиск и отбор закупок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="AI ИИ QA тестирование автоматизация"><a href="#testops-project"><span><strong>TestOps Copilot</strong><small>Фоновая генерация тест-кейсов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм автоматизация редакция"><a href="./product-studhub-editor.html"><span><strong>StudHub · редакция</strong><small>Согласование и очередь публикаций</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-learning"><p class="directory-index" aria-hidden="true">04</p><h4 id="directory-learning">Обучение и AI</h4><ul>
+            <li data-search="веб web API backend образование"><a href="#learn-project"><span><strong>Commit to Learn</strong><small>Учебная платформа и backend</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот AI ИИ документы"><a href="./product-zadly.html"><span><strong>Zadly</strong><small>Вопросы по документам в Telegram</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+        </div>
+        <div class="project-search-empty" hidden><p><strong>Подходящих проектов не найдено.</strong></p><p>Попробуйте другое слово или выберите все направления.</p></div>
+        <p class="project-directory-note">Собственные и командные разработки, MVP и прототипы. Статус и доступность исходников указаны в описаниях проектов.</p>
+      </nav>"""
+
+
+def contact_landing():
+    """Distinct paths for commercial inquiries and career opportunities."""
+    return """<div class="contact-landing">
+      <section class="contact-landing-hero" aria-labelledby="contact-channel-title">
+        <div class="contact-landing-intro"><p class="eyebrow">Прямой контакт / Telegram</p><h2 id="contact-channel-title">Обсудим вашу задачу.</h2><p>Можно начать с короткого сообщения. Расскажите, что хотите создать, улучшить или предложить — дальше определим подходящий формат сотрудничества.</p></div>
+        <div class="contact-channel"><p class="contact-channel-label">Пётр Кабанов</p><p class="contact-channel-handle"><a href="https://t.me/rove63">@rove63 <span aria-hidden="true">↗</span></a></p><p class="contact-channel-location">Москва / онлайн</p><div class="contact-channel-actions"><a class="button button-primary" href="https://t.me/rove63">Написать в Telegram <span aria-hidden="true">↗</span></a><button type="button" class="copy-button contact-copy" data-copy="@rove63" data-feedback="contact-copy-status" data-success="Имя скопировано. Найдите @rove63 в Telegram." data-error="Не удалось скопировать. Используйте имя @rove63 вручную." hidden>Скопировать имя</button></div><p class="copy-feedback" id="contact-copy-status" role="status" aria-live="polite"></p></div>
+      </section>
+      <div class="contact-intents" aria-label="Выберите цель обращения">
+        <section class="contact-intent" aria-labelledby="contact-project-title"><p class="contact-intent-index">01 / Разработка</p><h2 id="contact-project-title">Есть идея или проект?</h2><p>Сайты, Telegram-боты, Mini Apps, веб-приложения и автоматизация.</p><h3>Что полезно указать</h3><ul><li>Для кого нужен сервис и какую задачу он решает.</li><li>Какие функции важны в первой версии.</li><li>Есть ли сроки, ориентир по бюджету или макет.</li></ul><div class="contact-intent-actions"><a class="button button-primary" href="./brief.html#project-brief">Подготовить бриф <span aria-hidden="true">↗</span></a><a href="./projects.html">Посмотреть проекты <span aria-hidden="true">↗</span></a></div></section>
+        <section class="contact-intent" aria-labelledby="contact-career-title"><p class="contact-intent-index">02 / Сотрудничество</p><h2 id="contact-career-title">Ищете разработчика?</h2><p>Готов обсудить вакансию, стажировку или участие в командном проекте.</p><h3>Что полезно указать</h3><ul><li>Название команды или продукта.</li><li>Задачи, предполагаемый стек и формат участия.</li><li>Условия и следующий этап знакомства.</li></ul><div class="contact-intent-actions"><a class="button button-secondary" href="./resume.html">Посмотреть резюме <span aria-hidden="true">↗</span></a><a href="https://github.com/peetkaa63">GitHub <span aria-hidden="true">↗</span></a></div></section>
+      </div>
+      <div role="group" class="contact-privacy" aria-label="Безопасность первого обращения"><p class="eyebrow">Важно</p><p>Для первого обращения достаточно общего описания. Не отправляйте пароли, токены, персональные данные пользователей или закрытые документы. Доступы и способ передачи материалов согласуем отдельно.</p></div>
+    </div>"""
+
+
+def resume_profile(skills):
+    """Reuse the documented skills and present only supported project experience."""
+    return """<div class="resume-layout">
+      <section class="resume-overview" aria-labelledby="resume-overview-title">
+        <div><p class="eyebrow">Профессиональный профиль</p><h2 id="resume-overview-title">Разработка на стыке интерфейсов, API и данных.</h2><p>Интересуюсь backend-разработкой и созданием прикладных сервисов. В командных проектах работаю с пользовательскими сценариями, интеграциями и проверкой изменений.</p></div>
+        <div class="resume-contact screen-only"><p class="resume-contact-label">Связаться со мной</p><a class="button button-primary" href="https://t.me/rove63">Telegram @rove63 <span aria-hidden="true">↗</span></a><a href="https://github.com/peetkaa63">GitHub <span aria-hidden="true">↗</span></a><button type="button" class="profile-print resume-print" data-print-profile hidden>Сохранить резюме в PDF</button></div>
+      </section>
+      <p class="profile-print-links"><a href="https://t.me/rove63">t.me/rove63</a><a href="https://github.com/peetkaa63">github.com/peetkaa63</a></p>
+      <section class="resume-experience" aria-labelledby="resume-experience-title">
+        <p class="eyebrow">01 / Практика</p><h2 id="resume-experience-title">Проектный опыт</h2>
+        <div class="resume-experience-list">
+          <article class="resume-entry"><div><p class="resume-entry-label">Telegram / Mini App</p><h3>StudMeet</h3></div><div><p>Связывал сценарии бота, Mini App и API. Работал над анкетами и административными функциями.</p><a href="./projects/studhubmeet.html">Разбор проекта <span aria-hidden="true">↗</span><span class="sr-only"> StudMeet</span></a></div></article>
+          <article class="resume-entry"><div><p class="resume-entry-label">Модерация и автоматизация</p><h3>Предложка ФУ</h3></div><div><p>Работал с очередью публикаций, модерацией и надёжностью уведомлений в Telegram.</p><a href="./projects/predlozhka-fu.html">Разбор проекта <span aria-hidden="true">↗</span><span class="sr-only"> Предложка ФУ</span></a></div></article>
+          <article class="resume-entry"><div><p class="resume-entry-label">Backend / EdTech</p><h3>Commit to Learn</h3></div><div><p>Участвовал в backend-разработке командной учебной платформы. В кейсе разбираю путь запроса от маршрута до базы данных.</p><a href="./projects/commit-to-learn.html">Разбор проекта <span aria-hidden="true">↗</span><span class="sr-only"> Commit to Learn</span></a></div></article>
+        </div>
+        <p class="resume-evidence-note">Проектная и командная практика; не представлена как опыт работы по найму.</p>
+      </section>
+      <section class="resume-education" aria-labelledby="resume-education-title"><div><p class="eyebrow">02 / Образование</p><h2 id="resume-education-title">Финансовый университет</h2></div><div><p><strong>Информационная безопасность в кредитно-финансовой сфере.</strong></p><p>Профильное образование помогает учитывать контроль доступа, обработку данных и надёжность сервисов при разработке.</p></div></section>
+""" + skills.replace('<h3 id="skills-title">Рабочий стек</h3>', '<h2 id="skills-title">Рабочий стек</h2>').rstrip() + '\n    </div>'
+
+
 def build():
     page("services", "Услуги разработки",
          "От разработки сайта на заказ до автоматизации бизнеса. Выберите задачу, посмотрите пример и соберите бриф для оценки.", service_catalogue())
@@ -219,6 +351,10 @@ def build():
         slug, name, _, _, scenario, *_ = row
         page(f"product-{slug}", name, scenario, product_case(row))
     projects = fragment('<section class="section container" id="projects"', '<section class="section container" id="about"')
+    projects, count = re.subn(r'<nav class="project-jump-nav"[^>]*>.*?</nav>',
+                              lambda _: project_directory(), projects, flags=re.S)
+    if count != 1:
+        raise ValueError("Expected exactly one project jump navigation")
     projects = projects.replace('<a class="button button-secondary" href="./projects.html">Каталог проектов →</a>',
                                 '<a class="button button-primary" href="./brief.html">Обсудить похожий проект →</a>')
     page("projects", "Каталог проектов",
@@ -228,23 +364,14 @@ def build():
          "Выберите функции и скопируйте черновик в Telegram. Стоимость и сроки обсудим после уточнения требований.",
          contact.replace('<details class="contact-brief">', '<details class="contact-brief" open>'))
     page("contacts", "Контакты",
-         "Я Пётр, работаю онлайн из Москвы. В Telegram можно обсудить разработку, сотрудничество или вакансию.",
-         """<div class="tiles">
-    <section class="tile"><h2>Для заказчиков</h2><p>Расскажите, кто будет пользоваться продуктом и какую задачу нужно решить. Если есть макет, пригодится ссылка без закрытых данных.</p>
-    <div class="route-links"><a class="button button-primary" href="https://t.me/rove63">Написать @rove63 ↗</a><a href="./brief.html">Собрать бриф →</a></div></section>
-    <section class="tile"><h2>Для работодателей</h2><p>Буду рад узнать о продукте, задачах разработчика и формате работы.</p>
-    <div class="route-links"><a href="./resume.html">Резюме →</a><a href="https://github.com/peetkaa63">GitHub ↗</a><a href="https://t.me/rove63">Telegram ↗</a></div></section></div>""")
+         "Я Пётр Кабанов, работаю онлайн из Москвы. В Telegram можно обсудить разработку, сотрудничество или вакансию.",
+         contact_landing())
     about = fragment('<section class="section container" id="about"', '<section class="contact-section')
     page("about", "Обо мне", "Я самостоятельно веду разработку и участвую в командных проектах. Здесь собрал стек, пример работы с кодом и этапы сотрудничества.", about)
     skills = fragment('<div class="skills-section', '<div class="engineering">')
-    page("resume", "Пётр · веб-разработчик",
+    page("resume", "Пётр Кабанов · веб-разработчик",
          "Москва · Финансовый университет. Разрабатываю веб-приложения, Telegram-сервисы и API. В командных проектах работаю над серверной логикой и интеграциями.",
-         """<div class="route-links"><a href="https://t.me/rove63">Telegram @rove63 ↗</a><a href="https://github.com/peetkaa63">GitHub ↗</a></div>
-    <p class="profile-print-links">t.me/rove63 · github.com/peetkaa63</p>
-    <h2>Проектный опыт</h2><div class="tiles">
-    <section class="tile"><h3><a href="./projects/studhubmeet.html">StudHubMeet ↗</a></h3><p>Связывал сценарии бота, Mini App и API. Работал над анкетами и административными функциями.</p></section>
-    <section class="tile"><h3><a href="./projects/predlozhka-fu.html">Предложка ФУ ↗</a></h3><p>Работал с очередью публикаций, модерацией и надёжностью уведомлений в Telegram.</p></section>
-    <section class="tile"><h3><a href="./projects/commit-to-learn.html">Commit to Learn ↗</a></h3><p>Участвовал в backend-разработке командной учебной платформы. В кейсе разбираю путь запроса от маршрута до базы данных.</p></section></div>""" + skills.replace('<h3 id="skills-title">Рабочий стек</h3>', '<h2 id="skills-title">Рабочий стек</h2>'))
+         resume_profile(skills))
     page("notes", "Технический блог",
          "Разборы кода из проектов. По ссылкам в материалах можно проследить, как запрос проходит через систему.",
          """<div class="tiles">

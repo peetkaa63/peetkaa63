@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#101113">
   <meta name="description" content="Командные сервисы, учебная платформа и прототипы. В каждом кейсе показываю свой вклад, архитектуру и ограничения.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Каталог проектов | PEETKAA63">
+  <meta property="og:title" content="Каталог проектов | Пётр Кабанов">
   <meta property="og:description" content="Командные сервисы, учебная платформа и прототипы. В каждом кейсе показываю свой вклад, архитектуру и ограничения.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://peetkaa63.github.io/peetkaa63/projects.html">
   <meta property="og:image" content="https://peetkaa63.github.io/peetkaa63/assets/social-profile.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PEETKAA63 · Пётр · Веб-разработка, Telegram и AI">
+  <meta property="og:image:alt" content="Пётр Кабанов · Веб-разработка, Telegram и AI">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://peetkaa63.github.io/peetkaa63/projects.html">
   <link rel="sitemap" type="application/xml" href="./sitemap.xml">
@@ -24,15 +24,15 @@
   <link rel="stylesheet" href="./assets/themes.css">
   <link rel="stylesheet" href="./assets/print.css" media="print">
   <script src="./assets/main.js" defer></script>
-  <title>Каталог проектов | PEETKAA63</title>
+  <title>Каталог проектов | Пётр Кабанов</title>
   <link rel="stylesheet" href="./assets/studio.css" media="screen">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./index.html" aria-label="Пётр — главная">
-        <span class="monogram" aria-hidden="true"></span><span class="wordmark">PEETKAA<span>63</span></span>
+      <a class="brand" href="./index.html" aria-label="Пётр Кабанов — главная">
+        <span class="monogram" aria-hidden="true"></span><span class="wordmark">Пётр Кабанов</span>
       </a>
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a href="./services.html">Услуги</a><a href="./projects.html" aria-current="page">Проекты</a><a href="./products.html">Product Lab</a><a href="./about.html">Обо мне</a><a href="./brief.html">Бриф</a><a href="./contacts.html">Контакты</a>
@@ -53,7 +53,7 @@
     </nav>
   </header>
   <main class="inner container" id="main">
-    <p class="eyebrow" id="top"><a href="./index.html">← Главная</a> / PEETKAA63</p>
+    <p class="eyebrow" id="top"><a href="./index.html">← Главная</a> / Пётр Кабанов</p>
     <h1>Каталог проектов</h1>
     <p class="intro">Командные сервисы, учебная платформа и прототипы. В каждом кейсе показываю свой вклад, архитектуру и ограничения.</p>
     <section class="section container" id="projects" aria-labelledby="projects-title">
@@ -61,14 +61,37 @@
         <div><p class="section-kicker"><span>02 /</span> Избранные работы</p><h2 class="section-title" id="projects-title">Проекты и кейсы</h2></div>
         <p class="section-intro">Моя роль, архитектура и решения в командных проектах.</p>
       </div>
-      <nav class="project-jump-nav" aria-label="Быстрый переход к проекту">
-        <ol>
-          <li><a href="#studmeet-project"><span aria-hidden="true">01</span> StudHubMeet</a></li>
-          <li><a href="#predlozhka-project"><span aria-hidden="true">02</span> Предложка ФУ</a></li>
-          <li><a href="#testops-project"><span aria-hidden="true">03</span> TestOps Copilot</a></li>
-          <li><a href="#warehouse-project"><span aria-hidden="true">04</span> Smart Warehouse</a></li>
-          <li><a href="#learn-project"><span aria-hidden="true">05</span> Commit to Learn</a></li>
-        </ol>
+      <nav class="project-directory screen-only" aria-labelledby="project-directory-title">
+        <div class="project-directory-head"><p class="eyebrow">11 проектов / 4 задачи</p><h3 id="project-directory-title">Найдите близкий вам сценарий.</h3><p>Пять командных работ раскрываются ниже, ещё шесть продуктов — на отдельных страницах с описанием сценариев и ограничений.</p></div>
+        <form class="project-search" role="search" aria-label="Поиск по проектам" hidden>
+          <div class="project-search-field"><label for="project-search-input">Найти проект</label><input id="project-search-input" type="search" placeholder="Например, Telegram или заявки" autocomplete="off" maxlength="120" aria-controls="project-directory-results"></div>
+          <div class="project-search-field"><label for="project-search-group">Направление</label><select id="project-search-group" aria-controls="project-directory-results"><option value="">Все направления</option></select></div>
+          <button class="project-search-reset" type="button">Сбросить</button>
+          <p class="project-search-status" role="status" aria-live="polite" aria-atomic="true">Показано 11 из 11 проектов</p>
+        </form>
+        <div class="project-directory-grid" id="project-directory-results">
+          <section class="project-directory-group" aria-labelledby="directory-community"><p class="directory-index" aria-hidden="true">01</p><h4 id="directory-community">Сообщества и поддержка</h4><ul>
+            <li data-search="StudHubMeet Telegram телеграм бот Mini App знакомства"><a href="#studmeet-project"><span><strong>StudMeet</strong><small>Анкеты, поиск и общение</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот очередь редакция модерация"><a href="#predlozhka-project"><span><strong>Предложка ФУ</strong><small>Модерация и публикации</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот поддержка обращения"><a href="./product-support.html"><span><strong>StudHubSupport</strong><small>Обращения и работа операторов</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-operations"><p class="directory-index" aria-hidden="true">02</p><h4 id="directory-operations">Заявки и операционные процессы</h4><ul>
+            <li data-search="сайт веб web каталог заявки"><a href="./product-vexlo.html"><span><strong>Vexlo</strong><small>Каталог услуг и приём заявок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="Telegram телеграм Mini App бот уборка заявки"><a href="./product-chistivo.html"><span><strong>Чистиво</strong><small>Заказы и назначение исполнителя</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="веб web склад учет учёт"><a href="#warehouse-project"><span><strong>Smart Warehouse</strong><small>Прототип учёта запасов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-data"><p class="directory-index" aria-hidden="true">03</p><h4 id="directory-data">Данные и автоматизация</h4><ul>
+            <li data-search="веб web тендеры закупки поиск фильтры"><a href="./product-tender-hunter.html"><span><strong>Tender Hunter</strong><small>Поиск и отбор закупок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="AI ИИ QA тестирование автоматизация"><a href="#testops-project"><span><strong>TestOps Copilot</strong><small>Фоновая генерация тест-кейсов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм автоматизация редакция"><a href="./product-studhub-editor.html"><span><strong>StudHub · редакция</strong><small>Согласование и очередь публикаций</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-learning"><p class="directory-index" aria-hidden="true">04</p><h4 id="directory-learning">Обучение и AI</h4><ul>
+            <li data-search="веб web API backend образование"><a href="#learn-project"><span><strong>Commit to Learn</strong><small>Учебная платформа и backend</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот AI ИИ документы"><a href="./product-zadly.html"><span><strong>Zadly</strong><small>Вопросы по документам в Telegram</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+        </div>
+        <div class="project-search-empty" hidden><p><strong>Подходящих проектов не найдено.</strong></p><p>Попробуйте другое слово или выберите все направления.</p></div>
+        <p class="project-directory-note">Собственные и командные разработки, MVP и прототипы. Статус и доступность исходников указаны в описаниях проектов.</p>
       </nav>
       <div class="projects-grid">
         <article class="project-card project-product reveal" id="studmeet-project" aria-labelledby="studmeet-title">
@@ -183,7 +206,21 @@
 
 
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><span><a href="./contacts.html">© 2026 PEETKAA63 · Контакты</a></span><div class="footer-links"><button class="motion-toggle" type="button" aria-pressed="false" hidden>Без анимации</button><a href="https://github.com/peetkaa63/peetkaa63" target="_blank" rel="noopener noreferrer">Код этого сайта <span aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span><span class="sr-only">, новая вкладка</span></a><a class="back-top" href="#top">Наверх <span aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span></a></div></div></footer>
+  <footer class="site-footer footer-editorial">
+  <div class="container footer-inner">
+    <div class="footer-editorial-main">
+      <section class="footer-invitation" aria-labelledby="footer-invitation-title">
+        <p class="footer-eyebrow">Пётр Кабанов / разработка</p>
+        <h2 id="footer-invitation-title">Есть задача?<br>Обсудим<span>.</span></h2>
+        <p>От первого сообщения до работающего сервиса. Расскажите, что нужно создать или улучшить.</p>
+        <div class="footer-actions"><a class="button button-primary" href="https://t.me/rove63">Написать в Telegram <span aria-hidden="true">↗</span></a><a class="footer-brief-link" href="./brief.html#project-brief">Подготовить бриф <span aria-hidden="true">↗</span></a></div>
+      </section>
+      <nav class="footer-directory" aria-label="Разделы разработки"><p class="footer-eyebrow">Разработка</p><ul><li><a href="./services.html">Услуги</a></li><li><a href="./projects.html">Проекты и кейсы</a></li><li><a href="./products.html">Product Lab</a></li></ul></nav>
+      <nav class="footer-directory" aria-label="Разделы профиля"><p class="footer-eyebrow">Профиль</p><ul><li><a href="./about.html">Обо мне</a></li><li><a href="./resume.html">Резюме</a></li><li><a href="./notes.html">Технический блог</a></li><li><a href="./contacts.html">Контакты</a></li></ul></nav>
+    </div>
+    <div class="footer-editorial-bottom"><div class="footer-copyright"><a href="./index.html">© 2026 Пётр Кабанов</a><p>Москва / онлайн</p></div><div class="footer-links"><button class="motion-toggle" type="button" aria-pressed="false" hidden>Без анимации</button><a href="https://github.com/peetkaa63/peetkaa63" target="_blank" rel="noopener noreferrer">Код сайта <span aria-hidden="true">↗</span><span class="sr-only">, новая вкладка</span></a><a class="back-top" href="#top">Наверх <span aria-hidden="true">↑</span></a></div></div>
+  </div>
+</footer>
   <dialog class="project-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-description">
     <div class="viewer-toolbar">
       <div><p class="viewer-eyebrow">Скриншот проекта <span class="viewer-counter"></span></p><h2 id="viewer-title" aria-live="polite"></h2></div>

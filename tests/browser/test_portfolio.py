@@ -174,6 +174,25 @@ class PortfolioBrowserChecks(unittest.TestCase):
         expect(self.page.locator('#brief-feedback')).to_contain_text('Сообщение скопировано')
         self.assertEqual(self.page.evaluate('window.clipboardContent'), self.page.locator('#brief-message').input_value())
 
+    def test_tablet_navigation_keeps_identity_and_focus(self):
+        for path in ('', 'projects/studhubmeet.html'):
+            with self.subTest(path=path):
+                self.page.set_viewport_size({'width': 820, 'height': 844})
+                self.visit(path)
+                expect(self.page.locator('.brand .wordmark')).to_be_visible()
+                expect(self.page.locator('.brand .monogram')).to_be_visible()
+                expect(self.page.locator('.desktop-nav')).to_be_hidden()
+                self.page.locator('.menu-toggle').click()
+                expect(self.page.locator('#mobile-nav')).to_be_visible()
+                self.assert_no_overflow()
+                self.page.locator('#mobile-nav a').first.focus()
+                self.page.keyboard.press('Escape')
+                expect(self.page.locator('.menu-toggle')).to_be_focused()
+                self.page.set_viewport_size({'width': 1000, 'height': 844})
+                expect(self.page.locator('.brand')).to_be_focused()
+                expect(self.page.locator('.desktop-nav')).to_be_visible()
+                self.assert_no_overflow()
+
     def test_navigation_focus_follows_viewport_changes(self):
         self.page.set_viewport_size({'width': 390, 'height': 844})
         self.visit()
@@ -373,6 +392,56 @@ class PortfolioBrowserChecks(unittest.TestCase):
         expect(self.page.locator('#brief-example')).to_have_value('zadly')
         self.assertIn('Пример проекта: Zadly', self.page.locator('#brief-message').input_value())
 
+    def test_brief_contextual_hints_and_local_text_export(self):
+        for path in ('#project-brief', 'brief.html#project-brief'):
+            with self.subTest(path=path):
+                self.page.set_viewport_size({'width': 390, 'height': 850})
+                self.visit(path)
+                goal = self.page.locator('#brief-goal')
+                goal.fill('Telegram-бот для заявок — проверка 😀 <test>')
+                selector = self.page.locator('#brief-type')
+                options = selector.locator('option').evaluate_all('items => items.map(item => item.value)')
+                hints = set()
+                for value in options:
+                    selector.select_option(value)
+                    hints.add(self.page.locator('#brief-goal-hint').inner_text())
+                    expect(goal).to_have_value('Telegram-бот для заявок — проверка 😀 <test>')
+                self.assertEqual(len(hints), len(options))
+                draft = self.page.locator('#brief-message')
+                self.page.locator('.brief-select').click()
+                expect(draft).to_be_focused()
+                self.assertTrue(draft.evaluate('el => el.selectionEnd - el.selectionStart === el.value.length'))
+                with self.page.expect_download() as downloaded:
+                    self.page.locator('.brief-download').click()
+                download = downloaded.value
+                self.assertEqual(download.suggested_filename, 'brief-petr-kabanov.txt')
+                self.assertEqual(download.path().read_text(encoding='utf-8'), draft.input_value())
+                expect(self.page.locator('.brief-telegram')).to_have_attribute('href', 'https://t.me/rove63')
+                self.assert_no_overflow()
+
+    def test_short_brief_keeps_optional_details_and_draft(self):
+        for path in ('#project-brief', 'brief.html#project-brief'):
+            with self.subTest(path=path):
+                self.page.set_viewport_size({'width': 390, 'height': 844})
+                self.visit(path)
+                summary = self.page.locator('.brief-extra-fields > summary')
+                expect(self.page.locator('#brief-goal')).to_be_visible()
+                expect(self.page.locator('#brief-budget')).to_be_hidden()
+                self.page.locator('#brief-goal').fill('Нужен бот для заявок')
+                self.assertIn('Нужен бот для заявок', self.page.locator('#brief-message').input_value())
+                summary.focus()
+                summary.press('Enter')
+                self.page.locator('#brief-budget').fill('100000 ₽')
+                self.page.get_by_label('Личный кабинет', exact=True).check()
+                summary.click()
+                expect(self.page.locator('#brief-budget')).to_be_hidden()
+                message = self.page.locator('#brief-message').input_value()
+                self.assertIn('100000 ₽', message)
+                self.assertIn('Личный кабинет', message)
+                summary.click()
+                expect(self.page.locator('#brief-budget')).to_have_value('100000 ₽')
+                self.assert_no_overflow()
+
     def test_commercial_service_to_private_telegram_draft(self):
         self.visit('services.html')
         formats = self.page.locator('article .button').evaluate_all(
@@ -384,6 +453,7 @@ class PortfolioBrowserChecks(unittest.TestCase):
             'items => items.map(item => item.value)')))
         requests = []
         self.page.on('request', lambda request: requests.append(request.url))
+        self.page.locator('.brief-extra-fields > summary').click()
         self.page.get_by_label('Личный кабинет', exact=True).check()
         self.page.get_by_label('Уведомления', exact=True).check()
         for key in ('design', 'auth', 'admin', 'integrations', 'payments', 'support'):
@@ -397,6 +467,67 @@ class PortfolioBrowserChecks(unittest.TestCase):
         self.assertNotIn('private-draft', self.page.evaluate('JSON.stringify([localStorage, sessionStorage, location.href])'))
         self.assertEqual(requests, [])
 
+    def test_homepage_case_index_routes(self):
+        self.visit()
+        links = self.page.locator('.hero-case-index .hero-proof-link')
+        expect(links).to_have_count(3)
+        expected = ('./projects/studhubmeet.html', './product-chistivo.html',
+                    './product-tender-hunter.html')
+        for index, href in enumerate(expected):
+            expect(links.nth(index)).to_have_attribute('href', href)
+        expect(self.page.locator('.hero-catalogue-link')).to_have_attribute('href', './projects.html')
+        expect(self.page.locator('.hero-case-direct a').first).to_have_attribute(
+            'href', 'https://t.me/studhubmeet_bot')
+        self.page.locator('.hero-catalogue-link').click()
+        expect(self.page).to_have_url(self.base + 'projects.html')
+        expect(self.page.locator('.project-directory a')).to_have_count(11)
+
+    def test_project_directory_search_combines_filters_and_keeps_case_cards(self):
+        for width in (320, 820, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 850})
+                self.visit('projects.html')
+                query = self.page.locator('#project-search-input')
+                group = self.page.locator('#project-search-group')
+                reset = self.page.locator('.project-search-reset')
+                rows = self.page.locator('.project-directory-group li:visible')
+                expect(rows).to_have_count(11)
+                for term, count in (('STUDHUBMEET', 1), ('учёт', 1), ('учет', 1),
+                                    ('телеграм бот', 5), ('telegram mini app', 2),
+                                    ('no-match-123', 0)):
+                    query.fill(term)
+                    expect(rows).to_have_count(count)
+                    expect(self.page.locator('.project-search-status')).to_have_text(
+                        f'Показано {count} из 11 проектов')
+                expect(self.page.locator('.project-search-empty')).to_be_visible()
+                expect(self.page.locator('.project-card')).to_have_count(5)
+                reset.click()
+                expect(query).to_be_focused()
+                group.select_option('directory-learning')
+                expect(rows).to_have_count(2)
+                query.fill('бот')
+                expect(rows).to_have_count(1)
+                reset.click()
+                expect(rows).to_have_count(11)
+                self.assert_no_overflow()
+
+    def test_contact_landing_copy_and_customer_routes(self):
+        self.page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
+            configurable: true, value: {writeText: async text => {window.copiedContact = text;}}
+        })""")
+        for width in (320, 820, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 850})
+                self.visit('contacts.html')
+                expect(self.page.locator('.contact-intent')).to_have_count(2)
+                expect(self.page.locator('.contact-channel-handle a')).to_have_attribute('href', 'https://t.me/rove63')
+                expect(self.page.locator('.contact-intent a[href="./brief.html#project-brief"]')).to_be_visible()
+                expect(self.page.locator('.contact-intent a[href="./resume.html"]')).to_be_visible()
+                self.page.locator('.contact-copy').click()
+                self.assertEqual(self.page.evaluate('window.copiedContact'), '@rove63')
+                expect(self.page.locator('#contact-copy-status')).to_contain_text('Имя скопировано')
+                self.assert_no_overflow()
+
     def test_hero_opens_brief_and_focuses_task(self):
         self.visit()
         expect(self.page.locator('[data-open-brief]')).to_have_accessible_name('Обсудить проект')
@@ -404,6 +535,45 @@ class PortfolioBrowserChecks(unittest.TestCase):
         expect(self.page.locator('.contact-brief')).to_have_attribute('open', '')
         expect(self.page.locator('#brief-goal')).to_be_focused()
         self.assertEqual(self.page.url, self.base + '#project-brief')
+
+    def test_standalone_resume_screen_and_print(self):
+        self.page.add_init_script('window.printCalls = 0; window.print = () => window.printCalls++')
+        for width in (320, 800, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 850})
+                self.visit('resume.html')
+                expect(self.page.locator('.resume-entry')).to_have_count(3)
+                expect(self.page.locator('.resume-education')).to_be_visible()
+                self.page.locator('.resume-print').click()
+                self.assertEqual(self.page.evaluate('window.printCalls'), 1)
+                self.assert_no_overflow()
+                for theme in ('dark', 'light'):
+                    self.page.emulate_media(media='screen')
+                    if self.page.locator('html').get_attribute('data-theme') != theme:
+                        self.page.locator('.theme-toggle').click()
+                    self.page.emulate_media(media='print')
+                    expect(self.page.locator('.resume-contact')).to_be_hidden()
+                    expect(self.page.locator('.profile-print-links a')).to_have_count(2)
+                    expect(self.page.locator('.profile-print-links')).to_be_visible()
+                    expect(self.page.locator('.skills-grid')).to_be_visible()
+                    expect(self.page.locator('.resume-education')).to_be_visible()
+                    self.assertEqual(self.page.locator('html').evaluate('el => getComputedStyle(el).colorScheme'), 'light')
+                self.page.emulate_media(media='screen')
+
+    def test_personal_story_is_consistent_across_pages(self):
+        for path in ('#about', 'about.html'):
+            for width in (320, 820, 1440):
+                with self.subTest(path=path, width=width):
+                    self.page.set_viewport_size({'width': width, 'height': 850})
+                    self.visit(path)
+                    expect(self.page.locator('.personal-journey-list li')).to_have_count(3)
+                    expect(self.page.locator('.personal-signature')).to_be_visible()
+                    expect(self.page.locator('.personal-identity h2')).to_be_visible()
+                    expect(self.page.locator('.personal-principles')).to_be_visible()
+                    for link in self.page.locator('.personal-identity a, .personal-dossier a').all():
+                        link.focus()
+                        expect(link).to_be_focused()
+                    self.assert_no_overflow()
 
     def test_print_profile_keeps_resume_content_in_both_themes(self):
         self.page.add_init_script('window.printCalls = 0; window.print = () => window.printCalls++')
@@ -434,6 +604,18 @@ class PortfolioBrowserChecks(unittest.TestCase):
                     expect(card.locator('.project-summary')).to_be_visible()
                 self.assertEqual(self.page.locator('body').evaluate('el => getComputedStyle(el).backgroundColor'), 'rgb(255, 255, 255)')
                 self.assert_no_overflow()
+
+    def test_commercial_offers_select_all_formats(self):
+        self.visit()
+        expect(self.page.locator('#services .service-card')).to_have_count(4)
+        self.page.locator('[data-brief-type=landing]').click()
+        self.page.locator('#brief-goal').fill('Личный кабинет для команды')
+        for fmt in ('landing', 'web', 'bot', 'mini-apps', 'automation'):
+            with self.subTest(format=fmt):
+                self.page.locator(f'#services [data-brief-type="{fmt}"]').click()
+                expect(self.page.locator('#brief-type')).to_have_value(fmt)
+                expect(self.page.locator('#brief-goal')).to_have_value('Личный кабинет для команды')
+                expect(self.page.locator('#brief-goal')).to_be_focused()
 
     def test_service_preserves_details_and_preselects_format(self):
         self.visit()

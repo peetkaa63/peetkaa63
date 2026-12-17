@@ -16,7 +16,7 @@
 
   const menuButton = document.querySelector('.menu-toggle');
   const menu = document.querySelector('#mobile-nav');
-  const mobile = window.matchMedia('(max-width: 760px)');
+  const mobile = window.matchMedia('(max-width: 960px)');
 
   const isPlainClick = (event) => event.button === 0 &&
     !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
@@ -68,7 +68,7 @@
       if (!menu.hidden && !event.target.closest('.site-header')) closeMenu();
     });
     document.addEventListener('focusin', (event) => {
-      lastNavigationFocus = event.target.closest('#mobile-nav a, .desktop-nav a');
+      lastNavigationFocus = event.target.closest('#mobile-nav a, .desktop-nav a, .menu-toggle');
       if (!menu.hidden && !event.target.closest('.site-header')) closeMenu();
     });
     mobile.addEventListener('change', () => {
@@ -77,12 +77,15 @@
         ? (lastNavigationFocus || document.activeElement)
         : document.activeElement;
       const fromMobileMenu = menu.contains(active);
+      const fromMenuButton = active === menuButton;
       const fromDesktopMenu = active.closest('.desktop-nav');
       closeMenu();
       if (!mobile.matches && fromMobileMenu) {
         const equivalent = [...document.querySelectorAll('.desktop-nav a')]
           .find((link) => link.href === active.href);
-        (equivalent || document.querySelector('.header-contact') || menuButton).focus();
+        (equivalent || document.querySelector('.header-contact') || document.querySelector('.brand')).focus();
+      } else if (!mobile.matches && fromMenuButton) {
+        document.querySelector('.brand')?.focus();
       } else if (mobile.matches && fromDesktopMenu) {
         menuButton.focus();
       }
@@ -206,6 +209,53 @@
     const emptyTemplate = briefCopy.dataset.copy;
     const briefProgress = document.getElementById('brief-progress');
     const feedback = document.getElementById(briefCopy.dataset.feedback);
+    const goalHint = document.getElementById('brief-goal-hint');
+    const briefSelect = briefBuilder.querySelector('.brief-select');
+    const briefDownload = briefBuilder.querySelector('.brief-download');
+    const exportStatus = briefBuilder.querySelector('.brief-export-status');
+    const defaultHint = 'Опишите, для кого нужен сервис, что сейчас не работает и какой результат вы хотите получить.';
+    const hints = {
+      web: 'Какие страницы или кабинеты нужны? Кто будет пользоваться сервисом и какие действия выполнять?',
+      bot: 'Опишите диалог: с чего начинается, что запрашивает бот и какой ответ или действие ожидается.',
+      automation: 'Что вы делаете вручную сейчас? Назовите входные данные, желаемый результат и частоту операции.',
+      landing: 'Какую услугу или продукт нужно представить? Что посетитель должен сделать после просмотра?',
+      corporate: 'Какие направления компании, разделы сайта и способы обращения нужно показать?',
+      max: 'Какой сценарий нужен в MAX? Укажите, есть ли доступ к платформе для проверки возможностей.',
+      'mini-apps': 'Какие экраны и действия нужны внутри Telegram? Что должно остаться в боте?',
+      api: 'Какие клиенты и данные должен обслуживать API? Какие роли и интеграции необходимы?',
+      ai: 'Какую задачу должен решать ассистент? Какие материалы и правила проверки ответа нужны?',
+      integrations: 'Какие системы нужно связать, какое событие передавать и что делать при ошибке?',
+      mvp: 'Какую гипотезу проверяем? Назовите один ключевой пользовательский сценарий первой версии.',
+      upgrade: 'Что нужно исправить или добавить? Опишите текущий и ожидаемый результат без секретов.',
+    };
+    const selectDraft = () => { briefMessage.focus(); briefMessage.select(); };
+    briefSelect?.addEventListener('click', () => {
+      selectDraft();
+      if (exportStatus) exportStatus.textContent = 'Текст выделен. Скопируйте его средствами браузера.';
+    });
+    if (briefDownload && typeof Blob === 'function' && typeof URL.createObjectURL === 'function' && typeof URL.revokeObjectURL === 'function') {
+      briefDownload.hidden = false;
+      briefDownload.addEventListener('click', () => {
+        let url;
+        let link;
+        try {
+          url = URL.createObjectURL(new Blob([briefMessage.value], { type: 'text/plain;charset=utf-8' }));
+          link = document.createElement('a');
+          link.href = url;
+          link.download = 'brief-petr-kabanov.txt';
+          link.hidden = true;
+          document.body.append(link);
+          link.click();
+          if (exportStatus) exportStatus.textContent = 'Файл подготовлен. Проверьте загрузки браузера.';
+        } catch {
+          selectDraft();
+          if (exportStatus) exportStatus.textContent = 'Не удалось подготовить файл. Скопируйте выделенный текст.';
+        } finally {
+          link?.remove();
+          if (url) window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+        }
+      });
+    }
     const updateBrief = () => {
       const lines = fields.flatMap((field) => {
         let value;
@@ -226,6 +276,8 @@
       briefMessage.value = message;
       briefCopy.dataset.copy = message;
       if (feedback) feedback.textContent = '';
+      if (goalHint) goalHint.textContent = Object.hasOwn(hints, briefType.value) ? hints[briefType.value] : defaultHint;
+      if (exportStatus) exportStatus.textContent = '';
     };
     briefBuilder.addEventListener('input', updateBrief);
     briefBuilder.addEventListener('change', updateBrief);
@@ -274,6 +326,57 @@
         }
       });
     });
+  }
+
+  // Search only the directory; the detailed cards and direct links remain available.
+  const projectDirectory = document.querySelector('.project-directory');
+  if (projectDirectory) {
+    const form = projectDirectory.querySelector('.project-search');
+    const input = form?.querySelector('#project-search-input');
+    const select = form?.querySelector('#project-search-group');
+    const reset = form?.querySelector('.project-search-reset');
+    const status = form?.querySelector('.project-search-status');
+    const empty = projectDirectory.querySelector('.project-search-empty');
+    const groups = [...projectDirectory.querySelectorAll('.project-directory-group')];
+    if (form && input && select && reset && status && empty && groups.length) {
+      const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g, 'е');
+      const entries = groups.map((group) => {
+        const heading = group.querySelector('h4');
+        const option = new Option(heading.textContent, heading.id);
+        select.add(option);
+        return {
+          group, id: heading.id,
+          rows: [...group.querySelectorAll('li')].map((row) => ({
+            row, text: normalize(`${heading.textContent} ${row.textContent} ${row.dataset.search || ''}`),
+          })),
+        };
+      });
+      const total = entries.reduce((sum, entry) => sum + entry.rows.length, 0);
+      const render = () => {
+        const tokens = normalize(input.value).split(/[\s\p{P}\p{S}]+/u).filter(Boolean);
+        let count = 0;
+        entries.forEach(({ group, id, rows }) => {
+          let matches = 0;
+          rows.forEach(({ row, text }) => {
+            const visible = (!select.value || select.value === id) && tokens.every((token) => text.includes(token));
+            row.hidden = !visible;
+            if (visible) matches++;
+          });
+          group.hidden = matches === 0;
+          count += matches;
+        });
+        empty.hidden = count !== 0;
+        status.textContent = `Показано ${count} из ${total} проектов`;
+        reset.disabled = !input.value && !select.value;
+      };
+      form.addEventListener('submit', (event) => { event.preventDefault(); render(); });
+      input.addEventListener('input', render);
+      select.addEventListener('change', render);
+      reset.addEventListener('click', () => { input.value = ''; select.value = ''; render(); input.focus(); });
+      window.addEventListener('pageshow', render);
+      render();
+      form.hidden = false;
+    }
   }
 
   const viewer = document.querySelector('.project-viewer');

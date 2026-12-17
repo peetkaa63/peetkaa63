@@ -78,12 +78,23 @@ class MultipageChecks(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertTrue(any('expected one <h1>' in error for error in errors))
 
-    def test_former_surname_in_text_or_metadata_is_reported(self):
-        for text in ('Пётр Кабанов', 'Petr KABANOV', '<span aria-label="Пётр &#1050;абанов">Пётр</span>'):
+    def test_full_name_and_existing_account_urls_are_allowed(self):
+        for text in ('Пётр Кабанов', 'Petr KABANOV',
+                     '<span aria-label="Пётр &#1050;абанов">Пётр</span>',
+                     '<a href="https://github.com/peetkaa63">github.com/peetkaa63</a>',
+                     '<a href="https://peetkaa63.github.io/peetkaa63/">Portfolio</a>',
+                     '<p>PEETKAA</p><p>63</p>'):
+            with self.subTest(text=text):
+                result, errors = self.check_site(text)
+                self.assertEqual(result, 0, errors)
+
+    def test_former_nickname_in_text_or_metadata_is_reported(self):
+        for text in ('PEETKAA63', 'petka63', '<span aria-label="PEETKAA63">Name</span>',
+                     'PEETKAA<span>63</span>'):
             with self.subTest(text=text):
                 result, errors = self.check_site(text)
                 self.assertEqual(result, 1)
-                self.assertTrue(any('first name only' in error for error in errors))
+                self.assertTrue(any('former nickname' in error for error in errors))
 
 
 class SitemapChecks(unittest.TestCase):

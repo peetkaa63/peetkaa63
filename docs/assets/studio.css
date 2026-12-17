@@ -635,3 +635,15 @@
 .project-search-empty p:last-child { margin-bottom: 0; }
 @media (max-width: 900px) { .project-search { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .project-search-field:first-child { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .project-search { grid-template-columns: minmax(0, 1fr); } .project-search-reset { width: 100%; } }
+
+/* Contextual brief guidance and explicit, local draft export. */
+.brief-field .brief-goal-hint { margin: 0; padding: 10px 12px; border-left: 2px solid var(--accent-hover); border-radius: 0 8px 8px 0; background: var(--surface); color: var(--text); font-size: 13px; line-height: 1.55; }
+.brief-export { margin-top: 16px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.brief-export .brief-export-title { margin: 0 0 8px; color: var(--text); font-size: 14px; font-weight: 750; }
+.brief-export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.brief-export-actions button { flex: 1 1 120px; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-raised); color: var(--text); font-size: 13px; font-weight: 700; }
+.brief-export-actions button:hover { border-color: var(--accent-hover); }
+.brief-export .brief-export-note { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.brief-export .brief-export-status { margin: 8px 0 0; color: var(--accent-hover); font-size: 12px; line-height: 1.5; }
+.brief-export .brief-export-status:empty { margin: 0; }
+@media (max-width: 520px) { .brief-export-actions button { flex-basis: 100%; } }

@@ -76,7 +76,7 @@
                   <div class="brief-field brief-field-wide"><label for="brief-example">Пример похожего проекта (необязательно)</label>
                     <select id="brief-example" data-brief-label="Пример проекта" autocomplete="off"><option value="">Не выбран</option><option value="vexlo">Vexlo</option><option value="zadly">Zadly</option><option value="support">StudHubSupport</option><option value="chistivo">Чистиво</option><option value="tender-hunter">Tender Hunter</option><option value="studhub-editor">StudHub · редакция</option></select>
                   </div>
-                  <div class="brief-field brief-field-wide"><label for="brief-goal">Что хотите создать или улучшить?</label><textarea id="brief-goal" data-brief-label="Задача" rows="3" maxlength="800" autocomplete="off" placeholder="Какую задачу нужно решить?"></textarea></div>
+                  <div class="brief-field brief-field-wide"><label for="brief-goal">Что хотите создать или улучшить?</label><textarea id="brief-goal" aria-describedby="brief-goal-hint" data-brief-label="Задача" rows="3" maxlength="800" autocomplete="off" placeholder="Какую задачу нужно решить?"></textarea><p class="brief-goal-hint" id="brief-goal-hint">Опишите, для кого нужен сервис, что сейчас не работает и какой результат вы хотите получить.</p></div>
                 </div>
                 <details class="brief-extra-fields">
                   <summary><span>Добавить детали проекта<small>Аудитория, функции, дизайн, сроки и бюджет</small></span><span class="brief-extra-indicator" aria-hidden="true"></span></summary>
@@ -109,6 +109,7 @@
                   <a class="text-link brief-telegram" href="https://t.me/rove63" target="_blank" rel="noopener noreferrer">Открыть Telegram<span class="sr-only">, новая вкладка</span></a>
                 </div>
             <p class="copy-feedback" id="brief-feedback" role="status" aria-live="polite"></p>
+                <div class="brief-export"><p class="brief-export-title">Сохранить черновик</p><div class="brief-export-actions"><button class="brief-select" type="button">Выделить текст</button><button class="brief-download" type="button" hidden>Скачать TXT</button></div><p class="brief-export-note">Файл создаётся на устройстве. Проверьте текст перед отправкой; не добавляйте пароли и закрытые данные.</p><p class="brief-export-status" role="status" aria-live="polite"></p></div>
               </div>
             </div>
           </div>

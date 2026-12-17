@@ -392,6 +392,33 @@ class PortfolioBrowserChecks(unittest.TestCase):
         expect(self.page.locator('#brief-example')).to_have_value('zadly')
         self.assertIn('Пример проекта: Zadly', self.page.locator('#brief-message').input_value())
 
+    def test_brief_contextual_hints_and_local_text_export(self):
+        for path in ('#project-brief', 'brief.html#project-brief'):
+            with self.subTest(path=path):
+                self.page.set_viewport_size({'width': 390, 'height': 850})
+                self.visit(path)
+                goal = self.page.locator('#brief-goal')
+                goal.fill('Telegram-бот для заявок — проверка 😀 <test>')
+                selector = self.page.locator('#brief-type')
+                options = selector.locator('option').evaluate_all('items => items.map(item => item.value)')
+                hints = set()
+                for value in options:
+                    selector.select_option(value)
+                    hints.add(self.page.locator('#brief-goal-hint').inner_text())
+                    expect(goal).to_have_value('Telegram-бот для заявок — проверка 😀 <test>')
+                self.assertEqual(len(hints), len(options))
+                draft = self.page.locator('#brief-message')
+                self.page.locator('.brief-select').click()
+                expect(draft).to_be_focused()
+                self.assertTrue(draft.evaluate('el => el.selectionEnd - el.selectionStart === el.value.length'))
+                with self.page.expect_download() as downloaded:
+                    self.page.locator('.brief-download').click()
+                download = downloaded.value
+                self.assertEqual(download.suggested_filename, 'brief-petr-kabanov.txt')
+                self.assertEqual(download.path().read_text(encoding='utf-8'), draft.input_value())
+                expect(self.page.locator('.brief-telegram')).to_have_attribute('href', 'https://t.me/rove63')
+                self.assert_no_overflow()
+
     def test_short_brief_keeps_optional_details_and_draft(self):
         for path in ('#project-brief', 'brief.html#project-brief'):
             with self.subTest(path=path):

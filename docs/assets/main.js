@@ -209,6 +209,53 @@
     const emptyTemplate = briefCopy.dataset.copy;
     const briefProgress = document.getElementById('brief-progress');
     const feedback = document.getElementById(briefCopy.dataset.feedback);
+    const goalHint = document.getElementById('brief-goal-hint');
+    const briefSelect = briefBuilder.querySelector('.brief-select');
+    const briefDownload = briefBuilder.querySelector('.brief-download');
+    const exportStatus = briefBuilder.querySelector('.brief-export-status');
+    const defaultHint = 'Опишите, для кого нужен сервис, что сейчас не работает и какой результат вы хотите получить.';
+    const hints = {
+      web: 'Какие страницы или кабинеты нужны? Кто будет пользоваться сервисом и какие действия выполнять?',
+      bot: 'Опишите диалог: с чего начинается, что запрашивает бот и какой ответ или действие ожидается.',
+      automation: 'Что вы делаете вручную сейчас? Назовите входные данные, желаемый результат и частоту операции.',
+      landing: 'Какую услугу или продукт нужно представить? Что посетитель должен сделать после просмотра?',
+      corporate: 'Какие направления компании, разделы сайта и способы обращения нужно показать?',
+      max: 'Какой сценарий нужен в MAX? Укажите, есть ли доступ к платформе для проверки возможностей.',
+      'mini-apps': 'Какие экраны и действия нужны внутри Telegram? Что должно остаться в боте?',
+      api: 'Какие клиенты и данные должен обслуживать API? Какие роли и интеграции необходимы?',
+      ai: 'Какую задачу должен решать ассистент? Какие материалы и правила проверки ответа нужны?',
+      integrations: 'Какие системы нужно связать, какое событие передавать и что делать при ошибке?',
+      mvp: 'Какую гипотезу проверяем? Назовите один ключевой пользовательский сценарий первой версии.',
+      upgrade: 'Что нужно исправить или добавить? Опишите текущий и ожидаемый результат без секретов.',
+    };
+    const selectDraft = () => { briefMessage.focus(); briefMessage.select(); };
+    briefSelect?.addEventListener('click', () => {
+      selectDraft();
+      if (exportStatus) exportStatus.textContent = 'Текст выделен. Скопируйте его средствами браузера.';
+    });
+    if (briefDownload && typeof Blob === 'function' && typeof URL.createObjectURL === 'function' && typeof URL.revokeObjectURL === 'function') {
+      briefDownload.hidden = false;
+      briefDownload.addEventListener('click', () => {
+        let url;
+        let link;
+        try {
+          url = URL.createObjectURL(new Blob([briefMessage.value], { type: 'text/plain;charset=utf-8' }));
+          link = document.createElement('a');
+          link.href = url;
+          link.download = 'brief-petr-kabanov.txt';
+          link.hidden = true;
+          document.body.append(link);
+          link.click();
+          if (exportStatus) exportStatus.textContent = 'Файл подготовлен. Проверьте загрузки браузера.';
+        } catch {
+          selectDraft();
+          if (exportStatus) exportStatus.textContent = 'Не удалось подготовить файл. Скопируйте выделенный текст.';
+        } finally {
+          link?.remove();
+          if (url) window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+        }
+      });
+    }
     const updateBrief = () => {
       const lines = fields.flatMap((field) => {
         let value;
@@ -229,6 +276,8 @@
       briefMessage.value = message;
       briefCopy.dataset.copy = message;
       if (feedback) feedback.textContent = '';
+      if (goalHint) goalHint.textContent = Object.hasOwn(hints, briefType.value) ? hints[briefType.value] : defaultHint;
+      if (exportStatus) exportStatus.textContent = '';
     };
     briefBuilder.addEventListener('input', updateBrief);
     briefBuilder.addEventListener('change', updateBrief);

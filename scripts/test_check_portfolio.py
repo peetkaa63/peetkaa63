@@ -82,7 +82,8 @@ class MultipageChecks(unittest.TestCase):
         for text in ('Пётр Кабанов', 'Petr KABANOV',
                      '<span aria-label="Пётр &#1050;абанов">Пётр</span>',
                      '<a href="https://github.com/peetkaa63">github.com/peetkaa63</a>',
-                     '<a href="https://peetkaa63.github.io/peetkaa63/">Portfolio</a>'):
+                     '<a href="https://peetkaa63.github.io/peetkaa63/">Portfolio</a>',
+                     '<p>PEETKAA</p><p>63</p>'):
             with self.subTest(text=text):
                 result, errors = self.check_site(text)
                 self.assertEqual(result, 0, errors)

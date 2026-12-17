@@ -136,7 +136,13 @@ def check_public_identity():
             # Keep infrastructure URLs and literal GitHub account links valid.
             visible = re.sub(r'(?:https?://)?(?:github\.com/peetkaa63(?:/peetkaa63)?|peetkaa63\.github\.io/peetkaa63)\b', '', source, flags=re.IGNORECASE)
             former = r'\b(?:peetkaa63|peetka63|petka63)\b'
-            if re.search(former, visible, re.IGNORECASE) or re.search(former, re.sub(r'<[^>]+>', '', visible), re.IGNORECASE):
+            # Inline markup joins text, but blocks and line breaks separate words.
+            text_source = re.sub(
+                r'</?(?:address|article|aside|blockquote|body|br|caption|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|head|header|hgroup|hr|html|li|main|nav|ol|p|pre|section|summary|table|tbody|td|th|thead|tfoot|title|tr|ul)(?=\s|/?>)[^>]*>',
+                ' ', visible, flags=re.IGNORECASE,
+            )
+            text = re.sub(r'<[^>]+>', '', text_source)
+            if re.search(former, visible, re.IGNORECASE) or re.search(former, text, re.IGNORECASE):
                 label = path.relative_to(DOCS) if path.is_relative_to(DOCS) else Path('scripts/social-cover.html')
                 report(f'{label}: public identity must not use the former nickname')
 

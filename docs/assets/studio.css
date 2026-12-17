@@ -702,3 +702,36 @@
 .resume-evidence-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
 .resume-layout .skills-section { margin: 0; }
 @media (max-width: 800px) { .resume-overview, .resume-entry, .resume-education { grid-template-columns: minmax(0, 1fr); } .resume-entry { gap: 10px; } }
+
+/* An editorial identity and personal narrative, with no synthetic portrait. */
+.about-grid.personal-story { align-items: stretch; column-gap: clamp(24px, 5vw, 72px); row-gap: clamp(36px, 6vw, 80px); }
+.personal-identity { align-self: center; padding-block: clamp(8px, 2vw, 28px); }
+.personal-identity h2, .inner .personal-identity h2 { font-size: clamp(48px, 7.5vw, 106px); line-height: .96; letter-spacing: -.075em; margin: 18px 0 24px; }
+.personal-identity .personal-lead { max-width: 22ch; font-size: clamp(24px, 3.2vw, 44px); }
+.personal-dossier { display: flex; flex-direction: column; padding: clamp(14px, 2vw, 24px); border-radius: 20px; }
+.personal-dossier .personal-card-top { padding: 2px 2px 12px; }
+.personal-signature { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: clamp(190px, 25vw, 320px); padding: clamp(16px, 3vw, 28px); margin-bottom: 14px; border-radius: 12px; background: #181e3b; color: #e0e5ff; background-image: linear-gradient(90deg, #a4b1ff16 1px, transparent 1px), linear-gradient(#a4b1ff16 1px, transparent 1px); background-size: 32px 32px; }
+.signature-caption, .signature-coordinate { display: block; font-size: 10px; font-weight: 750; line-height: 1.5; letter-spacing: .07em; }
+.signature-coordinate { align-self: flex-end; color: #a7b3ff; }
+.personal-signature .personal-card-mark { margin: 0; align-self: center; color: #edf0ff; font-size: clamp(82px, 11vw, 152px); line-height: .96; letter-spacing: -.105em; }
+.personal-signature .personal-card-mark span { color: #9cafff; }
+.personal-dossier dl { margin-top: auto; }
+.personal-dossier dl > div { padding: 12px 2px; }
+.personal-journey { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(24px, 5vw, 72px); }
+.personal-journey > * { min-width: 0; }
+.personal-journey-intro .section-kicker { margin-bottom: 14px; }
+.personal-journey-intro h3 { max-width: 18ch; margin: 0 0 20px; font-size: clamp(30px, 4.5vw, 60px); line-height: 1.08; letter-spacing: -.055em; }
+.personal-journey-intro > p:last-child { margin-bottom: 0; }
+.personal-journey-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+.personal-journey-list li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 12px; padding: clamp(18px, 2.8vw, 28px) 0; border-bottom: 1px solid var(--border); }
+.journey-number { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; color: var(--accent-hover); font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.personal-journey p.journey-label { margin: 0 0 7px; color: var(--accent-hover); font-size: 12px; font-weight: 750; line-height: 1.4; }
+.personal-journey-list h4 { margin: 0 0 8px; font-size: clamp(19px, 2.1vw, 27px); font-weight: 750; line-height: 1.25; letter-spacing: -.035em; }
+.personal-journey .personal-journey-list li p:last-child { margin: 0; font-size: 15px; line-height: 1.65; }
+@media (max-width: 760px) {
+  .personal-identity { padding: 0; }
+  .personal-identity h2, .inner .personal-identity h2 { font-size: clamp(48px, 11vw, 82px); }
+  .personal-journey { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .personal-signature { min-height: 200px; }
+  .personal-journey-list li { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+}

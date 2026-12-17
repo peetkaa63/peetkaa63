@@ -560,6 +560,21 @@ class PortfolioBrowserChecks(unittest.TestCase):
                     self.assertEqual(self.page.locator('html').evaluate('el => getComputedStyle(el).colorScheme'), 'light')
                 self.page.emulate_media(media='screen')
 
+    def test_personal_story_is_consistent_across_pages(self):
+        for path in ('#about', 'about.html'):
+            for width in (320, 820, 1440):
+                with self.subTest(path=path, width=width):
+                    self.page.set_viewport_size({'width': width, 'height': 850})
+                    self.visit(path)
+                    expect(self.page.locator('.personal-journey-list li')).to_have_count(3)
+                    expect(self.page.locator('.personal-signature')).to_be_visible()
+                    expect(self.page.locator('.personal-identity h2')).to_be_visible()
+                    expect(self.page.locator('.personal-principles')).to_be_visible()
+                    for link in self.page.locator('.personal-identity a, .personal-dossier a').all():
+                        link.focus()
+                        expect(link).to_be_focused()
+                    self.assert_no_overflow()
+
     def test_print_profile_keeps_resume_content_in_both_themes(self):
         self.page.add_init_script('window.printCalls = 0; window.print = () => window.printCalls++')
         self.visit()

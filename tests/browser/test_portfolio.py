@@ -440,6 +440,21 @@ class PortfolioBrowserChecks(unittest.TestCase):
         self.assertNotIn('private-draft', self.page.evaluate('JSON.stringify([localStorage, sessionStorage, location.href])'))
         self.assertEqual(requests, [])
 
+    def test_homepage_case_index_routes(self):
+        self.visit()
+        links = self.page.locator('.hero-case-index .hero-proof-link')
+        expect(links).to_have_count(3)
+        expected = ('./projects/studhubmeet.html', './product-chistivo.html',
+                    './product-tender-hunter.html')
+        for index, href in enumerate(expected):
+            expect(links.nth(index)).to_have_attribute('href', href)
+        expect(self.page.locator('.hero-catalogue-link')).to_have_attribute('href', './projects.html')
+        expect(self.page.locator('.hero-case-direct a').first).to_have_attribute(
+            'href', 'https://t.me/studhubmeet_bot')
+        self.page.locator('.hero-catalogue-link').click()
+        expect(self.page).to_have_url(self.base + 'projects.html')
+        expect(self.page.locator('.project-directory a')).to_have_count(11)
+
     def test_hero_opens_brief_and_focuses_task(self):
         self.visit()
         expect(self.page.locator('[data-open-brief]')).to_have_accessible_name('Обсудить проект')

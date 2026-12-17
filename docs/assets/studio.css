@@ -337,3 +337,45 @@
 .flagship-showcase .lab-showcase-link { min-height: 102px; padding: 12px 16px; }
 @media (max-width: 1050px) { .flagship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .flagship-grid { grid-template-columns: minmax(0, 1fr); } .flagship-copy { padding: 10px 14px 14px; } }
+
+/* Personal editorial narrative, shared by homepage and generated About page. */
+.about-grid.personal-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.personal-story > *, .personal-contact > * { min-width: 0; }
+.personal-identity h2 { font-size: clamp(70px, 12vw, 164px); line-height: .96; letter-spacing: -.08em; margin: 18px 0 20px; font-weight: 800; }
+.personal-identity h2 span, .personal-card-mark span { color: var(--accent-hover); }
+.personal-lead { font-size: clamp(23px, 3.2vw, 42px); font-weight: 750; line-height: 1.15; letter-spacing: -.045em; max-width: 19ch; margin-bottom: 20px; }
+.personal-intro, .personal-belief p:not(.section-kicker), .personal-contact p:not(.section-kicker) { color: var(--muted); font-size: clamp(15px, 1.5vw, 19px); line-height: 1.7; max-width: 60ch; }
+.personal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px; }
+.personal-links a:not(.button) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.personal-links .button { min-height: 48px; white-space: normal; }
+.personal-card { padding: clamp(18px, 3vw, 34px); border: 1px solid var(--border); border-radius: 22px; background: var(--surface); }
+.personal-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: 11px; font-weight: 750; }
+.personal-card-mark { margin: 8px 0 16px; font-size: clamp(86px, 13vw, 178px); font-weight: 800; line-height: 1.1; letter-spacing: -.1em; }
+.personal-card dl { margin: 0; }
+.personal-card dl > div { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
+.personal-card dt { color: var(--muted); font-size: 12px; }
+.personal-card dd { margin: 0; font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+.personal-card dd a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.personal-belief, .personal-evidence { grid-column: 1 / -1; padding-top: clamp(24px, 4vw, 50px); border-top: 1px solid var(--border); }
+.personal-belief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 48px; }
+.personal-belief > .section-kicker { grid-column: 1 / -1; margin: 0; }
+.personal-belief h3, .personal-evidence h3, .personal-contact h3 { margin: 0 0 16px; font-size: clamp(28px, 4vw, 52px); line-height: 1.12; letter-spacing: -.05em; }
+.personal-evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.personal-evidence-grid > a { display: flex; flex-direction: column; min-width: 0; gap: 10px; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow-wrap: anywhere; }
+.personal-evidence-grid > a:hover { border-color: var(--accent-hover); }
+.personal-evidence-grid strong { font-size: clamp(19px, 2vw, 26px); line-height: 1.2; }
+.personal-evidence-grid strong span { color: var(--accent-hover); }
+.personal-evidence-grid > a > span { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.personal-evidence-grid > a > .personal-evidence-tag { color: var(--accent-hover); font-size: 11px; font-weight: 750; }
+.personal-contact { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 20px; align-items: center; margin-top: 44px; padding: clamp(20px, 4vw, 48px); border: 1px solid var(--border); border-radius: 22px; background: var(--surface); }
+.personal-contact p:last-child { margin-bottom: 0; }
+.personal-contact .personal-links { margin: 0; justify-content: flex-end; }
+.inner .personal-links .personal-about-link { display: none; }
+.inner:has(> #about .personal-story) > h1 { font-size: 22px; letter-spacing: -.025em; margin: 16px 0 8px; }
+.inner:has(> #about .personal-story) > .intro { font-size: 15px; margin-bottom: 24px; }
+@media (max-width: 760px) {
+  .about-grid.personal-story, .personal-belief, .personal-contact { grid-template-columns: minmax(0, 1fr); }
+  .personal-evidence-grid { grid-template-columns: minmax(0, 1fr); }
+  .personal-contact .personal-links { justify-content: flex-start; }
+  .personal-card-mark { font-size: 100px; }
+}

@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory, service_catalogue, SERVICE_GROUPS, grouped_services, PRODUCT_STEP_DETAILS, PRODUCT_DISCOVERY, product_steps, product_discovery, contact_landing
+from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory, service_catalogue, SERVICE_GROUPS, grouped_services, PRODUCT_STEP_DETAILS, PRODUCT_DISCOVERY, product_steps, product_discovery, contact_landing, resume_profile, fragment
 from services import SERVICES
 
 
@@ -64,6 +64,17 @@ class ProductCatalogueTest(unittest.TestCase):
                      "./projects.html", "./resume.html", "https://github.com/peetkaa63"):
             self.assertIn(f'href="{href}"', body)
         self.assertIn('data-copy="@rove63"', body)
+
+    def test_resume_uses_shared_skills_and_preserves_project_evidence(self):
+        skills = fragment('<div class="skills-section', '<div class="engineering">')
+        body = resume_profile(skills)
+        description = "Москва · Финансовый университет. Разрабатываю веб-приложения, Telegram-сервисы и API. В командных проектах работаю над серверной логикой и интеграциями."
+        page = (DOCS / "resume.html").read_text(encoding="utf-8")
+        self.assertEqual(page, render_page("resume", "Пётр Кабанов · веб-разработчик", description, body))
+        self.assertEqual(body.count('class="resume-entry"'), 3)
+        self.assertIn('id="skills-title"', body)
+        self.assertIn('id="resume-education-title"', body)
+        self.assertIn('href="https://t.me/rove63"', body)
 
     def test_every_product_has_four_nonempty_steps(self):
         self.assertEqual(set(PRODUCT_FLOWS), {row[0] for row in PRODUCTS})

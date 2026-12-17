@@ -321,6 +321,27 @@ def contact_landing():
     </div>"""
 
 
+def resume_profile(skills):
+    """Reuse the documented skills and present only supported project experience."""
+    return """<div class="resume-layout">
+      <section class="resume-overview" aria-labelledby="resume-overview-title">
+        <div><p class="eyebrow">Профессиональный профиль</p><h2 id="resume-overview-title">Разработка на стыке интерфейсов, API и данных.</h2><p>Интересуюсь backend-разработкой и созданием прикладных сервисов. В командных проектах работаю с пользовательскими сценариями, интеграциями и проверкой изменений.</p></div>
+        <div class="resume-contact screen-only"><p class="resume-contact-label">Связаться со мной</p><a class="button button-primary" href="https://t.me/rove63">Telegram @rove63 <span aria-hidden="true">↗</span></a><a href="https://github.com/peetkaa63">GitHub <span aria-hidden="true">↗</span></a><button type="button" class="profile-print resume-print" data-print-profile hidden>Сохранить резюме в PDF</button></div>
+      </section>
+      <p class="profile-print-links"><a href="https://t.me/rove63">t.me/rove63</a><a href="https://github.com/peetkaa63">github.com/peetkaa63</a></p>
+      <section class="resume-experience" aria-labelledby="resume-experience-title">
+        <p class="eyebrow">01 / Практика</p><h2 id="resume-experience-title">Проектный опыт</h2>
+        <div class="resume-experience-list">
+          <article class="resume-entry"><div><p class="resume-entry-label">Telegram / Mini App</p><h3>StudMeet</h3></div><div><p>Связывал сценарии бота, Mini App и API. Работал над анкетами и административными функциями.</p><a href="./projects/studhubmeet.html">Разбор проекта <span aria-hidden="true">↗</span><span class="sr-only"> StudMeet</span></a></div></article>
+          <article class="resume-entry"><div><p class="resume-entry-label">Модерация и автоматизация</p><h3>Предложка ФУ</h3></div><div><p>Работал с очередью публикаций, модерацией и надёжностью уведомлений в Telegram.</p><a href="./projects/predlozhka-fu.html">Разбор проекта <span aria-hidden="true">↗</span><span class="sr-only"> Предложка ФУ</span></a></div></article>
+          <article class="resume-entry"><div><p class="resume-entry-label">Backend / EdTech</p><h3>Commit to Learn</h3></div><div><p>Участвовал в backend-разработке командной учебной платформы. В кейсе разбираю путь запроса от маршрута до базы данных.</p><a href="./projects/commit-to-learn.html">Разбор проекта <span aria-hidden="true">↗</span><span class="sr-only"> Commit to Learn</span></a></div></article>
+        </div>
+        <p class="resume-evidence-note">Проектная и командная практика; не представлена как опыт работы по найму.</p>
+      </section>
+      <section class="resume-education" aria-labelledby="resume-education-title"><div><p class="eyebrow">02 / Образование</p><h2 id="resume-education-title">Финансовый университет</h2></div><div><p><strong>Информационная безопасность в кредитно-финансовой сфере.</strong></p><p>Профильное образование помогает учитывать контроль доступа, обработку данных и надёжность сервисов при разработке.</p></div></section>
+""" + skills.replace('<h3 id="skills-title">Рабочий стек</h3>', '<h2 id="skills-title">Рабочий стек</h2>').rstrip() + '\n    </div>'
+
+
 def build():
     page("services", "Услуги разработки",
          "От разработки сайта на заказ до автоматизации бизнеса. Выберите задачу, посмотрите пример и соберите бриф для оценки.", service_catalogue())
@@ -350,12 +371,7 @@ def build():
     skills = fragment('<div class="skills-section', '<div class="engineering">')
     page("resume", "Пётр Кабанов · веб-разработчик",
          "Москва · Финансовый университет. Разрабатываю веб-приложения, Telegram-сервисы и API. В командных проектах работаю над серверной логикой и интеграциями.",
-         """<div class="route-links"><a href="https://t.me/rove63">Telegram @rove63 ↗</a><a href="https://github.com/peetkaa63">GitHub ↗</a></div>
-    <p class="profile-print-links">t.me/rove63 · github.com/peetkaa63</p>
-    <h2>Проектный опыт</h2><div class="tiles">
-    <section class="tile"><h3><a href="./projects/studhubmeet.html">StudHubMeet ↗</a></h3><p>Связывал сценарии бота, Mini App и API. Работал над анкетами и административными функциями.</p></section>
-    <section class="tile"><h3><a href="./projects/predlozhka-fu.html">Предложка ФУ ↗</a></h3><p>Работал с очередью публикаций, модерацией и надёжностью уведомлений в Telegram.</p></section>
-    <section class="tile"><h3><a href="./projects/commit-to-learn.html">Commit to Learn ↗</a></h3><p>Участвовал в backend-разработке командной учебной платформы. В кейсе разбираю путь запроса от маршрута до базы данных.</p></section></div>""" + skills.replace('<h3 id="skills-title">Рабочий стек</h3>', '<h2 id="skills-title">Рабочий стек</h2>'))
+         resume_profile(skills))
     page("notes", "Технический блог",
          "Разборы кода из проектов. По ссылкам в материалах можно проследить, как запрос проходит через систему.",
          """<div class="tiles">

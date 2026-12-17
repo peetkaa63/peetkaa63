@@ -61,3 +61,30 @@ svg { display: none !important; }
 .project-role { padding-top: 6pt; border-color: #b6bdc8; font-size: 7pt; }
 .project-access { gap: 4pt; }
 .screen-only, .sculpture, .lab-banner, .engineering, .route-links, #projects > .button { display: none !important; }
+
+/* Print in a light color scheme, including the page margins. */
+:root { color-scheme: light; }
+@page { background: white; }
+
+/* Resume-specific A4 layout; homepage print structure remains unchanged. */
+main.inner:has(> .resume-layout) { display: block; width: 100%; padding: 0; }
+main.inner:has(> .resume-layout) > #top { display: none; }
+main.inner:has(> .resume-layout) > h1 { margin: 0 0 6pt; font-size: 27pt; line-height: 1.12; }
+main.inner:has(> .resume-layout) > .intro { margin: 0 0 10pt; font-size: 10pt; line-height: 1.45; }
+.resume-layout { display: block; }
+.resume-layout .profile-print-links { margin: 6pt 0 12pt; font-size: 9pt; }
+.resume-overview, .resume-education { display: block; padding: 0; margin: 0 0 12pt; break-inside: avoid; }
+.resume-layout .eyebrow { display: none; }
+.resume-layout h2, .resume-layout .skills-heading h2 { margin: 0 0 5pt; font-size: 15pt; line-height: 1.2; }
+.resume-overview p, .resume-education p, .resume-entry p { margin: 0 0 4pt; font-size: 10pt; line-height: 1.45; }
+.resume-experience { margin: 0 0 12pt; }
+.resume-entry { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12pt; padding: 7pt 0; border-top: 1px solid #b6bdc8; break-inside: avoid; }
+.resume-entry h3 { margin: 0 0 3pt; font-size: 12pt; line-height: 1.2; }
+.resume-entry .resume-entry-label { margin: 0 0 3pt; font-size: 8.5pt; }
+.resume-entry a { display: none; }
+.resume-evidence-note { margin: 6pt 0 0; font-size: 8pt; line-height: 1.4; }
+.resume-layout .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.resume-layout .skills-heading { display: block; }
+.resume-layout .skills-section { break-inside: avoid; }
+.resume-layout .skills-grid dt { font-size: 9pt; }
+.resume-layout .skills-grid dd { font-size: 9pt; }

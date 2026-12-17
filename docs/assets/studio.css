@@ -681,3 +681,24 @@
 .contact-privacy .eyebrow { color: var(--text); font-size: 12px; }
 @media (max-width: 800px) { .contact-landing-hero, .contact-intents { grid-template-columns: minmax(0, 1fr); } .contact-channel-handle { font-size: clamp(34px, 8vw, 58px); } }
 @media (max-width: 520px) { .contact-channel-actions .button, .contact-channel-actions .contact-copy, .contact-intent-actions .button { width: 100%; justify-content: center; text-align: center; } .contact-privacy { grid-template-columns: minmax(0, 1fr); } }
+
+/* Standalone professional profile with a compact, evidence-led experience list. */
+.resume-layout { display: grid; gap: clamp(24px, 4vw, 48px); }
+.resume-overview, .resume-education { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(20px, 4vw, 48px); align-items: start; padding: clamp(20px, 3.5vw, 44px); border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.resume-layout > *, .resume-overview > *, .resume-education > *, .resume-entry > * { min-width: 0; }
+.inner .resume-overview h2, .inner .resume-experience h2, .inner .resume-education h2 { margin: 0 0 14px; font-size: clamp(27px, 3.8vw, 48px); line-height: 1.14; letter-spacing: -.05em; font-weight: 750; }
+.resume-overview p:last-child, .resume-education p:last-child { margin-bottom: 0; }
+.resume-overview p:not(.eyebrow), .resume-education p:not(.eyebrow), .resume-entry p { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.resume-contact { display: grid; gap: 8px; padding: clamp(16px, 2.5vw, 28px); border-radius: 14px; border: 1px solid var(--border); background: var(--background); }
+.resume-contact .resume-contact-label { margin: 0 0 4px; color: var(--text); font-weight: 750; }
+.resume-contact a, .resume-contact .resume-print { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin: 0; white-space: normal; }
+.resume-contact a:not(.button) { padding: 8px 0; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.resume-experience-list { border-top: 1px solid var(--border); }
+.resume-entry { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 16px 32px; padding: clamp(18px, 3vw, 32px) 0; border-bottom: 1px solid var(--border); }
+.resume-entry h3 { margin: 0; font-size: clamp(23px, 3vw, 36px); font-weight: 750; line-height: 1.2; letter-spacing: -.04em; }
+.resume-entry .resume-entry-label { margin: 0 0 6px; color: var(--accent-hover); font-size: 12px; font-weight: 750; }
+.resume-entry p { margin: 0 0 8px; max-width: 65ch; }
+.resume-entry a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.resume-evidence-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+.resume-layout .skills-section { margin: 0; }
+@media (max-width: 800px) { .resume-overview, .resume-entry, .resume-education { grid-template-columns: minmax(0, 1fr); } .resume-entry { gap: 10px; } }

@@ -536,6 +536,30 @@ class PortfolioBrowserChecks(unittest.TestCase):
         expect(self.page.locator('#brief-goal')).to_be_focused()
         self.assertEqual(self.page.url, self.base + '#project-brief')
 
+    def test_standalone_resume_screen_and_print(self):
+        self.page.add_init_script('window.printCalls = 0; window.print = () => window.printCalls++')
+        for width in (320, 800, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 850})
+                self.visit('resume.html')
+                expect(self.page.locator('.resume-entry')).to_have_count(3)
+                expect(self.page.locator('.resume-education')).to_be_visible()
+                self.page.locator('.resume-print').click()
+                self.assertEqual(self.page.evaluate('window.printCalls'), 1)
+                self.assert_no_overflow()
+                for theme in ('dark', 'light'):
+                    self.page.emulate_media(media='screen')
+                    if self.page.locator('html').get_attribute('data-theme') != theme:
+                        self.page.locator('.theme-toggle').click()
+                    self.page.emulate_media(media='print')
+                    expect(self.page.locator('.resume-contact')).to_be_hidden()
+                    expect(self.page.locator('.profile-print-links a')).to_have_count(2)
+                    expect(self.page.locator('.profile-print-links')).to_be_visible()
+                    expect(self.page.locator('.skills-grid')).to_be_visible()
+                    expect(self.page.locator('.resume-education')).to_be_visible()
+                    self.assertEqual(self.page.locator('html').evaluate('el => getComputedStyle(el).colorScheme'), 'light')
+                self.page.emulate_media(media='screen')
+
     def test_print_profile_keeps_resume_content_in_both_themes(self):
         self.page.add_init_script('window.printCalls = 0; window.print = () => window.printCalls++')
         self.visit()

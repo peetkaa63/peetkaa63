@@ -571,3 +571,25 @@
 .service-catalogue-grid .tile .route-links a { display: inline-flex; align-items: center; min-height: 44px; white-space: normal; }
 @media (max-width: 1000px) { .service-route-index, .service-catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .service-route-index, .service-catalogue-grid, .service-estimate { grid-template-columns: minmax(0, 1fr); } .service-route-index a { gap: 6px; } .service-estimate-actions .button { width: 100%; } }
+
+/* Detailed product journeys and a practical route to a new brief. */
+.product-detail-grid .product-detail:first-child { grid-column: 1 / -1; }
+.product-detail-grid .product-limits { grid-column: auto; }
+.product-detail-grid .lab-flow { padding: 0; border: 0; background: transparent; }
+.product-detail-grid .lab-flow ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.product-detail-grid .lab-flow li { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-height: 0; padding: clamp(14px, 2vw, 22px); border-radius: 14px; background: var(--surface-raised); }
+.product-detail-grid .lab-flow .case-step-number { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; color: var(--accent-hover); font-size: 13px; }
+.product-detail-grid .lab-flow strong { display: block; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.25; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.product-detail-grid .lab-flow p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; font-weight: 450; }
+.product-discovery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+.product-discovery > div { min-width: 0; }
+.inner .product-discovery h2 { margin: 0 0 16px; max-width: 20ch; font-size: clamp(28px, 4vw, 48px); font-weight: 750; line-height: 1.12; }
+.product-discovery h3 { margin: 0 0 12px; font-size: 17px; font-weight: 750; }
+.product-discovery ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.product-discovery li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.product-discovery li span { color: var(--accent-hover); font-size: 13px; font-weight: 750; }
+.product-discovery li p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.6; }
+.product-discovery > div:first-child > p:last-child { margin-bottom: 0; }
+@media (max-width: 1000px) { .product-detail-grid .lab-flow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .product-discovery { grid-template-columns: minmax(0, 1fr); } .product-detail-grid .product-limits { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .product-detail-grid .lab-flow ol { grid-template-columns: minmax(0, 1fr); } .product-detail-grid .lab-flow li { flex-direction: row; gap: 12px; } .product-detail-grid .lab-flow li > div { min-width: 0; } }

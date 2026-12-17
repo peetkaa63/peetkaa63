@@ -188,12 +188,48 @@ PRODUCT_CASES = {
 }
 
 
+PRODUCT_STEP_DETAILS = {
+    "vexlo": ("Посетитель видит услуги, сгруппированные по категориям.", "Выбирает нужную услугу и знакомится с предложением.", "Оставляет обращение без регистрации.", "Менеджер получает обращение в рабочей панели."),
+    "zadly": ("Пользователь отправляет учебный материал или формулирует вопрос.", "Бот формирует ответ с учётом доступного контекста.", "Пользователь продолжает диалог по материалу.", "При необходимости открывает отдельный сценарий консультации."),
+    "support": ("Пользователь указывает, по какому сервису нужна помощь.", "Создаётся обращение, связанное с темой операторов.", "Оператор отвечает пользователю, не раскрывая внутренние заметки.", "После завершения работы обращение закрывается."),
+    "chistivo": ("Клиент задаёт параметры необходимой уборки.", "Оформляет заказ через клиентский интерфейс.", "Диспетчер назначает исполнителя в рабочем кабинете.", "Исполнитель отмечает ход работ; результат проверяется."),
+    "tender-hunter": ("Пользователь задаёт профиль поиска интересующих закупок.", "Уточняет параметры и отбирает подходящие карточки.", "Изучает условия и доступные документы закупки.", "Сохраняет интересные позиции для дальнейшей работы."),
+    "studhub-editor": ("Редактор подготавливает карточку материала.", "Материал проходит согласование и правки.", "Одобренная карточка попадает в очередь публикаций.", "Факт доставки проверяется отдельно от согласования."),
+}
+
+PRODUCT_DISCOVERY = {
+    "vexlo": ("Каталог и путь до заявки", ("Какие услуги нужно представить и как их группировать?", "Какие поля нужны в заявке и кому она поступает?", "Кто будет обновлять каталог и обрабатывать обращения?")),
+    "zadly": ("Ассистент для работы с материалами", ("С какими форматами документов и темами предстоит работать?", "Как проверять качество ответа и когда передавать вопрос человеку?", "Какие данные допустимо передавать модели?")),
+    "support": ("Единая очередь поддержки", ("Из каких сервисов и каналов приходят обращения?", "Кто отвечает на вопросы и как распределяются темы?", "Какие заметки и данные должны оставаться внутри команды?")),
+    "chistivo": ("Приём и сопровождение заказов", ("Какие параметры, этапы и роли есть у заказа?", "Как назначаются исполнители и принимается результат?", "Какие правила оплаты, отмены и возвратов нужно учесть?")),
+    "tender-hunter": ("Поиск и отбор данных", ("Какие источники доступны и на каких условиях?", "По каким критериям пользователь отбирает подходящие записи?", "Какие документы и действия нужны после отбора?")),
+    "studhub-editor": ("Редакционный процесс", ("Кто готовит, согласует и выпускает материалы?", "Какие каналы, правила очереди и статусы нужны?", "Как подтверждать доставку и обрабатывать сбои?")),
+}
+
+
+def product_steps(slug):
+    """Expand the documented four-step flow without changing the product catalogue."""
+    labels, descriptions = PRODUCT_FLOWS[slug], PRODUCT_STEP_DETAILS[slug]
+    if len(labels) != 4 or len(descriptions) != 4 or not all(text.strip() for text in descriptions):
+        raise ValueError(f"Invalid product flow: {slug}")
+    return "".join(f'<li><span class="case-step-number" aria-hidden="true">{i:02}</span><div><strong>{escape(label)}</strong><p>{escape(description)}</p></div></li>'
+                   for i, (label, description) in enumerate(zip(labels, descriptions), 1))
+
+
+def product_discovery(slug):
+    title, questions = PRODUCT_DISCOVERY[slug]
+    if len(questions) != 3 or not all(question.strip() for question in questions):
+        raise ValueError(f"Invalid discovery questions: {slug}")
+    items = "".join(f'<li><span aria-hidden="true">{i:02}</span><p>{escape(question)}</p></li>'
+                    for i, question in enumerate(questions, 1))
+    return f'''<section class="tile product-discovery" aria-labelledby="product-discovery-title"><div><p class="eyebrow">04 / Для вашего проекта</p><h2 id="product-discovery-title">{escape(title)}</h2><p>Если вам нужен похожий сервис, эти вопросы помогут определить объём работ. Это вопросы для нового проекта, а не утверждения о текущих возможностях продукта.</p></div><div><h3>Что уточнить перед оценкой</h3><ol>{items}</ol></div></section>'''
+
+
 def product_case(row):
     slug, name, status, audience, scenario, architecture, service = row
     headline, context, pipeline, limitation = PRODUCT_CASES[slug]
     fmt = "bot" if service == "telegram" else service
-    steps = "".join(f'<li><span aria-hidden="true">{i:02}</span>{escape(step)}</li>'
-                    for i, step in enumerate(PRODUCT_FLOWS[slug], 1))
+    steps = product_steps(slug)
     related = "".join(f'<li><a href="./product-{escape(other_slug, quote=True)}.html">{escape(other_name)} ↗</a></li>'
                       for other_slug, other_name, *_ in PRODUCTS if other_slug != slug)
     return f"""<div class="product-case">
@@ -207,6 +243,7 @@ def product_case(row):
         <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>{escape(architecture)}</p><div class="product-pipeline"><p>{escape(pipeline)}</p></div></section>
         <section class="tile product-detail product-limits"><p class="eyebrow">03 / Границы кейса</p><h2>Что важно знать</h2><p>{escape(limitation)}</p><p>Описание основано на проектной документации. Реальные пользовательские данные и закрытый код не публикуются.</p></section>
       </div>
+      {product_discovery(slug)}
       <section class="tile product-next"><div><p class="eyebrow">Обсудим вашу задачу</p><h2>Нужен похожий сервис?</h2><p>Бриф поможет описать требования. Стоимость и сроки определяются после уточнения объёма.</p></div><div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Подготовить бриф →</a><a href="{TELEGRAM}">Написать в Telegram ↗</a></div></section>
       <nav class="product-related" aria-label="Другие продукты"><h2>Другие продукты</h2><ul class="route-links" role="list">{related}</ul></nav>
     </div>"""

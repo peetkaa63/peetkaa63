@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory, service_catalogue, SERVICE_GROUPS, grouped_services
+from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory, service_catalogue, SERVICE_GROUPS, grouped_services, PRODUCT_STEP_DETAILS, PRODUCT_DISCOVERY, product_steps, product_discovery
 from services import SERVICES
 
 
@@ -41,6 +41,19 @@ class ProductCatalogueTest(unittest.TestCase):
             grouped_services({})
         with self.assertRaises(ValueError):
             grouped_services({**dict.fromkeys(slugs, ""), "unexpected": ""})
+
+    def test_case_details_and_discovery_cover_all_products(self):
+        slugs = {row[0] for row in PRODUCTS}
+        self.assertEqual(set(PRODUCT_STEP_DETAILS), slugs)
+        self.assertEqual(set(PRODUCT_DISCOVERY), slugs)
+        for slug in slugs:
+            steps = product_steps(slug)
+            discovery = product_discovery(slug)
+            self.assertEqual(steps.count('class="case-step-number"'), 4)
+            self.assertEqual(discovery.count('<li>'), 3)
+            html = (DOCS / f"product-{slug}.html").read_text(encoding="utf-8")
+            self.assertIn(steps, html)
+            self.assertIn(discovery, html)
 
     def test_every_product_has_four_nonempty_steps(self):
         self.assertEqual(set(PRODUCT_FLOWS), {row[0] for row in PRODUCTS})

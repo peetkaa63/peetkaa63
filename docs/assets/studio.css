@@ -303,3 +303,37 @@
   .hero-commercial .hero-description { margin-block: 16px 20px; }
   .hero-commercial .hero-label { margin-bottom: 14px; }
 }
+
+/* Homepage flagship work: documented flows, no mock screenshots or new assets. */
+.lab-showcase.flagship-showcase { padding: clamp(18px, 3.2vw, 42px); background: var(--surface); }
+.flagship-intro { max-width: 720px; margin-bottom: clamp(20px, 3vw, 36px); }
+.flagship-intro h2 { margin: 10px 0 14px; font-size: clamp(32px, 4.5vw, 62px); line-height: 1.06; letter-spacing: -.055em; }
+.flagship-intro > p:last-child { margin-bottom: 0; }
+.flagship-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.flagship-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: 20px; background: var(--background); }
+.flagship-meet { --flagship-bg: #1a2143; --flagship-ink: #bdcaff; }
+.flagship-clean { --flagship-bg: #142f29; --flagship-ink: #a7ebc7; }
+.flagship-tender { --flagship-bg: #352819; --flagship-ink: #ffda9d; }
+.flagship-visual { margin: 8px; padding: 14px; border-radius: 13px; background: var(--flagship-bg); color: var(--flagship-ink); }
+.flagship-visual-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 11px; font-weight: 750; line-height: 1.45; }
+.flagship-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; list-style: none; padding: 0; margin: 22px 0 0; }
+.flagship-flow li { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 77px; padding: 9px; border: 1px solid #ffffff36; border-radius: 8px; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.flagship-flow li span { color: var(--flagship-ink); font-size: 10px; font-variant-numeric: tabular-nums; }
+.flagship-copy { flex: 1; display: flex; flex-direction: column; padding: 12px 18px 18px; }
+.flagship-copy .flagship-status { margin: 0 0 7px; color: var(--accent-hover); font-size: 11px; font-weight: 750; }
+.flagship-copy h3 { margin: 0 0 9px; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.flagship-copy p { margin-bottom: 14px; font-size: 14px; line-height: 1.6; }
+.flagship-copy .flagship-fit { padding-top: 12px; border-top: 1px solid var(--border); }
+.flagship-fit strong { color: var(--text); }
+.flagship-actions { display: grid; gap: 4px; margin-top: auto; }
+.flagship-actions a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 0; color: var(--text); font-size: 13px; font-weight: 650; line-height: 1.4; }
+.flagship-actions a.flagship-case { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); color: var(--text); }
+.flagship-actions a:hover, .flagship-directory a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.flagship-actions a span, .flagship-directory a span { flex-shrink: 0; color: var(--accent-hover); }
+.flagship-showcase .flagship-note { max-width: none; margin: 14px 0 24px; font-size: 12px; }
+.flagship-directory { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
+.flagship-directory h3 { margin: 0; font-size: 18px; }
+.flagship-directory a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 14px; font-weight: 700; }
+.flagship-showcase .lab-showcase-link { min-height: 102px; padding: 12px 16px; }
+@media (max-width: 1050px) { .flagship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .flagship-grid { grid-template-columns: minmax(0, 1fr); } .flagship-copy { padding: 10px 14px 14px; } }

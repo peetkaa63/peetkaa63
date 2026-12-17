@@ -472,3 +472,27 @@
   .brief-extra-fields { margin-top: 14px; padding-inline: 12px; }
   .brief-preview textarea { min-height: 152px; }
 }
+
+/* Engineering principles and transparent collaboration, not repeated product cards. */
+.personal-principles { grid-column: 1 / -1; min-width: 0; padding-top: clamp(24px, 4vw, 50px); border-top: 1px solid var(--border); }
+.personal-principles h3, .collaboration h3 { max-width: 24ch; margin: 0 0 20px; font-size: clamp(28px, 4vw, 52px); font-weight: 750; line-height: 1.12; letter-spacing: -.05em; }
+.principle-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.principle-list li { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(150px, .42fr); align-items: start; gap: 12px 24px; padding: clamp(18px, 2.8vw, 32px) 0; border-bottom: 1px solid var(--border); }
+.principle-number { color: var(--accent-hover); font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.principle-list h4, .collaboration-list h4 { margin: 0 0 8px; font-size: clamp(19px, 2.2vw, 27px); font-weight: 750; line-height: 1.25; letter-spacing: -.035em; }
+.principle-list p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.principle-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.principle-list a span { color: var(--accent-hover); flex-shrink: 0; }
+.principle-list a:hover { border-color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
+.collaboration { margin-top: clamp(36px, 6vw, 80px); padding-top: clamp(24px, 4vw, 48px); border-top: 1px solid var(--border); }
+.collaboration-intro { max-width: 65ch; margin: 0 0 24px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.collaboration .collaboration-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; }
+.collaboration-list .process-item { display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 2.8vw, 30px); border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.collaboration-list .process-number { color: var(--accent-hover); font-size: 12px; font-weight: 650; }
+.collaboration-list .process-item p { max-width: none; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.collaboration-list .process-item .process-outcome { margin: auto 0 0; padding-top: 16px; color: var(--text); }
+@media (max-width: 760px) {
+  .principle-list li { grid-template-columns: 28px minmax(0, 1fr); gap: 10px 12px; }
+  .principle-list a { grid-column: 2; }
+  .collaboration .collaboration-list { grid-template-columns: minmax(0, 1fr); }
+}

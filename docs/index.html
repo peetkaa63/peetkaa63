@@ -307,12 +307,17 @@
           <p class="personal-card-mark" aria-hidden="true">ПК<span>.</span></p>
           <dl><div><dt>Фокус</dt><dd>Веб · Telegram · автоматизация</dd></div><div><dt>Образование</dt><dd>Финансовый университет · ИБ</dd></div><div><dt>Контакт</dt><dd><a href="https://t.me/rove63">@rove63 <span aria-hidden="true">↗</span></a></dd></div></dl>
         </aside>
-        <div class="personal-belief"><p class="section-kicker"><span>01 /</span> Подход</p><h3>Хороший интерфейс — только часть решения.</h3><div><p>Мне интересны продукты, в которых пользовательский интерфейс, серверная логика и данные работают вместе. Не только внешний вид, но и то, что происходит после нажатия кнопки: обработка заявки, уведомление, сохранение данных.</p><p>В командных проектах я развиваю сценарии, исправляю ошибки и проверяю взаимодействие компонентов. Для новой задачи предлагаю начать с пользователей и результата, а не с выбора технологии.</p></div></div>
-        <div class="personal-evidence"><p class="section-kicker"><span>02 /</span> Практика</p><h3>Мой подход в проектах.</h3><div class="personal-evidence-grid">
-          <a href="./projects/studhubmeet.html"><span class="personal-evidence-tag">Telegram / Mini App</span><strong>StudMeet <span aria-hidden="true">↗</span></strong><span>Мой вклад: пользовательские сценарии, API и административный интерфейс.</span></a>
-          <a href="./product-chistivo.html"><span class="personal-evidence-tag">Сервис / автоматизация</span><strong>Чистиво <span aria-hidden="true">↗</span></strong><span>Кейс MVP: путь от заявки клиента до работы исполнителя.</span></a>
-          <a href="./product-tender-hunter.html"><span class="personal-evidence-tag">Веб / данные</span><strong>Tender Hunter <span aria-hidden="true">↗</span></strong><span>Командный проект: поиск, фильтры и отбор закупок.</span></a>
-        </div><div class="personal-links personal-secondary"><a class="personal-about-link" href="./about.html">Подробнее обо мне →</a><a href="./resume.html">Резюме →</a><a href="./notes.html">Технический блог →</a></div></div>
+        <div class="personal-belief"><p class="section-kicker"><span>01 /</span> Подход</p><h3>Мне важен не только экран, но и то, что за ним.</h3><div><p>Учёба в области информационной безопасности помогает смотреть на продукт шире: кто имеет доступ к данным, что произойдёт при ошибке и как сервис будет работать после запуска.</p><p>В разработке я начинаю с конкретного действия пользователя, а затем связываю интерфейс, сервер и данные. Технологию выбираю под задачу, а не наоборот.</p></div></div>
+        <div class="personal-principles" aria-labelledby="principles-title">
+          <p class="section-kicker"><span>02 /</span> Инженерные принципы</p>
+          <h3 id="principles-title">Что для меня важно в работе.</h3>
+          <ol class="principle-list">
+            <li><span class="principle-number" aria-hidden="true">01</span><div><h4>Доводить сценарий до конца</h4><p>Учитывать не только основное действие, но и повторные запросы, ошибки и отмену. В модерации это особенно заметно: запись не должна потеряться или отправиться дважды.</p></div><a href="./projects/predlozhka-fu.html">Предложка ФУ <span aria-hidden="true">↗</span></a></li>
+            <li><span class="principle-number" aria-hidden="true">02</span><div><h4>Проверять доступ на сервере</h4><p>Интерфейс может скрыть кнопку, но права пользователя должны проверяться там, где обрабатывается запрос и меняются данные.</p></div><a href="./projects/commit-to-learn.html">Commit to Learn <span aria-hidden="true">↗</span></a></li>
+            <li><span class="principle-number" aria-hidden="true">03</span><div><h4>Делать состояние системы понятным</h4><p>Когда операция выполняется в фоне, пользователь должен различать ожидание, успешный результат и ошибку. Это важно и в интерфейсе, и в серверной части.</p></div><a href="./projects/testops-copilot.html">TestOps Copilot <span aria-hidden="true">↗</span></a></li>
+          </ol>
+          <div class="personal-links personal-secondary"><a class="personal-about-link" href="./about.html">Подробнее обо мне →</a><a href="./resume.html">Резюме →</a><a href="./notes.html">Технический блог →</a></div>
+        </div>
       </div>
       <div class="skills-section reveal" aria-labelledby="skills-title">
         <div class="skills-heading"><h3 id="skills-title">Рабочий стек</h3><p>Технологии из представленных проектов.</p></div>
@@ -394,7 +399,17 @@ next();</code></pre>
           <a class="backend-case-link" href="./projects/commit-to-learn.html">Весь разбор backend <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
         </section>
 </div>
-      <ol class="process-list"><li class="process-item reveal"><span class="process-number">01 / Обсуждаем</span><h3>Сначала — суть</h3><p>Разбираем задачу, пользователей и ожидаемый результат. Определяем объём работы.</p></li><li class="process-item reveal"><span class="process-number">02 / Создаём</span><h3>Затем — решение</h3><p>Продумываем логику и интерфейс. Реализуем по этапам, обсуждаем промежуточный результат.</p></li><li class="process-item reveal"><span class="process-number">03 / Проверяем</span><h3>Детали имеют значение</h3><p>Проверяем основные сценарии и адаптивность. Готовим код и инструкции для дальнейшей работы.</p></li></ol>
+      <div class="collaboration screen-only" aria-labelledby="collaboration-title">
+        <p class="section-kicker">Формат сотрудничества</p>
+        <h3 id="collaboration-title">От первого сообщения до передачи проекта.</h3>
+        <p class="collaboration-intro">Предлагаю заранее согласовать, что делаем, как принимаем результат и что понадобится после запуска.</p>
+        <ol class="process-list collaboration-list">
+          <li class="process-item"><span class="process-number">01 / Обсуждение</span><h4>Разбираем задачу</h4><p>Определяем пользователей, ключевой сценарий и ограничения.</p><p class="process-outcome"><strong>На выходе:</strong> согласованный объём, ориентир по срокам и стоимости.</p></li>
+          <li class="process-item"><span class="process-number">02 / Проектирование</span><h4>Согласуем решение</h4><p>Продумываем интерфейс, данные и необходимые интеграции.</p><p class="process-outcome"><strong>На выходе:</strong> структура и понятные критерии готовности.</p></li>
+          <li class="process-item"><span class="process-number">03 / Реализация</span><h4>Разрабатываем и проверяем</h4><p>Показываю промежуточный результат, проверяю основные сценарии и ошибки.</p><p class="process-outcome"><strong>На выходе:</strong> версия для проверки по согласованным требованиям.</p></li>
+          <li class="process-item"><span class="process-number">04 / Передача</span><h4>Готовим к использованию</h4><p>Согласуем запуск, доступы, инструкции и дальнейшую поддержку.</p><p class="process-outcome"><strong>На выходе:</strong> результат и материалы в согласованном формате.</p></li>
+        </ol>
+      </div>
       <div class="personal-contact screen-only"><div><p class="section-kicker">Давайте познакомимся</p><h3>Есть задача, которую пора превратить в продукт?</h3><p>Расскажите, для кого нужен сервис и что он должен делать. Обсудим формат, объём и следующие шаги.</p></div><div class="personal-links"><a class="button button-primary" href="https://t.me/rove63">Написать в Telegram <span aria-hidden="true">↗</span></a><a href="./brief.html">Подготовить бриф →</a></div></div>
     </section>
 

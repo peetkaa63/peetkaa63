@@ -279,6 +279,57 @@
     });
   }
 
+  // Search only the directory; the detailed cards and direct links remain available.
+  const projectDirectory = document.querySelector('.project-directory');
+  if (projectDirectory) {
+    const form = projectDirectory.querySelector('.project-search');
+    const input = form?.querySelector('#project-search-input');
+    const select = form?.querySelector('#project-search-group');
+    const reset = form?.querySelector('.project-search-reset');
+    const status = form?.querySelector('.project-search-status');
+    const empty = projectDirectory.querySelector('.project-search-empty');
+    const groups = [...projectDirectory.querySelectorAll('.project-directory-group')];
+    if (form && input && select && reset && status && empty && groups.length) {
+      const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g, 'е');
+      const entries = groups.map((group) => {
+        const heading = group.querySelector('h4');
+        const option = new Option(heading.textContent, heading.id);
+        select.add(option);
+        return {
+          group, id: heading.id,
+          rows: [...group.querySelectorAll('li')].map((row) => ({
+            row, text: normalize(`${heading.textContent} ${row.textContent} ${row.dataset.search || ''}`),
+          })),
+        };
+      });
+      const total = entries.reduce((sum, entry) => sum + entry.rows.length, 0);
+      const render = () => {
+        const tokens = normalize(input.value).split(/[\s\p{P}\p{S}]+/u).filter(Boolean);
+        let count = 0;
+        entries.forEach(({ group, id, rows }) => {
+          let matches = 0;
+          rows.forEach(({ row, text }) => {
+            const visible = (!select.value || select.value === id) && tokens.every((token) => text.includes(token));
+            row.hidden = !visible;
+            if (visible) matches++;
+          });
+          group.hidden = matches === 0;
+          count += matches;
+        });
+        empty.hidden = count !== 0;
+        status.textContent = `Показано ${count} из ${total} проектов`;
+        reset.disabled = !input.value && !select.value;
+      };
+      form.addEventListener('submit', (event) => { event.preventDefault(); render(); });
+      input.addEventListener('input', render);
+      select.addEventListener('change', render);
+      reset.addEventListener('click', () => { input.value = ''; select.value = ''; render(); input.focus(); });
+      window.addEventListener('pageshow', render);
+      render();
+      form.hidden = false;
+    }
+  }
+
   const viewer = document.querySelector('.project-viewer');
   const previews = [...document.querySelectorAll('.project-media')];
   if (viewer && typeof viewer.showModal === 'function' && previews.length) {

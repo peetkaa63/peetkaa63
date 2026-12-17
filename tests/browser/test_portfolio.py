@@ -455,6 +455,35 @@ class PortfolioBrowserChecks(unittest.TestCase):
         expect(self.page).to_have_url(self.base + 'projects.html')
         expect(self.page.locator('.project-directory a')).to_have_count(11)
 
+    def test_project_directory_search_combines_filters_and_keeps_case_cards(self):
+        for width in (320, 820, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 850})
+                self.visit('projects.html')
+                query = self.page.locator('#project-search-input')
+                group = self.page.locator('#project-search-group')
+                reset = self.page.locator('.project-search-reset')
+                rows = self.page.locator('.project-directory-group li:visible')
+                expect(rows).to_have_count(11)
+                for term, count in (('STUDHUBMEET', 1), ('учёт', 1), ('учет', 1),
+                                    ('телеграм бот', 5), ('telegram mini app', 2),
+                                    ('no-match-123', 0)):
+                    query.fill(term)
+                    expect(rows).to_have_count(count)
+                    expect(self.page.locator('.project-search-status')).to_have_text(
+                        f'Показано {count} из 11 проектов')
+                expect(self.page.locator('.project-search-empty')).to_be_visible()
+                expect(self.page.locator('.project-card')).to_have_count(5)
+                reset.click()
+                expect(query).to_be_focused()
+                group.select_option('directory-learning')
+                expect(rows).to_have_count(2)
+                query.fill('бот')
+                expect(rows).to_have_count(1)
+                reset.click()
+                expect(rows).to_have_count(11)
+                self.assert_no_overflow()
+
     def test_hero_opens_brief_and_focuses_task(self):
         self.visit()
         expect(self.page.locator('[data-open-brief]')).to_have_accessible_name('Обсудить проект')

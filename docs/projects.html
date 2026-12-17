@@ -63,27 +63,34 @@
       </div>
       <nav class="project-directory screen-only" aria-labelledby="project-directory-title">
         <div class="project-directory-head"><p class="eyebrow">11 проектов / 4 задачи</p><h3 id="project-directory-title">Найдите близкий вам сценарий.</h3><p>Пять командных работ раскрываются ниже, ещё шесть продуктов — на отдельных страницах с описанием сценариев и ограничений.</p></div>
-        <div class="project-directory-grid">
+        <form class="project-search" role="search" aria-label="Поиск по проектам" hidden>
+          <div class="project-search-field"><label for="project-search-input">Найти проект</label><input id="project-search-input" type="search" placeholder="Например, Telegram или заявки" autocomplete="off" maxlength="120" aria-controls="project-directory-results"></div>
+          <div class="project-search-field"><label for="project-search-group">Направление</label><select id="project-search-group" aria-controls="project-directory-results"><option value="">Все направления</option></select></div>
+          <button class="project-search-reset" type="button">Сбросить</button>
+          <p class="project-search-status" role="status" aria-live="polite" aria-atomic="true">Показано 11 из 11 проектов</p>
+        </form>
+        <div class="project-directory-grid" id="project-directory-results">
           <section class="project-directory-group" aria-labelledby="directory-community"><p class="directory-index" aria-hidden="true">01</p><h4 id="directory-community">Сообщества и поддержка</h4><ul>
-            <li><a href="#studmeet-project"><span><strong>StudMeet</strong><small>Анкеты, поиск и общение</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
-            <li><a href="#predlozhka-project"><span><strong>Предложка ФУ</strong><small>Модерация и публикации</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
-            <li><a href="./product-support.html"><span><strong>StudHubSupport</strong><small>Обращения и работа операторов</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="StudHubMeet Telegram телеграм бот Mini App знакомства"><a href="#studmeet-project"><span><strong>StudMeet</strong><small>Анкеты, поиск и общение</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот очередь редакция модерация"><a href="#predlozhka-project"><span><strong>Предложка ФУ</strong><small>Модерация и публикации</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот поддержка обращения"><a href="./product-support.html"><span><strong>StudHubSupport</strong><small>Обращения и работа операторов</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
           </ul></section>
           <section class="project-directory-group" aria-labelledby="directory-operations"><p class="directory-index" aria-hidden="true">02</p><h4 id="directory-operations">Заявки и операционные процессы</h4><ul>
-            <li><a href="./product-vexlo.html"><span><strong>Vexlo</strong><small>Каталог услуг и приём заявок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="./product-chistivo.html"><span><strong>Чистиво</strong><small>Заказы и назначение исполнителя</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="#warehouse-project"><span><strong>Smart Warehouse</strong><small>Прототип учёта запасов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="сайт веб web каталог заявки"><a href="./product-vexlo.html"><span><strong>Vexlo</strong><small>Каталог услуг и приём заявок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="Telegram телеграм Mini App бот уборка заявки"><a href="./product-chistivo.html"><span><strong>Чистиво</strong><small>Заказы и назначение исполнителя</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="веб web склад учет учёт"><a href="#warehouse-project"><span><strong>Smart Warehouse</strong><small>Прототип учёта запасов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
           </ul></section>
           <section class="project-directory-group" aria-labelledby="directory-data"><p class="directory-index" aria-hidden="true">03</p><h4 id="directory-data">Данные и автоматизация</h4><ul>
-            <li><a href="./product-tender-hunter.html"><span><strong>Tender Hunter</strong><small>Поиск и отбор закупок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="#testops-project"><span><strong>TestOps Copilot</strong><small>Фоновая генерация тест-кейсов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
-            <li><a href="./product-studhub-editor.html"><span><strong>StudHub · редакция</strong><small>Согласование и очередь публикаций</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="веб web тендеры закупки поиск фильтры"><a href="./product-tender-hunter.html"><span><strong>Tender Hunter</strong><small>Поиск и отбор закупок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="AI ИИ QA тестирование автоматизация"><a href="#testops-project"><span><strong>TestOps Copilot</strong><small>Фоновая генерация тест-кейсов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм автоматизация редакция"><a href="./product-studhub-editor.html"><span><strong>StudHub · редакция</strong><small>Согласование и очередь публикаций</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
           </ul></section>
           <section class="project-directory-group" aria-labelledby="directory-learning"><p class="directory-index" aria-hidden="true">04</p><h4 id="directory-learning">Обучение и AI</h4><ul>
-            <li><a href="#learn-project"><span><strong>Commit to Learn</strong><small>Учебная платформа и backend</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
-            <li><a href="./product-zadly.html"><span><strong>Zadly</strong><small>Вопросы по документам в Telegram</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li data-search="веб web API backend образование"><a href="#learn-project"><span><strong>Commit to Learn</strong><small>Учебная платформа и backend</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li data-search="Telegram телеграм бот AI ИИ документы"><a href="./product-zadly.html"><span><strong>Zadly</strong><small>Вопросы по документам в Telegram</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
           </ul></section>
         </div>
+        <div class="project-search-empty" hidden><p><strong>Подходящих проектов не найдено.</strong></p><p>Попробуйте другое слово или выберите все направления.</p></div>
         <p class="project-directory-note">Собственные и командные разработки, MVP и прототипы. Статус и доступность исходников указаны в описаниях проектов.</p>
       </nav>
       <div class="projects-grid">

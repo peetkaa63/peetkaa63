@@ -7,6 +7,29 @@ from services import SERVICES
 
 
 class ProductCatalogueTest(unittest.TestCase):
+    def test_shared_footer_is_consistent_and_links_resolve(self):
+        footer = fragment("<footer", "</footer>") + "</footer>"
+        self.assertIn('class="site-footer footer-editorial"', footer)
+        for path in DOCS.rglob("*.html"):
+            with self.subTest(path=path):
+                page = path.read_text(encoding="utf-8")
+                expected = footer
+                if path.parent != DOCS:
+                    expected = (footer.replace('href="./', 'href="../')
+                                .replace('href="#top"', 'href="#overview"')
+                                .replace('>Наверх <', '>В начало кейса <'))
+                self.assertIn(expected, page)
+                self.assertEqual(page.count('id="footer-invitation-title"'), 1)
+                for href in re.findall(r'href="([^"]+)"', expected):
+                    if href.startswith(("./", "../")):
+                        name, _, anchor = href.partition("#")
+                        target = path.parent / name
+                        self.assertTrue(target.is_file(), href)
+                        if anchor:
+                            self.assertIn(f'id="{anchor}"', target.read_text(encoding="utf-8"))
+                    elif href.startswith("#"):
+                        self.assertIn(f'id="{href[1:]}"', page)
+
     def test_published_catalogue_matches_generator(self):
         self.assertIn(lab(), (DOCS / "products.html").read_text(encoding="utf-8"))
 

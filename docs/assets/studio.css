@@ -523,3 +523,23 @@
   .site-header .header-contact { padding-inline: 15px; }
   .site-header .mobile-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* One task-oriented directory for the standalone catalogue, including Product Lab. */
+.project-directory { margin: 0 0 clamp(32px, 5vw, 64px); }
+.project-directory-head { max-width: 720px; margin-bottom: 24px; }
+.project-directory-head h3 { margin: 0 0 12px; font-size: clamp(29px, 4vw, 48px); line-height: 1.12; font-weight: 750; letter-spacing: -.05em; }
+.project-directory-head > p:last-child, .project-directory-note { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.project-directory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.project-directory-group { min-width: 0; padding: clamp(16px, 2.8vw, 32px); border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.directory-index { margin: 0 0 10px; color: var(--accent-hover); font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.project-directory-group h4 { margin: 0 0 16px; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.2; letter-spacing: -.04em; font-weight: 750; }
+.project-directory-group ul { list-style: none; margin: 0; padding: 0; }
+.project-directory-group li { border-top: 1px solid var(--border); }
+.project-directory-group a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 0; color: var(--text); line-height: 1.4; }
+.project-directory-group a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.project-directory-group a strong { display: block; font-size: 17px; font-weight: 750; }
+.project-directory-group a small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.project-directory-group a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.directory-arrow { flex-shrink: 0; color: var(--accent-hover); font-size: 19px; }
+.project-directory-note { margin-top: 16px; font-size: 13px; }
+@media (max-width: 700px) { .project-directory-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }

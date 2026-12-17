@@ -210,6 +210,35 @@ def lab():
     return directory + '<div class="tiles lab-grid">' + "\n".join(cards) + "</div>"
 
 
+def project_directory():
+    """Index the five project cards and six Product Lab case pages by user task."""
+    return """<nav class="project-directory screen-only" aria-labelledby="project-directory-title">
+        <div class="project-directory-head"><p class="eyebrow">11 проектов / 4 задачи</p><h3 id="project-directory-title">Найдите близкий вам сценарий.</h3><p>Пять командных работ раскрываются ниже, ещё шесть продуктов — на отдельных страницах с описанием сценариев и ограничений.</p></div>
+        <div class="project-directory-grid">
+          <section class="project-directory-group" aria-labelledby="directory-community"><p class="directory-index" aria-hidden="true">01</p><h4 id="directory-community">Сообщества и поддержка</h4><ul>
+            <li><a href="#studmeet-project"><span><strong>StudMeet</strong><small>Анкеты, поиск и общение</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="#predlozhka-project"><span><strong>Предложка ФУ</strong><small>Модерация и публикации</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="./product-support.html"><span><strong>StudHubSupport</strong><small>Обращения и работа операторов</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-operations"><p class="directory-index" aria-hidden="true">02</p><h4 id="directory-operations">Заявки и операционные процессы</h4><ul>
+            <li><a href="./product-vexlo.html"><span><strong>Vexlo</strong><small>Каталог услуг и приём заявок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="./product-chistivo.html"><span><strong>Чистиво</strong><small>Заказы и назначение исполнителя</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#warehouse-project"><span><strong>Smart Warehouse</strong><small>Прототип учёта запасов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-data"><p class="directory-index" aria-hidden="true">03</p><h4 id="directory-data">Данные и автоматизация</h4><ul>
+            <li><a href="./product-tender-hunter.html"><span><strong>Tender Hunter</strong><small>Поиск и отбор закупок</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#testops-project"><span><strong>TestOps Copilot</strong><small>Фоновая генерация тест-кейсов</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="./product-studhub-editor.html"><span><strong>StudHub · редакция</strong><small>Согласование и очередь публикаций</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+          <section class="project-directory-group" aria-labelledby="directory-learning"><p class="directory-index" aria-hidden="true">04</p><h4 id="directory-learning">Обучение и AI</h4><ul>
+            <li><a href="#learn-project"><span><strong>Commit to Learn</strong><small>Учебная платформа и backend</small></span><span class="directory-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="./product-zadly.html"><span><strong>Zadly</strong><small>Вопросы по документам в Telegram</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+          </ul></section>
+        </div>
+        <p class="project-directory-note">Собственные и командные разработки, MVP и прототипы. Статус и доступность исходников указаны в описаниях проектов.</p>
+      </nav>"""
+
+
 def build():
     page("services", "Услуги разработки",
          "От разработки сайта на заказ до автоматизации бизнеса. Выберите задачу, посмотрите пример и соберите бриф для оценки.", service_catalogue())
@@ -219,6 +248,10 @@ def build():
         slug, name, _, _, scenario, *_ = row
         page(f"product-{slug}", name, scenario, product_case(row))
     projects = fragment('<section class="section container" id="projects"', '<section class="section container" id="about"')
+    projects, count = re.subn(r'<nav class="project-jump-nav"[^>]*>.*?</nav>',
+                              lambda _: project_directory(), projects, flags=re.S)
+    if count != 1:
+        raise ValueError("Expected exactly one project jump navigation")
     projects = projects.replace('<a class="button button-secondary" href="./projects.html">Каталог проектов →</a>',
                                 '<a class="button button-primary" href="./brief.html">Обсудить похожий проект →</a>')
     page("projects", "Каталог проектов",

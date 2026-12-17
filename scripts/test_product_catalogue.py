@@ -1,13 +1,30 @@
 """Keep the published Product Lab in sync with its source catalogue."""
+import re
 import unittest
 
-from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page
+from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory
 from services import SERVICES
 
 
 class ProductCatalogueTest(unittest.TestCase):
     def test_published_catalogue_matches_generator(self):
         self.assertIn(lab(), (DOCS / "products.html").read_text(encoding="utf-8"))
+
+    def test_project_directory_covers_all_published_work(self):
+        directory = project_directory()
+        page = (DOCS / "projects.html").read_text(encoding="utf-8")
+        self.assertIn(directory, page)
+        targets = re.findall(r'href="([^"]+)"', directory)
+        anchors = {"#studmeet-project", "#predlozhka-project", "#testops-project",
+                   "#warehouse-project", "#learn-project"}
+        expected = anchors | {f"./product-{row[0]}.html" for row in PRODUCTS}
+        self.assertEqual(len(targets), len(set(targets)))
+        self.assertEqual(set(targets), expected)
+        for target in targets:
+            if target.startswith("#"):
+                self.assertIn(f'id="{target[1:]}"', page)
+            else:
+                self.assertTrue((DOCS / target).is_file())
 
     def test_every_product_has_four_nonempty_steps(self):
         self.assertEqual(set(PRODUCT_FLOWS), {row[0] for row in PRODUCTS})

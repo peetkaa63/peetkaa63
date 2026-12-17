@@ -435,6 +435,18 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 self.assertEqual(self.page.locator('body').evaluate('el => getComputedStyle(el).backgroundColor'), 'rgb(255, 255, 255)')
                 self.assert_no_overflow()
 
+    def test_commercial_offers_select_all_formats(self):
+        self.visit()
+        expect(self.page.locator('#services .service-card')).to_have_count(4)
+        self.page.locator('[data-brief-type=landing]').click()
+        self.page.locator('#brief-goal').fill('Личный кабинет для команды')
+        for fmt in ('landing', 'web', 'bot', 'mini-apps', 'automation'):
+            with self.subTest(format=fmt):
+                self.page.locator(f'#services [data-brief-type="{fmt}"]').click()
+                expect(self.page.locator('#brief-type')).to_have_value(fmt)
+                expect(self.page.locator('#brief-goal')).to_have_value('Личный кабинет для команды')
+                expect(self.page.locator('#brief-goal')).to_be_focused()
+
     def test_service_preserves_details_and_preselects_format(self):
         self.visit()
         self.page.locator('[data-brief-type=web]').click()

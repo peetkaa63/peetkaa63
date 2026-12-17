@@ -424,3 +424,28 @@
   .hero-editorial .hero-title > span { display: block; }
   .hero-editorial .hero-title { font-size: clamp(52px, 15vw, 76px); }
 }
+
+/* Editorial offers: lead with the business task, show scope and a relevant case. */
+.service-editorial .section-title { max-width: 20ch; font-size: clamp(32px, 4.5vw, 64px); font-weight: 750; line-height: 1.08; letter-spacing: -.055em; }
+.service-editorial .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.service-editorial .service-card { padding: clamp(18px, 3vw, 36px); border-radius: 20px; background: var(--surface); }
+.service-editorial .service-card:hover { transform: none; border-color: var(--accent-hover); background: var(--surface); }
+.offer-kicker { margin: 0 0 14px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.offer-kicker span { color: var(--accent-hover); margin-right: 5px; }
+.service-editorial .service-title { margin: 0 0 12px; font-size: clamp(25px, 3vw, 42px); font-weight: 750; line-height: 1.14; letter-spacing: -.05em; }
+.service-editorial .service-description { min-height: 0; margin-bottom: 20px; max-width: 55ch; font-size: 15px; line-height: 1.65; }
+.service-editorial .service-list { padding-top: 16px; font-size: 14px; color: var(--text); }
+.offer-result { margin: 18px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--surface-raised); color: var(--text); font-size: 14px; line-height: 1.6; }
+.service-editorial .service-proof { margin: 16px 0; min-height: 58px; font-size: 14px; }
+.service-editorial .service-proof > span:first-child { font-size: 11px; letter-spacing: .04em; }
+.service-editorial .service-contact { min-height: 48px; margin-top: auto; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 14px; line-height: 1.4; background: var(--surface-raised); }
+.service-editorial .service-contact:hover { border-color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
+.service-editorial .service-contact span, .offer-alternative span { color: var(--accent-hover); flex-shrink: 0; }
+.offer-alternative { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin-top: 4px; padding: 8px 0; color: var(--text); font-size: 13px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.offer-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.offer-footer p { max-width: 65ch; margin: 0; color: var(--muted); font-size: 14px; }
+.offer-footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+@media (max-width: 760px) {
+  .service-editorial .services-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .service-editorial .service-card { padding: 20px; }
+}

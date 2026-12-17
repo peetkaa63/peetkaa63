@@ -379,3 +379,24 @@
   .personal-contact .personal-links { justify-content: flex-start; }
   .personal-card-mark { font-size: 100px; }
 }
+
+/* Full-name identity: compact wordmark, editorial name and initials. */
+.brand .wordmark { display: block; font-size: 17px; line-height: 1.15; letter-spacing: -.035em; font-weight: 750; }
+.brand .monogram { flex: 0 0 32px; width: 32px; height: 32px; }
+.personal-identity h2 { font-size: clamp(42px, 6.8vw, 94px); line-height: 1.02; letter-spacing: -.06em; overflow-wrap: normal; }
+.inner .personal-identity h2 { font-size: clamp(42px, 6.8vw, 94px); line-height: 1.02; letter-spacing: -.06em; }
+.personal-card-mark { font-size: clamp(76px, 11vw, 150px); letter-spacing: -.075em; }
+@media (min-width: 761px) and (max-width: 1080px) {
+  .brand .monogram { display: none; }
+  .brand .wordmark { font-size: 14px; white-space: normal; max-width: 80px; }
+  .desktop-nav { gap: 10px; }
+  .header-inner { gap: 8px; }
+  .header-contact { padding-inline: 8px; }
+}
+@media (max-width: 760px) {
+  .brand .wordmark { font-size: 15px; }
+  .brand .monogram { flex-basis: 26px; width: 26px; height: 26px; }
+}
+@media (max-width: 520px) {
+  .header-contact { display: none; }
+}

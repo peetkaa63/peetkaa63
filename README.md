@@ -1,6 +1,6 @@
-[![PEETKAA63 · Пётр · Веб-разработка, Telegram и AI](docs/assets/social-profile.png)](https://peetkaa63.github.io/peetkaa63/)
+[![Пётр Кабанов · Веб-разработка, Telegram и AI](docs/assets/social-profile.png)](https://peetkaa63.github.io/peetkaa63/)
 
-# PEETKAA63 · Пётр
+# Пётр Кабанов
 
 Независимый разработчик из Москвы. Создаю сайты, веб-приложения и сервисы в Telegram. Работаю с API, автоматизацией и AI-инструментами.
 
@@ -33,7 +33,7 @@
 
 Run `python3 -B scripts/build_studio.py` after editing shared components in `docs/index.html`, products in `scripts/build_studio.py` or the service catalogue in `scripts/services.py`. Commit the generated HTML and sitemap. Python 3.10+ is needed for generation only. Leave `approved_from_rub` unset until the owner approves a public starting price. No estimates are calculated from unapproved inputs.
 
-The public identity is **Пётр** only. Keep it consistent across pages, metadata, credits, print output and social images; do not reintroduce a surname. The static validator checks public text assets for accidental regressions.
+The public identity is **Пётр Кабанов**. Keep the full name consistent across pages, metadata, credits, print output and social images. The former nickname is reserved for existing GitHub URLs and account identifiers, not public branding. The static validator checks public text assets for accidental regressions.
 
 The portfolio is a static, Russian-language site in `docs/`, published with GitHub Pages from `main` → `/docs`. No build step, API keys, paid services, or runtime dependencies are required. Keep the current Pages source when merging changes.
 
@@ -61,7 +61,7 @@ A header button switches between the original dark theme and a light palette on 
 
 The system's reduced-motion preference disables animation. The footer also offers a manual motion toggle, saved locally when browser storage is available. The head script restores that choice before the first animation; changes sync between open tabs and restored pages. The optional contact brief builds a message from the selected service and any details the visitor enters. Service links preselect a format, open the brief and keep the focused task field visible on short screens. Restored form values refresh the message on `pageshow`. Input is kept only in the current page; it is not persisted, sent to a server, or added to the Telegram URL. Visitors copy the message (or select the preview manually) and send it themselves. Without JavaScript, the contact guide and direct Telegram links remain available.
 
-The share image is generated from `scripts/social-cover.html` using the same local font and first-name identity. After changing it, run `PORTFOLIO_CHROMIUM=/path/to/chromium python3 scripts/render_social_cover.py` with the browser-test dependencies installed. Omit the environment variable to use Playwright’s Chromium. Pages use `assets/social-profile.png` (1200 × 630).
+The share image is generated from `scripts/social-cover.html` using the full-name identity and a system sans-serif font. After changing it, run `PORTFOLIO_CHROMIUM=/path/to/chromium python3 scripts/render_social_cover.py` with the browser-test dependencies installed. Omit the environment variable to use Playwright’s Chromium. Pages use `assets/social-profile.png` (1200 × 630).
 
 Before opening a Pull Request, run:
 

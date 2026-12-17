@@ -5,6 +5,8 @@ This is a static personal portfolio hosted on GitHub Pages.
 GitHub Pages publishes the `docs/` folder from the `main` branch.
 The page is `docs/index.html`, styles and scripts are in `docs/assets/`.
 
+- The public brand is «Пётр Кабанов». Keep existing account names and URLs unchanged; do not use the former nickname as a display brand.
+
 ## Before making changes
 - Read the existing HTML, CSS, JS and project links. Do not replace the site with a generic template.
 - Respect the existing Russian language, layout, responsiveness and accessibility.

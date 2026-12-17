@@ -125,16 +125,20 @@ def check_sitemap(pages):
 
 
 def check_public_identity():
-    """Keep the owner's chosen first-name-only identity in public text assets."""
+    """Prevent the retired nickname from returning as public branding."""
     paths = list(DOCS.rglob('*'))
     cover_source = Path(__file__).with_name('social-cover.html')
     if cover_source.is_file():
         paths.append(cover_source)
     for path in paths:
         if path.is_file() and path.suffix.lower() in {'.html', '.md', '.svg', '.xml', '.json', '.txt', '.css', '.js'}:
-            if re.search(r'кабанов|kabanov', unescape(path.read_text(encoding='utf-8')), re.IGNORECASE):
+            source = unescape(path.read_text(encoding='utf-8'))
+            # Keep infrastructure URLs and literal GitHub account links valid.
+            visible = re.sub(r'(?:https?://)?(?:github\.com/peetkaa63(?:/peetkaa63)?|peetkaa63\.github\.io/peetkaa63)\b', '', source, flags=re.IGNORECASE)
+            former = r'\b(?:peetkaa63|peetka63|petka63)\b'
+            if re.search(former, visible, re.IGNORECASE) or re.search(former, re.sub(r'<[^>]+>', '', visible), re.IGNORECASE):
                 label = path.relative_to(DOCS) if path.is_relative_to(DOCS) else Path('scripts/social-cover.html')
-                report(f'{label}: public identity must use first name only')
+                report(f'{label}: public identity must not use the former nickname')
 
 
 def main():

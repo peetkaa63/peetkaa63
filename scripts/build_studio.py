@@ -25,7 +25,7 @@ def render_page(slug, title, description, body, *, gallery=False):
     # Static current-page state is available before JavaScript, in both menus.
     header = header.replace(f'href="./{slug}.html"', f'href="./{slug}.html" aria-current="page"')
     url = BASE + slug + ".html"
-    heading = escape(title) + " | PEETKAA63"
+    heading = escape(title) if title.startswith("Пётр Кабанов") else escape(title) + " | Пётр Кабанов"
     header = re.sub(r"<title>.*?</title>", f"<title>{heading}</title>", header)
     for key, value in [("og:title", heading), ("og:description", escape(description)),
                        ("description", escape(description)), ("og:url", url)]:
@@ -34,7 +34,7 @@ def render_page(slug, title, description, body, *, gallery=False):
     footer = fragment("<footer", "</footer>") + "</footer>"
     dialog = fragment("<dialog", "</dialog>") + "</dialog>" if gallery else ""
     html = f"""{header}<main class="inner container" id="main">
-    <p class="eyebrow" id="top"><a href="./index.html">← Главная</a> / PEETKAA63</p>
+    <p class="eyebrow" id="top"><a href="./index.html">← Главная</a> / Пётр Кабанов</p>
     <h1>{escape(title)}</h1>
     <p class="intro">{escape(description)}</p>
     {body}
@@ -228,7 +228,7 @@ def build():
          "Выберите функции и скопируйте черновик в Telegram. Стоимость и сроки обсудим после уточнения требований.",
          contact.replace('<details class="contact-brief">', '<details class="contact-brief" open>'))
     page("contacts", "Контакты",
-         "Я Пётр, работаю онлайн из Москвы. В Telegram можно обсудить разработку, сотрудничество или вакансию.",
+         "Я Пётр Кабанов, работаю онлайн из Москвы. В Telegram можно обсудить разработку, сотрудничество или вакансию.",
          """<div class="tiles">
     <section class="tile"><h2>Для заказчиков</h2><p>Расскажите, кто будет пользоваться продуктом и какую задачу нужно решить. Если есть макет, пригодится ссылка без закрытых данных.</p>
     <div class="route-links"><a class="button button-primary" href="https://t.me/rove63">Написать @rove63 ↗</a><a href="./brief.html">Собрать бриф →</a></div></section>
@@ -237,7 +237,7 @@ def build():
     about = fragment('<section class="section container" id="about"', '<section class="contact-section')
     page("about", "Обо мне", "Я самостоятельно веду разработку и участвую в командных проектах. Здесь собрал стек, пример работы с кодом и этапы сотрудничества.", about)
     skills = fragment('<div class="skills-section', '<div class="engineering">')
-    page("resume", "Пётр · веб-разработчик",
+    page("resume", "Пётр Кабанов · веб-разработчик",
          "Москва · Финансовый университет. Разрабатываю веб-приложения, Telegram-сервисы и API. В командных проектах работаю над серверной логикой и интеграциями.",
          """<div class="route-links"><a href="https://t.me/rove63">Telegram @rove63 ↗</a><a href="https://github.com/peetkaa63">GitHub ↗</a></div>
     <p class="profile-print-links">t.me/rove63 · github.com/peetkaa63</p>

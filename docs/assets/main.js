@@ -16,7 +16,7 @@
 
   const menuButton = document.querySelector('.menu-toggle');
   const menu = document.querySelector('#mobile-nav');
-  const mobile = window.matchMedia('(max-width: 760px)');
+  const mobile = window.matchMedia('(max-width: 960px)');
 
   const isPlainClick = (event) => event.button === 0 &&
     !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
@@ -68,7 +68,7 @@
       if (!menu.hidden && !event.target.closest('.site-header')) closeMenu();
     });
     document.addEventListener('focusin', (event) => {
-      lastNavigationFocus = event.target.closest('#mobile-nav a, .desktop-nav a');
+      lastNavigationFocus = event.target.closest('#mobile-nav a, .desktop-nav a, .menu-toggle');
       if (!menu.hidden && !event.target.closest('.site-header')) closeMenu();
     });
     mobile.addEventListener('change', () => {
@@ -77,12 +77,15 @@
         ? (lastNavigationFocus || document.activeElement)
         : document.activeElement;
       const fromMobileMenu = menu.contains(active);
+      const fromMenuButton = active === menuButton;
       const fromDesktopMenu = active.closest('.desktop-nav');
       closeMenu();
       if (!mobile.matches && fromMobileMenu) {
         const equivalent = [...document.querySelectorAll('.desktop-nav a')]
           .find((link) => link.href === active.href);
-        (equivalent || document.querySelector('.header-contact') || menuButton).focus();
+        (equivalent || document.querySelector('.header-contact') || document.querySelector('.brand')).focus();
+      } else if (!mobile.matches && fromMenuButton) {
+        document.querySelector('.brand')?.focus();
       } else if (mobile.matches && fromDesktopMenu) {
         menuButton.focus();
       }

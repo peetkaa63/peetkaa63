@@ -174,6 +174,25 @@ class PortfolioBrowserChecks(unittest.TestCase):
         expect(self.page.locator('#brief-feedback')).to_contain_text('Сообщение скопировано')
         self.assertEqual(self.page.evaluate('window.clipboardContent'), self.page.locator('#brief-message').input_value())
 
+    def test_tablet_navigation_keeps_identity_and_focus(self):
+        for path in ('', 'projects/studhubmeet.html'):
+            with self.subTest(path=path):
+                self.page.set_viewport_size({'width': 820, 'height': 844})
+                self.visit(path)
+                expect(self.page.locator('.brand .wordmark')).to_be_visible()
+                expect(self.page.locator('.brand .monogram')).to_be_visible()
+                expect(self.page.locator('.desktop-nav')).to_be_hidden()
+                self.page.locator('.menu-toggle').click()
+                expect(self.page.locator('#mobile-nav')).to_be_visible()
+                self.assert_no_overflow()
+                self.page.locator('#mobile-nav a').first.focus()
+                self.page.keyboard.press('Escape')
+                expect(self.page.locator('.menu-toggle')).to_be_focused()
+                self.page.set_viewport_size({'width': 1000, 'height': 844})
+                expect(self.page.locator('.brand')).to_be_focused()
+                expect(self.page.locator('.desktop-nav')).to_be_visible()
+                self.assert_no_overflow()
+
     def test_navigation_focus_follows_viewport_changes(self):
         self.page.set_viewport_size({'width': 390, 'height': 844})
         self.visit()

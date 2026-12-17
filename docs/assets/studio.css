@@ -496,3 +496,30 @@
   .principle-list a { grid-column: 2; }
   .collaboration .collaboration-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep navigation comfortable on tablet widths without shrinking the identity. */
+@media (min-width: 961px) and (max-width: 1080px) {
+  .brand .monogram { display: block; flex: 0 0 28px; width: 28px; height: 28px; }
+  .brand .wordmark { font-size: 15px; max-width: none; white-space: nowrap; }
+  .desktop-nav { gap: 12px; }
+  .header-inner { gap: 12px; }
+  .header-contact { padding-inline: 12px; }
+}
+@media (max-width: 960px) {
+  .site-header .header-inner { gap: 12px; min-height: 74px; }
+  .site-header .brand { margin-right: auto; }
+  .site-header .desktop-nav { display: none; }
+  .site-header .menu-toggle { display: inline-flex; flex: 0 0 44px; }
+  .site-header .mobile-nav { display: grid; gap: 4px; max-height: calc(100svh - 75px); overflow-y: auto; overscroll-behavior: contain; padding-block: 6px 18px; }
+  .site-header .mobile-nav a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 11px 15px; border-radius: 9px; color: var(--text); font-size: 14px; font-weight: 600; }
+  .site-header .mobile-nav a:hover, .site-header .mobile-nav a:focus-visible { background: var(--surface-raised); color: var(--text); }
+  html:not(.js-ready) .site-header { position: relative; }
+  html:not(.js-ready) .site-header .mobile-nav { max-height: none; overflow: visible; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  html { scroll-padding-top: 94px; }
+  .site-header .brand .monogram { display: block; flex: 0 0 32px; width: 32px; height: 32px; }
+  .site-header .brand .wordmark { font-size: 17px; max-width: none; white-space: nowrap; }
+  .site-header .header-contact { padding-inline: 15px; }
+  .site-header .mobile-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

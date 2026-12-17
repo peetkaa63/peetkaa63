@@ -62,30 +62,53 @@ EXAMPLES = {
 }
 
 
+SERVICE_GROUPS = (
+    ("sites", "Сайты и веб-приложения", "Представить услугу, принимать заявки и работать с данными.", ("landing", "corporate", "web")),
+    ("messengers", "Боты и Mini Apps", "Перенести общение и пользовательские сценарии в мессенджер.", ("telegram", "mini-apps", "max")),
+    ("automation", "Автоматизация и AI", "Связать системы, обработать данные и сократить ручные операции.", ("automation", "integrations", "ai")),
+    ("engineering", "Развитие продуктов", "Запустить первую версию, разработать API или улучшить существующий сервис.", ("mvp", "api", "upgrade")),
+)
+
+
+def grouped_services(cards):
+    """Render every catalogue entry once; fail on missing or duplicate membership."""
+    slugs = [slug for _, _, _, members in SERVICE_GROUPS for slug in members]
+    if len(slugs) != len(set(slugs)) or set(slugs) != set(cards):
+        raise ValueError("Every service must belong to exactly one group")
+    links, groups = [], []
+    for number, (key, title, description, members) in enumerate(SERVICE_GROUPS, 1):
+        links.append(f'<a href="#service-group-{key}"><span class="service-route-number">{number:02} /</span><strong>{escape(title)}</strong><small>{escape(description)}</small><span class="service-route-arrow" aria-hidden="true">↓</span></a>')
+        groups.append(f'''<section class="service-catalogue-group" id="service-group-{key}" aria-labelledby="service-group-{key}-title">
+      <div class="service-group-heading"><p class="eyebrow">{number:02} / Направление</p><h2 id="service-group-{key}-title">{escape(title)}</h2><p>{escape(description)}</p></div>
+      <div class="tiles service-catalogue-grid">{chr(10).join(cards[slug] for slug in members)}</div>
+    </section>''')
+    return '''<nav class="service-route-index" aria-label="Выбрать направление">''' + "\n".join(links) + '''</nav>
+    <section class="service-estimate" aria-labelledby="service-estimate-title"><div><p class="eyebrow">Стоимость и сроки</p><h2 id="service-estimate-title">Сначала задача, потом оценка.</h2><p>Фиксированная цена без требований может ввести в заблуждение. Опишите ожидаемый результат, сроки и интеграции — уточним объём, критерии готовности и стоимость до начала работ.</p></div><div class="service-estimate-actions"><a class="button button-primary" href="./brief.html#project-brief">Подготовить бриф →</a><a href="https://t.me/rove63">Написать в Telegram ↗</a></div></section>
+    <div class="service-catalogue">''' + "\n".join(groups) + '</div>'
+
+
 def service_catalogue():
-    links, cards = [], []
+    cards = {}
     for number, item in enumerate(SERVICES, 1):
         path, example = EXAMPLES[item.example]
         fmt = "bot" if item.slug == "telegram" else item.slug
-        links.append(f'<a href="#{item.slug}">{escape(item.title)}</a>')
         price = ""
         if item.approved_from_rub is not None:
             if type(item.approved_from_rub) is not int or item.approved_from_rub <= 0:
                 raise ValueError(item.slug)
             price = f"<p>От {item.approved_from_rub:,} ₽</p>".replace(",", " ")
-        cards.append(f"""<article class="tile" id="{item.slug}">
+        cards[item.slug] = f"""<article class="tile" id="{item.slug}">
       <p class="eyebrow">{number:02} / <a href="./{path}">{example} ↗</a></p>
-      <h2>{escape(item.title)}</h2>
+      <h3>{escape(item.title)}</h3>
       <p>{escape(item.task)}</p>
       <p><strong>Возможный состав.</strong> {escape(item.scope)}</p>
       <p><strong>Этапы.</strong> {escape(item.steps)}</p>
       <p><strong>Результат.</strong> {escape(item.result)}</p>
       {price}
       <details><summary>{escape(item.question)}</summary><p>{escape(item.answer)}</p></details>
-      <details><summary>Как узнать стоимость?</summary><p>Заполните бриф и пришлите его в Telegram. Для оценки уточним объём, сроки и внешние зависимости.</p></details>
       <div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}#project-brief">Обсудить проект →</a><a href="{TELEGRAM}">Telegram ↗</a></div>
-    </article>""")
-    return '<nav class="route-links directory" aria-label="Направления">' + "\n".join(links) + '</nav><div class="tiles">' + "\n".join(cards) + '</div>'
+    </article>"""
+    return grouped_services(cards)
 
 
 PRODUCTS = [

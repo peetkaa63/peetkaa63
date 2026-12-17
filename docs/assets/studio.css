@@ -543,3 +543,31 @@
 .directory-arrow { flex-shrink: 0; color: var(--accent-hover); font-size: 19px; }
 .project-directory-note { margin-top: 16px; font-size: 13px; }
 @media (max-width: 700px) { .project-directory-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+
+/* Task-oriented service catalogue, shared by the static generator. */
+.service-route-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+.service-route-index a { display: flex; flex-direction: column; min-width: 0; gap: 10px; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.service-route-index a:hover { border-color: var(--accent-hover); }
+.service-route-number, .service-route-arrow { color: var(--accent-hover); font-size: 13px; font-weight: 750; }
+.service-route-index strong { font-size: clamp(18px, 2vw, 25px); line-height: 1.2; letter-spacing: -.035em; }
+.service-route-index small { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.service-route-arrow { align-self: flex-end; margin-top: auto; font-size: 20px; }
+.service-estimate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .45fr); align-items: center; gap: 20px; padding: clamp(20px, 3.5vw, 42px); border: 1px solid var(--border); border-radius: 18px; background: var(--surface-raised); }
+.inner .service-estimate h2, .inner .service-group-heading h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 48px); line-height: 1.12; font-weight: 750; letter-spacing: -.05em; }
+.service-estimate p:last-child, .service-group-heading > p:last-child { max-width: 65ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.service-estimate-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.service-estimate-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; }
+.service-estimate-actions a:not(.button) { text-decoration: underline; text-underline-offset: 4px; }
+.service-catalogue-group { margin-top: clamp(40px, 7vw, 84px); scroll-margin-top: 20px; }
+.service-group-heading { margin: 0 0 24px; }
+.service-catalogue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.service-catalogue-grid .tile { display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 2.3vw, 30px); }
+.service-catalogue-grid .tile h3 { margin: 0 0 14px; font-size: clamp(21px, 2.4vw, 30px); font-weight: 750; line-height: 1.2; letter-spacing: -.04em; }
+.service-catalogue-grid .tile p { font-size: 14px; line-height: 1.65; }
+.service-catalogue-grid .tile .eyebrow a { display: inline-flex; align-items: center; min-height: 44px; }
+.service-catalogue-grid .tile details { margin-top: 8px; }
+.service-catalogue-grid .tile summary { min-height: 44px; }
+.service-catalogue-grid .tile .route-links { margin: auto 0 0; padding-top: 20px; gap: 8px 14px; }
+.service-catalogue-grid .tile .route-links a { display: inline-flex; align-items: center; min-height: 44px; white-space: normal; }
+@media (max-width: 1000px) { .service-route-index, .service-catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .service-route-index, .service-catalogue-grid, .service-estimate { grid-template-columns: minmax(0, 1fr); } .service-route-index a { gap: 6px; } .service-estimate-actions .button { width: 100%; } }

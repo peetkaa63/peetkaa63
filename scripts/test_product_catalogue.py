@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory
+from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory, service_catalogue, SERVICE_GROUPS, grouped_services
 from services import SERVICES
 
 
@@ -25,6 +25,22 @@ class ProductCatalogueTest(unittest.TestCase):
                 self.assertIn(f'id="{target[1:]}"', page)
             else:
                 self.assertTrue((DOCS / target).is_file())
+
+    def test_grouped_services_match_published_catalogue(self):
+        page = (DOCS / "services.html").read_text(encoding="utf-8")
+        generated = "\n".join(line.rstrip() for line in service_catalogue().splitlines())
+        self.assertIn(generated, page)
+        slugs = [slug for _, _, _, members in SERVICE_GROUPS for slug in members]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        self.assertEqual(set(slugs), {service.slug for service in SERVICES})
+        self.assertEqual(re.findall(r'<article class="tile" id="([^"]+)"', generated), slugs)
+        formats = re.findall(r'format=([^#"]+)#project-brief', generated)
+        self.assertEqual(set(formats), {"bot" if slug == "telegram" else slug for slug in slugs})
+        self.assertEqual(len(formats), len(slugs))
+        with self.assertRaises(ValueError):
+            grouped_services({})
+        with self.assertRaises(ValueError):
+            grouped_services({**dict.fromkeys(slugs, ""), "unexpected": ""})
 
     def test_every_product_has_four_nonempty_steps(self):
         self.assertEqual(set(PRODUCT_FLOWS), {row[0] for row in PRODUCTS})

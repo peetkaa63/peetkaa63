@@ -647,3 +647,37 @@
 .brief-export .brief-export-status { margin: 8px 0 0; color: var(--accent-hover); font-size: 12px; line-height: 1.5; }
 .brief-export .brief-export-status:empty { margin: 0; }
 @media (max-width: 520px) { .brief-export-actions button { flex-basis: 100%; } }
+
+/* Standalone contact page: one direct channel and two distinct paths. */
+.contact-landing { display: grid; gap: clamp(16px, 3vw, 32px); }
+.contact-landing-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 60px); align-items: center; padding: clamp(20px, 4vw, 52px); border: 1px solid var(--border); border-radius: 24px; background: var(--surface); }
+.contact-landing-hero > *, .contact-intents > * { min-width: 0; }
+.inner .contact-landing-intro h2 { margin: 0 0 18px; max-width: 16ch; font-size: clamp(34px, 5.2vw, 68px); font-weight: 750; line-height: 1.06; letter-spacing: -.055em; }
+.contact-landing-intro > p:last-child { margin: 0; max-width: 50ch; color: var(--muted); font-size: clamp(15px, 1.6vw, 19px); line-height: 1.65; }
+.contact-channel { padding: clamp(16px, 3vw, 30px); border: 1px solid var(--border); border-radius: 18px; background: var(--background); }
+.contact-channel-label, .contact-channel-location { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 650; }
+.contact-channel-handle { margin: 8px 0 10px; font-size: clamp(32px, 5vw, 64px); font-weight: 800; line-height: 1.12; letter-spacing: -.05em; }
+.contact-channel-handle a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere; }
+.contact-channel-handle a span { color: var(--accent-hover); font-size: .5em; flex-shrink: 0; }
+.contact-channel-handle a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.contact-channel-actions, .contact-intent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.contact-channel-actions { margin-top: 20px; }
+.contact-channel-actions .button, .contact-intent-actions .button { min-height: 48px; white-space: normal; }
+.contact-channel-actions .contact-copy { min-height: 44px; padding: 8px 14px; font-size: 13px; }
+.contact-channel .copy-feedback { margin: 10px 0 0; color: var(--accent-hover); font-size: 13px; }
+.contact-channel .copy-feedback:empty { min-height: 0; margin: 0; }
+.contact-intents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.contact-intent { display: flex; flex-direction: column; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.contact-intent-index { margin: 0 0 12px; color: var(--accent-hover); font-size: 12px; font-weight: 750; }
+.inner .contact-intent h2 { margin: 0 0 12px; font-size: clamp(27px, 3.5vw, 44px); font-weight: 750; line-height: 1.15; }
+.contact-intent > p:not(.contact-intent-index), .contact-intent li { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.contact-intent h3 { margin: 8px 0; font-size: 15px; font-weight: 750; }
+.contact-intent ul { margin: 0 0 20px; padding-left: 20px; }
+.contact-intent li + li { margin-top: 6px; }
+.contact-intent-actions { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+.contact-intent-actions a:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.contact-privacy { display: grid; grid-template-columns: minmax(90px, .2fr) minmax(0, 1fr); gap: 12px 24px; padding: 18px 22px; border-left: 2px solid var(--accent-hover); border-radius: 0 12px 12px 0; background: var(--surface-raised); }
+.contact-privacy p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.contact-privacy .eyebrow { color: var(--text); font-size: 12px; }
+@media (max-width: 800px) { .contact-landing-hero, .contact-intents { grid-template-columns: minmax(0, 1fr); } .contact-channel-handle { font-size: clamp(34px, 8vw, 58px); } }
+@media (max-width: 520px) { .contact-channel-actions .button, .contact-channel-actions .contact-copy, .contact-intent-actions .button { width: 100%; justify-content: center; text-align: center; } .contact-privacy { grid-template-columns: minmax(0, 1fr); } }

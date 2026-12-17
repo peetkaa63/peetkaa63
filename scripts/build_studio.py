@@ -306,6 +306,21 @@ def project_directory():
       </nav>"""
 
 
+def contact_landing():
+    """Distinct paths for commercial inquiries and career opportunities."""
+    return """<div class="contact-landing">
+      <section class="contact-landing-hero" aria-labelledby="contact-channel-title">
+        <div class="contact-landing-intro"><p class="eyebrow">Прямой контакт / Telegram</p><h2 id="contact-channel-title">Обсудим вашу задачу.</h2><p>Можно начать с короткого сообщения. Расскажите, что хотите создать, улучшить или предложить — дальше определим подходящий формат сотрудничества.</p></div>
+        <div class="contact-channel"><p class="contact-channel-label">Пётр Кабанов</p><p class="contact-channel-handle"><a href="https://t.me/rove63">@rove63 <span aria-hidden="true">↗</span></a></p><p class="contact-channel-location">Москва / онлайн</p><div class="contact-channel-actions"><a class="button button-primary" href="https://t.me/rove63">Написать в Telegram <span aria-hidden="true">↗</span></a><button type="button" class="copy-button contact-copy" data-copy="@rove63" data-feedback="contact-copy-status" data-success="Имя скопировано. Найдите @rove63 в Telegram." data-error="Не удалось скопировать. Используйте имя @rove63 вручную." hidden>Скопировать имя</button></div><p class="copy-feedback" id="contact-copy-status" role="status" aria-live="polite"></p></div>
+      </section>
+      <div class="contact-intents" aria-label="Выберите цель обращения">
+        <section class="contact-intent" aria-labelledby="contact-project-title"><p class="contact-intent-index">01 / Разработка</p><h2 id="contact-project-title">Есть идея или проект?</h2><p>Сайты, Telegram-боты, Mini Apps, веб-приложения и автоматизация.</p><h3>Что полезно указать</h3><ul><li>Для кого нужен сервис и какую задачу он решает.</li><li>Какие функции важны в первой версии.</li><li>Есть ли сроки, ориентир по бюджету или макет.</li></ul><div class="contact-intent-actions"><a class="button button-primary" href="./brief.html#project-brief">Подготовить бриф <span aria-hidden="true">↗</span></a><a href="./projects.html">Посмотреть проекты <span aria-hidden="true">↗</span></a></div></section>
+        <section class="contact-intent" aria-labelledby="contact-career-title"><p class="contact-intent-index">02 / Сотрудничество</p><h2 id="contact-career-title">Ищете разработчика?</h2><p>Готов обсудить вакансию, стажировку или участие в командном проекте.</p><h3>Что полезно указать</h3><ul><li>Название команды или продукта.</li><li>Задачи, предполагаемый стек и формат участия.</li><li>Условия и следующий этап знакомства.</li></ul><div class="contact-intent-actions"><a class="button button-secondary" href="./resume.html">Посмотреть резюме <span aria-hidden="true">↗</span></a><a href="https://github.com/peetkaa63">GitHub <span aria-hidden="true">↗</span></a></div></section>
+      </div>
+      <aside class="contact-privacy" aria-label="Безопасность первого обращения"><p class="eyebrow">Важно</p><p>Для первого обращения достаточно общего описания. Не отправляйте пароли, токены, персональные данные пользователей или закрытые документы. Доступы и способ передачи материалов согласуем отдельно.</p></aside>
+    </div>"""
+
+
 def build():
     page("services", "Услуги разработки",
          "От разработки сайта на заказ до автоматизации бизнеса. Выберите задачу, посмотрите пример и соберите бриф для оценки.", service_catalogue())
@@ -329,11 +344,7 @@ def build():
          contact.replace('<details class="contact-brief">', '<details class="contact-brief" open>'))
     page("contacts", "Контакты",
          "Я Пётр Кабанов, работаю онлайн из Москвы. В Telegram можно обсудить разработку, сотрудничество или вакансию.",
-         """<div class="tiles">
-    <section class="tile"><h2>Для заказчиков</h2><p>Расскажите, кто будет пользоваться продуктом и какую задачу нужно решить. Если есть макет, пригодится ссылка без закрытых данных.</p>
-    <div class="route-links"><a class="button button-primary" href="https://t.me/rove63">Написать @rove63 ↗</a><a href="./brief.html">Собрать бриф →</a></div></section>
-    <section class="tile"><h2>Для работодателей</h2><p>Буду рад узнать о продукте, задачах разработчика и формате работы.</p>
-    <div class="route-links"><a href="./resume.html">Резюме →</a><a href="https://github.com/peetkaa63">GitHub ↗</a><a href="https://t.me/rove63">Telegram ↗</a></div></section></div>""")
+         contact_landing())
     about = fragment('<section class="section container" id="about"', '<section class="contact-section')
     page("about", "Обо мне", "Я самостоятельно веду разработку и участвую в командных проектах. Здесь собрал стек, пример работы с кодом и этапы сотрудничества.", about)
     skills = fragment('<div class="skills-section', '<div class="engineering">')

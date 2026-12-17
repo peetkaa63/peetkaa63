@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory, service_catalogue, SERVICE_GROUPS, grouped_services, PRODUCT_STEP_DETAILS, PRODUCT_DISCOVERY, product_steps, product_discovery
+from build_studio import DOCS, PRODUCTS, PRODUCT_FLOWS, PRODUCT_VISUALS, PRODUCT_CASES, lab, product_visual, product_case, render_page, project_directory, service_catalogue, SERVICE_GROUPS, grouped_services, PRODUCT_STEP_DETAILS, PRODUCT_DISCOVERY, product_steps, product_discovery, contact_landing
 from services import SERVICES
 
 
@@ -54,6 +54,16 @@ class ProductCatalogueTest(unittest.TestCase):
             html = (DOCS / f"product-{slug}.html").read_text(encoding="utf-8")
             self.assertIn(steps, html)
             self.assertIn(discovery, html)
+
+    def test_contact_landing_matches_generator_and_routes(self):
+        description = "Я Пётр Кабанов, работаю онлайн из Москвы. В Telegram можно обсудить разработку, сотрудничество или вакансию."
+        page = (DOCS / "contacts.html").read_text(encoding="utf-8")
+        self.assertEqual(page, render_page("contacts", "Контакты", description, contact_landing()))
+        body = contact_landing()
+        for href in ("https://t.me/rove63", "./brief.html#project-brief",
+                     "./projects.html", "./resume.html", "https://github.com/peetkaa63"):
+            self.assertIn(f'href="{href}"', body)
+        self.assertIn('data-copy="@rove63"', body)
 
     def test_every_product_has_four_nonempty_steps(self):
         self.assertEqual(set(PRODUCT_FLOWS), {row[0] for row in PRODUCTS})

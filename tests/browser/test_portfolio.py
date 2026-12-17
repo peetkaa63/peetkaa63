@@ -511,6 +511,23 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 expect(rows).to_have_count(11)
                 self.assert_no_overflow()
 
+    def test_contact_landing_copy_and_customer_routes(self):
+        self.page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
+            configurable: true, value: {writeText: async text => {window.copiedContact = text;}}
+        })""")
+        for width in (320, 820, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 850})
+                self.visit('contacts.html')
+                expect(self.page.locator('.contact-intent')).to_have_count(2)
+                expect(self.page.locator('.contact-channel-handle a')).to_have_attribute('href', 'https://t.me/rove63')
+                expect(self.page.locator('.contact-intent a[href="./brief.html#project-brief"]')).to_be_visible()
+                expect(self.page.locator('.contact-intent a[href="./resume.html"]')).to_be_visible()
+                self.page.locator('.contact-copy').click()
+                self.assertEqual(self.page.evaluate('window.copiedContact'), '@rove63')
+                expect(self.page.locator('#contact-copy-status')).to_contain_text('Имя скопировано')
+                self.assert_no_overflow()
+
     def test_hero_opens_brief_and_focuses_task(self):
         self.visit()
         expect(self.page.locator('[data-open-brief]')).to_have_accessible_name('Обсудить проект')

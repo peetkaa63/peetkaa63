@@ -449,3 +449,26 @@
   .service-editorial .services-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .service-editorial .service-card { padding: 20px; }
 }
+
+/* Short brief first; detailed requirements remain available on demand. */
+.contact-panel { padding: clamp(20px, 4vw, 56px); }
+.contact-panel .contact-title { font-weight: 750; letter-spacing: -.06em; }
+.contact-panel .contact-description { max-width: 62ch; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.65; }
+.brief-fieldset > legend { font-size: clamp(21px, 2.4vw, 30px); }
+.brief-extra-fields { min-width: 0; margin-top: 20px; padding: 0 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
+.contact-brief .brief-extra-fields > summary { min-height: 68px; padding: 12px 0; color: var(--text); font-size: 15px; line-height: 1.4; }
+.brief-extra-fields > summary > span:first-child { min-width: 0; }
+.brief-extra-fields > summary small { display: block; margin-top: 5px; font-size: 12px; font-weight: 450; color: var(--muted); line-height: 1.45; }
+.brief-extra-indicator { display: grid; flex: 0 0 24px; width: 24px; height: 24px; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--accent-hover); font-size: 18px; }
+.brief-extra-indicator::before { content: '+'; }
+.brief-extra-fields[open] .brief-extra-indicator::before { content: '−'; }
+.brief-extra-fields .brief-expanded-fields { margin: 0 0 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.brief-extra-fields .brief-field label, .brief-extra-fields .feature-options legend { color: var(--text); }
+.brief-preview textarea { min-height: 172px; }
+.brief-preview .brief-copy { min-height: 48px; font-size: 14px; }
+.brief-preview .brief-telegram { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+@media (max-width: 760px) {
+  .brief-builder { gap: 20px; }
+  .brief-extra-fields { margin-top: 14px; padding-inline: 12px; }
+  .brief-preview textarea { min-height: 152px; }
+}

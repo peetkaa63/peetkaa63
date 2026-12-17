@@ -373,6 +373,29 @@ class PortfolioBrowserChecks(unittest.TestCase):
         expect(self.page.locator('#brief-example')).to_have_value('zadly')
         self.assertIn('Пример проекта: Zadly', self.page.locator('#brief-message').input_value())
 
+    def test_short_brief_keeps_optional_details_and_draft(self):
+        for path in ('#project-brief', 'brief.html#project-brief'):
+            with self.subTest(path=path):
+                self.page.set_viewport_size({'width': 390, 'height': 844})
+                self.visit(path)
+                summary = self.page.locator('.brief-extra-fields > summary')
+                expect(self.page.locator('#brief-goal')).to_be_visible()
+                expect(self.page.locator('#brief-budget')).to_be_hidden()
+                self.page.locator('#brief-goal').fill('Нужен бот для заявок')
+                self.assertIn('Нужен бот для заявок', self.page.locator('#brief-message').input_value())
+                summary.focus()
+                summary.press('Enter')
+                self.page.locator('#brief-budget').fill('100000 ₽')
+                self.page.get_by_label('Личный кабинет', exact=True).check()
+                summary.click()
+                expect(self.page.locator('#brief-budget')).to_be_hidden()
+                message = self.page.locator('#brief-message').input_value()
+                self.assertIn('100000 ₽', message)
+                self.assertIn('Личный кабинет', message)
+                summary.click()
+                expect(self.page.locator('#brief-budget')).to_have_value('100000 ₽')
+                self.assert_no_overflow()
+
     def test_commercial_service_to_private_telegram_draft(self):
         self.visit('services.html')
         formats = self.page.locator('article .button').evaluate_all(
@@ -384,6 +407,7 @@ class PortfolioBrowserChecks(unittest.TestCase):
             'items => items.map(item => item.value)')))
         requests = []
         self.page.on('request', lambda request: requests.append(request.url))
+        self.page.locator('.brief-extra-fields > summary').click()
         self.page.get_by_label('Личный кабинет', exact=True).check()
         self.page.get_by_label('Уведомления', exact=True).check()
         for key in ('design', 'auth', 'admin', 'integrations', 'payments', 'support'):

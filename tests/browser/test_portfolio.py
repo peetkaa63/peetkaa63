@@ -722,7 +722,10 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 self.page.locator(f'#{key}-project .project-case-link').focus()
                 self.page.keyboard.press('Enter')
                 expect(self.page).to_have_url(self.base + f'projects/{slug}.html')
-                self.page.locator('.case-hero .button').click()
+                hero = self.page.locator('.case-hero')
+                if key == 'studmeet':
+                    expect(hero.locator('a[href="https://t.me/studhubmeet_bot"]')).to_be_visible()
+                hero.locator('a[href="#contribution"]').click()
                 expect(self.page.locator('#contribution')).to_be_focused()
                 expect(self.page.locator('#contribution .entity-grid > div')).to_have_count(3)
                 self.page.locator('.case-related a').click()

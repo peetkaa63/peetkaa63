@@ -341,6 +341,48 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             no_js.close()
 
+    def test_case_demo_without_javascript(self):
+        page = self.browser.new_page(java_script_enabled=False, viewport={'width': 320, 'height': 850})
+        try:
+            for path in PAGES:
+                if not path.startswith('product-'):
+                    continue
+                with self.subTest(path=path):
+                    page.goto(self.base + path)
+                    controls = page.locator('.case-demo input')
+                    expect(controls).to_have_count(4)
+                    controls.first.focus()
+                    for i in range(4):
+                        if i:
+                            page.keyboard.press('ArrowRight')
+                        expect(controls.nth(i)).to_be_checked()
+                        frame = page.locator('.demo-frame:visible')
+                        expect(frame).to_have_count(1)
+                        expect(frame).to_have_id(f'example-{i + 1}')
+                        self.assertFalse(page.evaluate('document.documentElement.scrollWidth > innerWidth'))
+                    page.keyboard.press("ArrowRight")
+                    expect(controls.first).to_be_checked()
+        finally:
+            page.close()
+
+    def test_case_demo_mouse_and_themes(self):
+        for width in (390, 1440):
+            self.page.set_viewport_size({'width': width, 'height': 850})
+            for path in PAGES:
+                if not path.startswith('product-'):
+                    continue
+                with self.subTest(path=path, width=width):
+                    self.visit(path)
+                    for theme in ('dark', 'light'):
+                        if self.page.locator('html').get_attribute('data-theme') != theme:
+                            self.page.locator('.theme-toggle').click()
+                        for i in range(1, 5):
+                            self.page.locator(f'label[for="demo-{i}"]').click()
+                            expect(self.page.locator(f'#demo-{i}')).to_be_checked()
+                            expect(self.page.locator('.demo-frame:visible')).to_have_id(f'example-{i}')
+                            expect(self.page.locator('.demo-frame:visible strong')).to_have_css('color', 'rgb(255, 255, 255)')
+                            self.assert_no_overflow()
+
     def test_product_case_routes_and_context(self):
         self.page.set_viewport_size({'width': 390, 'height': 850})
         for slug in ('vexlo', 'zadly', 'support', 'chistivo', 'tender-hunter', 'studhub-editor'):

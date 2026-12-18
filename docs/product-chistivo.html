@@ -26,6 +26,7 @@
   <script src="./assets/main.js" defer></script>
   <title>Чистиво | Пётр Кабанов</title>
   <link rel="stylesheet" href="./assets/studio.css" media="screen">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Чистиво", "description": "Клиент выбирает параметры уборки и оформляет заявку в Telegram. Диспетчер назначает исполнителя, который отмечает этапы работы в кабинете.", "url": "https://peetkaa63.github.io/peetkaa63/product-chistivo.html", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Пётр Кабанов", "url": "https://peetkaa63.github.io/peetkaa63/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -85,6 +86,12 @@
           </div></div>
         </fieldset>
       </section>
+      <section class="tile order-review" aria-labelledby="order-title">
+          <p class="eyebrow">Чистиво · работа с заказом</p><h2 id="order-title">Кто отвечает за уборку на каждом этапе</h2>
+          <details open><summary>Диспетчер подтверждает заявку</summary><p>Проверяет параметры заказа и назначает исполнителя из числа тех, чьи анкеты одобрил владелец.</p></details>
+          <details><summary>Исполнитель отмечает ход работ</summary><p>Принимает заказ в веб-кабинете, отмечает выезд и начало уборки. Перед сдачей заполняет чек-лист и при необходимости прикладывает фотографии.</p></details>
+          <details><summary>Команда проверяет результат</summary><p>Исполнитель отправляет работу на проверку. Владелец отдельно подтверждает оплату и выплату исполнителю вручную.</p></details>
+        </section>
       <div class="tiles product-detail-grid">
         <section class="tile product-detail"><p class="eyebrow">01 / Сценарий</p><h2>Как работает продукт</h2><p>Клиент выбирает параметры уборки и оформляет заявку в Telegram. Диспетчер назначает исполнителя, который отмечает этапы работы в кабинете.</p><div class="lab-flow"><ol role="list"><li><span class="case-step-number" aria-hidden="true">01</span><div><strong>Параметры уборки</strong><p>Клиент задаёт параметры необходимой уборки.</p></div></li><li><span class="case-step-number" aria-hidden="true">02</span><div><strong>Заявка</strong><p>Оформляет заказ через клиентский интерфейс.</p></div></li><li><span class="case-step-number" aria-hidden="true">03</span><div><strong>Назначение</strong><p>Диспетчер назначает исполнителя в рабочем кабинете.</p></div></li><li><span class="case-step-number" aria-hidden="true">04</span><div><strong>Проверка результата</strong><p>Исполнитель отмечает ход работ; результат проверяется.</p></div></li></ol></div></section>
         <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>Telegram-бот и Mini App, веб-кабинеты сотрудников и PostgreSQL. Оплата и выплаты подтверждаются вручную.</p><div class="product-pipeline"><p>Telegram / Mini App → серверная логика и PostgreSQL → кабинеты диспетчера и исполнителя.</p></div></section>

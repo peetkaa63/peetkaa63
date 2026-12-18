@@ -31,6 +31,13 @@ def render_page(slug, title, description, body, *, gallery=False):
                        ("description", escape(description)), ("og:url", url)]:
         header = re.sub(f'"{key}" content="[^"]+"', f'"{key}" content="{value}"', header)
     header = header.replace(f'rel="canonical" href="{BASE}"', f'rel="canonical" href="{url}"')
+    if slug.startswith("product-"):
+        import json
+        metadata = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
+                    "description": description, "url": url, "inLanguage": "ru",
+                    "isPartOf": {"@type": "WebSite", "name": "Пётр Кабанов", "url": BASE}}
+        data = json.dumps(metadata, ensure_ascii=False).replace("<", r"\u003c")
+        header = header.replace("</head>", f'  <script type="application/ld+json">{data}</script>\n</head>')
     footer = fragment("<footer", "</footer>") + "</footer>"
     dialog = fragment("<dialog", "</dialog>") + "</dialog>" if gallery else ""
     html = f"""{header}<main class="inner container" id="main">
@@ -57,7 +64,7 @@ EXAMPLES = {
     "zadly": ("products.html#zadly", "Zadly"),
     "learn": ("projects/commit-to-learn.html", "Commit to Learn"),
     "post": ("projects/predlozhka-fu.html", "Предложка ФУ · Telegram"),
-    "meet": ("projects/studhubmeet.html", "StudHubMeet"),
+    "meet": ("projects/studhubmeet.html", "StudMeet"),
     "qa": ("projects/testops-copilot.html", "TestOps Copilot"),
 }
 
@@ -294,6 +301,26 @@ def product_demo(slug):
         </fieldset>"""
 
 
+def case_evidence(slug):
+    if slug == "tender-hunter":
+        return """<section class="tile catalog-film" aria-labelledby="catalog-title">
+          <div><p class="eyebrow">Интерфейс Tender Hunter · 10 секунд</p>
+          <h2 id="catalog-title">Как сузить поиск закупок</h2>
+          <p id="catalog-description">Ввожу «разработка сайта», открываю расширенный поиск, исключаю слово «поставка» и задаю минимальную цену 300 000 ₽.</p>
+          <p>Покадровая запись локальной сборки. Каталог отключён от источников закупок.</p>
+          <a class="button button-secondary" href="./assets/projects/catalog.webp">Открыть снимок формы ↗</a></div>
+          <video controls playsinline muted preload="none" width="540" height="1120" aria-label="Настройка фильтров Tender Hunter" aria-describedby="catalog-description" poster="./assets/projects/catalog.webp" src="./assets/projects/catalog.mp4"></video>
+        </section>"""
+    if slug == "chistivo":
+        return """<section class="tile order-review" aria-labelledby="order-title">
+          <p class="eyebrow">Чистиво · работа с заказом</p><h2 id="order-title">Кто отвечает за уборку на каждом этапе</h2>
+          <details open><summary>Диспетчер подтверждает заявку</summary><p>Проверяет параметры заказа и назначает исполнителя из числа тех, чьи анкеты одобрил владелец.</p></details>
+          <details><summary>Исполнитель отмечает ход работ</summary><p>Принимает заказ в веб-кабинете, отмечает выезд и начало уборки. Перед сдачей заполняет чек-лист и при необходимости прикладывает фотографии.</p></details>
+          <details><summary>Команда проверяет результат</summary><p>Исполнитель отправляет работу на проверку. Владелец отдельно подтверждает оплату и выплату исполнителю вручную.</p></details>
+        </section>"""
+    return ""
+
+
 def product_case(row):
     slug, name, status, audience, scenario, architecture, service = row
     headline, context, pipeline, limitation = PRODUCT_CASES[slug]
@@ -307,6 +334,7 @@ def product_case(row):
         <div class="product-context"><p class="eyebrow">{escape(status)}</p><h2 id="product-context-title">{escape(headline)}</h2><p>{escape(context)}</p><p><strong>Для кого.</strong> {escape(audience)}</p><div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Обсудить похожий проект →</a></div></div>
         {product_demo(slug)}
       </section>
+      {case_evidence(slug)}
       <div class="tiles product-detail-grid">
         <section class="tile product-detail"><p class="eyebrow">01 / Сценарий</p><h2>Как работает продукт</h2><p>{escape(scenario)}</p><div class="lab-flow"><ol role="list">{steps}</ol></div></section>
         <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>{escape(architecture)}</p><div class="product-pipeline"><p>{escape(pipeline)}</p></div></section>

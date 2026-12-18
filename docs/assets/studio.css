@@ -795,3 +795,21 @@
 @media (prefers-reduced-motion: reduce) { .footer-actions .button { transition: none; } .footer-actions .button:hover { transform: none; } }
 html.reduce-motion .footer-actions .button { transition: none; }
 html.reduce-motion .footer-actions .button:hover { transform: none; }
+
+.catalog-film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); align-items: center; gap: clamp(24px, 6vw, 88px); }
+.catalog-film video { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 16px 40px #0002; }
+.catalog-film h2, .order-review h2 { font-size: clamp(26px, 4vw, 48px); line-height: 1.12; letter-spacing: -.045em; }
+.catalog-film p { max-width: 46ch; }
+.catalog-film a { white-space: normal; text-align: center; }
+.order-review details { padding-block: 8px; border-top: 1px solid var(--border); }
+.order-review summary { cursor: pointer; font-weight: 750; padding-block: 14px; }
+.order-review summary::marker { color: var(--accent-hover); }
+.order-review details p { margin: 0 0 16px; max-width: 64ch; }
+@media (max-width: 700px) {
+  .catalog-film { grid-template-columns: minmax(0, 1fr); }
+  .catalog-film video { max-width: 340px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-grid input:checked + label + .demo-frame .demo-record { animation: record-in 200ms ease-out; }
+  @keyframes record-in { from { transform: translateY(5px); opacity: .7; } }
+}

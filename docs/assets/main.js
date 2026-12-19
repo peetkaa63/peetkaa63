@@ -256,7 +256,39 @@
         }
       });
     }
+    const example = document.getElementById('brief-example');
+    const task = document.getElementById('brief-goal');
+    const starters = {
+      vexlo: 'Хочу собрать услуги в каталог. Клиент выбирает услугу и оставляет заявку без регистрации, а менеджер видит её в рабочей панели.',
+      zadly: 'Нужен Telegram-бот для работы с учебными материалами. Студент загружает документ, задаёт вопросы и при необходимости просит консультацию.',
+      support: 'Нужен бот поддержки. Клиент выбирает сервис и описывает проблему. Оператор отвечает в закрытой группе, а клиент получает ответ в личном чате.',
+      chistivo: 'Хочу принимать заказы на уборку через Telegram. Клиент выбирает дату и параметры уборки, диспетчер назначает исполнителя, а тот сдаёт работу по чек-листу.',
+      'tender-hunter': 'Нужен поиск закупок для команды. Хочу сохранять фильтры по цене и ключевым словам, открывать документы и отмечать подходящие закупки.',
+      'studhub-editor': 'Нужна редакционная очередь для Telegram. Автор готовит пост, редактор согласует его и видит, вышла ли публикация в назначенное время.',
+    };
+    const starter = document.createElement('button');
+    starter.type = 'button';
+    starter.className = 'brief-starter';
+    starter.hidden = true;
+    goalHint?.after(starter);
+    let inserted = '';
+    const syncStarter = () => {
+      if (!task || !example) return;
+      if (task.value !== inserted) inserted = '';
+      starter.hidden = !inserted && (task.value !== '' || !Object.hasOwn(starters, example.value));
+      starter.textContent = inserted ? 'Отменить вставку' : 'Вставить пример задачи';
+    };
+    starter.addEventListener('click', () => {
+      syncStarter();
+      if (starter.hidden) return;
+      inserted = inserted ? '' : starters[example.value];
+      task.value = inserted;
+      task.dispatchEvent(new Event('input', { bubbles: true }));
+      task.focus();
+      task.setSelectionRange(task.value.length, task.value.length);
+    });
     const updateBrief = () => {
+      syncStarter();
       const lines = fields.flatMap((field) => {
         let value;
         if (field instanceof HTMLFieldSetElement) {

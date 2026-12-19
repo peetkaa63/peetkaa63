@@ -26,6 +26,7 @@
   <script src="./assets/main.js" defer></script>
   <title>StudHubSupport | Пётр Кабанов</title>
   <link rel="stylesheet" href="./assets/studio.css" media="screen">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "StudHubSupport", "description": "Пользователь выбирает сервис и открывает обращение. Оператор берёт его в работу, отвечает и закрывает тему.", "url": "https://peetkaa63.github.io/peetkaa63/product-support.html", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Пётр Кабанов", "url": "https://peetkaa63.github.io/peetkaa63/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -60,8 +61,32 @@
       <nav class="route-links product-back" aria-label="Навигация по кейсу"><a href="./products.html#support">← Product Lab</a><a href="./services.html#telegram">Направление разработки ↗</a></nav>
       <section class="tile lab-card product-case-hero" id="support" aria-labelledby="product-context-title">
         <div class="product-context"><p class="eyebrow">Закрытый пилот · поддержка</p><h2 id="product-context-title">От обращения до ответа</h2><p>Пользователь выбирает сервис, оператор работает с темой обращения. Разделение пользовательских ответов и внутренних заметок важно для конфиденциальности.</p><p><strong>Для кого.</strong> Пользователи и операторы StudHub</p><div class="route-links"><a class="button button-primary" href="./brief.html?format=bot&amp;example=support#project-brief">Обсудить похожий проект →</a></div></div>
-        <div><div class="lab-visual" aria-hidden="true"><span>SUPPORT WORKFLOW</span><svg viewBox="0 0 312 200" focusable="false" aria-hidden="true" fill="none" stroke-width="1.5"><rect x="31" y="43" width="133" height="84" rx="14" fill="#102730" stroke="currentColor"/><path d="M57 127v15l20-15" fill="#102730" stroke="currentColor" stroke-linejoin="round"/><path d="M51 67h91M51 83h66M51 99h79" stroke="currentColor" stroke-linecap="round" opacity=".65"/><rect x="156" y="92" width="125" height="75" rx="14" fill="#122d35" stroke="currentColor"/><path d="M258 167v12l-15-12" fill="#122d35" stroke="currentColor" stroke-linejoin="round"/><circle cx="219" cy="128" r="17" fill="currentColor" opacity=".23"/><path d="M211 128l6 6 11-13" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="product-art-note">Концептуальная иллюстрация, не скриншот.</p></div>
+        <fieldset class="case-demo">
+          <legend>Демо · вымышленные данные</legend>
+          <div class="demo-grid"><input type="radio" name="demo" id="demo-1" aria-label="Сервис. Выбор сервиса" aria-describedby="example-1" checked>
+          <label for="demo-1">Сервис</label>
+          <div class="demo-frame" id="example-1">
+            <strong>Выбор сервиса</strong>
+            <div class="demo-record"><small>Сервис</small><b>StudMeet</b><span>Вопрос о профиле</span></div>
+          </div><input type="radio" name="demo" id="demo-2" aria-label="Вопрос. Обращение" aria-describedby="example-2">
+          <label for="demo-2">Вопрос</label>
+          <div class="demo-frame" id="example-2">
+            <strong>Обращение</strong>
+            <div class="demo-record"><small>Обращение № 12</small><b>Как заменить фото?</b><span>Вопрос передан оператору</span></div>
+          </div><input type="radio" name="demo" id="demo-3" aria-label="Ответ. Ответ оператора" aria-describedby="example-3">
+          <label for="demo-3">Ответ</label>
+          <div class="demo-frame" id="example-3">
+            <strong>Ответ оператора</strong>
+            <div class="demo-record"><small>Оператор</small><b>Откройте настройки профиля</b><span>Выберите новое фото и сохраните изменения.</span></div>
+          </div><input type="radio" name="demo" id="demo-4" aria-label="Закрытие. Закрытие темы" aria-describedby="example-4">
+          <label for="demo-4">Закрытие</label>
+          <div class="demo-frame" id="example-4">
+            <strong>Закрытие темы</strong>
+            <div class="demo-record"><small>Пользователь</small><b>Спасибо, фото обновилось!</b><span>Обращение № 12 закрыто</span></div>
+          </div></div>
+        </fieldset>
       </section>
+
       <div class="tiles product-detail-grid">
         <section class="tile product-detail"><p class="eyebrow">01 / Сценарий</p><h2>Как работает продукт</h2><p>Пользователь выбирает сервис и открывает обращение. Оператор берёт его в работу, отвечает и закрывает тему.</p><div class="lab-flow"><ol role="list"><li><span class="case-step-number" aria-hidden="true">01</span><div><strong>Выбор сервиса</strong><p>Пользователь указывает, по какому сервису нужна помощь.</p></div></li><li><span class="case-step-number" aria-hidden="true">02</span><div><strong>Обращение</strong><p>Создаётся обращение, связанное с темой операторов.</p></div></li><li><span class="case-step-number" aria-hidden="true">03</span><div><strong>Ответ оператора</strong><p>Оператор отвечает пользователю, не раскрывая внутренние заметки.</p></div></li><li><span class="case-step-number" aria-hidden="true">04</span><div><strong>Закрытие темы</strong><p>После завершения работы обращение закрывается.</p></div></li></ol></div></section>
         <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>Telegram-бот связывает личный диалог с отдельной темой в закрытой группе операторов. Внутренние заметки остаются в группе.</p><div class="product-pipeline"><p>Личный диалог → тема оператора → ответ пользователю → закрытие обращения.</p></div></section>

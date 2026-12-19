@@ -31,6 +31,13 @@ def render_page(slug, title, description, body, *, gallery=False):
                        ("description", escape(description)), ("og:url", url)]:
         header = re.sub(f'"{key}" content="[^"]+"', f'"{key}" content="{value}"', header)
     header = header.replace(f'rel="canonical" href="{BASE}"', f'rel="canonical" href="{url}"')
+    if slug.startswith("product-"):
+        import json
+        metadata = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
+                    "description": description, "url": url, "inLanguage": "ru",
+                    "isPartOf": {"@type": "WebSite", "name": "Пётр Кабанов", "url": BASE}}
+        data = json.dumps(metadata, ensure_ascii=False).replace("<", r"\u003c")
+        header = header.replace("</head>", f'  <script type="application/ld+json">{data}</script>\n</head>')
     footer = fragment("<footer", "</footer>") + "</footer>"
     dialog = fragment("<dialog", "</dialog>") + "</dialog>" if gallery else ""
     html = f"""{header}<main class="inner container" id="main">
@@ -57,7 +64,7 @@ EXAMPLES = {
     "zadly": ("products.html#zadly", "Zadly"),
     "learn": ("projects/commit-to-learn.html", "Commit to Learn"),
     "post": ("projects/predlozhka-fu.html", "Предложка ФУ · Telegram"),
-    "meet": ("projects/studhubmeet.html", "StudHubMeet"),
+    "meet": ("projects/studhubmeet.html", "StudMeet"),
     "qa": ("projects/testops-copilot.html", "TestOps Copilot"),
 }
 
@@ -225,6 +232,95 @@ def product_discovery(slug):
     return f'''<section class="tile product-discovery" aria-labelledby="product-discovery-title"><div><p class="eyebrow">04 / Для вашего проекта</p><h2 id="product-discovery-title">{escape(title)}</h2><p>Если вам нужен похожий сервис, эти вопросы помогут определить объём работ. Это вопросы для нового проекта, а не утверждения о текущих возможностях продукта.</p></div><div><h3>Что уточнить перед оценкой</h3><ol>{items}</ol></div></section>'''
 
 
+# Fictional examples for the case pages. Each row follows PRODUCT_FLOWS.
+PRODUCT_EXAMPLES = {
+    "vexlo": (
+        ("Категория", "Разработка сайтов", "Лендинг · Интернет-магазин"),
+        ("Услуга", "Лендинг для студии", "Описание услуг и форма записи"),
+        ("Клиент", "Нужна запись на занятия", "Связаться через Telegram"),
+        ("Панель менеджера", "Новая заявка № 24", "Лендинг · Запись на занятия"),
+    ),
+    "zadly": (
+        ("Материал", "Лекция о процентах.pdf", "Что такое капитализация?"),
+        ("Ответ по теме", "Проценты прибавляют к вкладу", "В следующий раз доход считают с новой суммы."),
+        ("Вопрос", "А если положить 1 000 ₽ под 10% годовых?", "Через год — 1 100 ₽, через два — 1 210 ₽ при ежегодной капитализации."),
+        ("Тема консультации", "Разобрать задачу по вкладам", "Отдельная заявка специалисту"),
+    ),
+    "support": (
+        ("Сервис", "StudMeet", "Вопрос о профиле"),
+        ("Обращение № 12", "Как заменить фото?", "Вопрос передан оператору"),
+        ("Оператор", "Откройте настройки профиля", "Выберите новое фото и сохраните изменения."),
+        ("Пользователь", "Спасибо, фото обновилось!", "Обращение № 12 закрыто"),
+    ),
+    "chistivo": (
+        ("Квартира", "2 комнаты · 54 м²", "Поддерживающая уборка"),
+        ("Заказ № 18", "Суббота, 12:00", "Ожидает назначения"),
+        ("Диспетчер", "Исполнитель назначен", "Заказ № 18 · Суббота, 12:00"),
+        ("Кабинет исполнителя", "Уборка завершена", "Диспетчер проверяет результат"),
+    ),
+    "tender-hunter": (
+        ("Профиль поиска", "Разработка сайтов", "Найдено 18 закупок"),
+        ("Бюджет от 300 000 ₽", "Осталось 5 закупок", "Сайт музея · 420 000 ₽"),
+        ("Сайт музея · ТЗ", "Каталог выставок и афиша", "В объём входит перенос архива"),
+        ("Избранное", "Сайт музея · 420 000 ₽", "Сохранено для оценки командой"),
+    ),
+    "studhub-editor": (
+        ("Черновик", "Стажировки недели", "Подборка для студентов третьего курса"),
+        ("Редактор", "Ссылки проверены", "Материал одобрен"),
+        ("Стажировки недели", "В очереди на 13:30", "Публикация ещё не подтверждена"),
+        ("Telegram", "Доставка подтверждена", "Стажировки недели · 13:30"),
+    ),
+}
+
+
+PRODUCT_DEMO_LABELS = {
+    "vexlo": ("Каталог", "Услуга", "Заявка", "Панель"),
+    "zadly": ("Файл", "Ответ", "Диалог", "Заявка"),
+    "support": ("Сервис", "Вопрос", "Ответ", "Закрытие"),
+    "chistivo": ("Уборка", "Заказ", "Назначение", "Проверка"),
+    "tender-hunter": ("Поиск", "Фильтры", "Документы", "Избранное"),
+    "studhub-editor": ("Черновик", "Правки", "Очередь", "Доставка"),
+}
+
+
+def product_demo(slug):
+    steps = PRODUCT_FLOWS[slug]
+    cards = []
+    for i, (step, example, label) in enumerate(zip(steps, PRODUCT_EXAMPLES[slug], PRODUCT_DEMO_LABELS[slug], strict=True), 1):
+        caption, title, detail = map(escape, example)
+        checked = " checked" if i == 1 else ""
+        cards.append(f"""<input type="radio" name="demo" id="demo-{i}" aria-label="{escape(label)}. {escape(step)}" aria-describedby="example-{i}"{checked}>
+          <label for="demo-{i}">{escape(label)}</label>
+          <div class="demo-frame" id="example-{i}">
+            <strong>{escape(step)}</strong>
+            <div class="demo-record"><small>{caption}</small><b>{title}</b><span>{detail}</span></div>
+          </div>""")
+    return f"""<fieldset class="case-demo">
+          <legend>Демо · вымышленные данные</legend>
+          <div class="demo-grid">{''.join(cards)}</div>
+        </fieldset>"""
+
+
+def case_evidence(slug):
+    if slug == "tender-hunter":
+        return """<section class="tile catalog-film" aria-labelledby="catalog-title">
+          <div><p class="eyebrow">Интерфейс Tender Hunter · 10 секунд</p>
+          <h2 id="catalog-title">Как сузить поиск закупок</h2>
+          <p id="catalog-description">Ввожу «разработка сайта», открываю расширенный поиск, исключаю слово «поставка» и задаю минимальную цену 300 000 ₽.</p>
+          <p>Покадровая запись локальной сборки. Каталог отключён от источников закупок.</p>
+          <a class="button button-secondary" href="./assets/projects/catalog.webp">Открыть снимок формы ↗</a></div>
+          <video controls playsinline muted preload="none" width="540" height="1120" aria-label="Настройка фильтров Tender Hunter" aria-describedby="catalog-description" poster="./assets/projects/catalog.webp" src="./assets/projects/catalog.mp4"></video>
+        </section>"""
+    if slug == "chistivo":
+        return """<section class="tile order-review" aria-labelledby="order-title">
+          <p class="eyebrow">Чистиво · работа с заказом</p><h2 id="order-title">Кто отвечает за уборку на каждом этапе</h2>
+          <details open><summary>Диспетчер подтверждает заявку</summary><p>Проверяет параметры заказа и назначает исполнителя из числа тех, чьи анкеты одобрил владелец.</p></details>
+          <details><summary>Исполнитель отмечает ход работ</summary><p>Принимает заказ в веб-кабинете, отмечает выезд и начало уборки. Перед сдачей заполняет чек-лист и при необходимости прикладывает фотографии.</p></details>
+          <details><summary>Команда проверяет результат</summary><p>Исполнитель отправляет работу на проверку. Владелец отдельно подтверждает оплату и выплату исполнителю вручную.</p></details>
+        </section>"""
+    return ""
+
+
 def product_case(row):
     slug, name, status, audience, scenario, architecture, service = row
     headline, context, pipeline, limitation = PRODUCT_CASES[slug]
@@ -236,8 +332,9 @@ def product_case(row):
       <nav class="route-links product-back" aria-label="Навигация по кейсу"><a href="./products.html#{escape(slug, quote=True)}">← Product Lab</a><a href="./services.html#{service}">Направление разработки ↗</a></nav>
       <section class="tile lab-card product-case-hero" id="{escape(slug, quote=True)}" aria-labelledby="product-context-title">
         <div class="product-context"><p class="eyebrow">{escape(status)}</p><h2 id="product-context-title">{escape(headline)}</h2><p>{escape(context)}</p><p><strong>Для кого.</strong> {escape(audience)}</p><div class="route-links"><a class="button button-primary" href="./brief.html?format={fmt}&amp;example={escape(slug, quote=True)}#project-brief">Обсудить похожий проект →</a></div></div>
-        <div>{product_visual(slug)}<p class="product-art-note">Концептуальная иллюстрация, не скриншот.</p></div>
+        {product_demo(slug)}
       </section>
+      {case_evidence(slug)}
       <div class="tiles product-detail-grid">
         <section class="tile product-detail"><p class="eyebrow">01 / Сценарий</p><h2>Как работает продукт</h2><p>{escape(scenario)}</p><div class="lab-flow"><ol role="list">{steps}</ol></div></section>
         <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>{escape(architecture)}</p><div class="product-pipeline"><p>{escape(pipeline)}</p></div></section>

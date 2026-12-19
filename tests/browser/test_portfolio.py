@@ -341,6 +341,50 @@ class PortfolioBrowserChecks(unittest.TestCase):
         finally:
             no_js.close()
 
+    def test_case_demo_without_javascript(self):
+        page = self.browser.new_page(java_script_enabled=False, viewport={'width': 320, 'height': 850})
+        try:
+            for path in PAGES:
+                if not path.startswith('product-'):
+                    continue
+                with self.subTest(path=path):
+                    page.goto(self.base + path)
+                    controls = page.locator('.case-demo input')
+                    expect(controls).to_have_count(4)
+                    controls.first.focus()
+                    for i in range(4):
+                        if i:
+                            page.keyboard.press('ArrowRight')
+                        expect(controls.nth(i)).to_be_checked()
+                        frame = page.locator('.demo-frame:visible')
+                        expect(frame).to_have_count(1)
+                        expect(frame).to_have_id(f'example-{i + 1}')
+                        self.assertFalse(page.evaluate('document.documentElement.scrollWidth > innerWidth'))
+                    # Native radio groups stop at the edge in WebKit.
+                    for i in (2, 1, 0):
+                        page.keyboard.press('ArrowLeft')
+                        expect(controls.nth(i)).to_be_checked()
+        finally:
+            page.close()
+
+    def test_case_demo_mouse_and_themes(self):
+        for width in (390, 1440):
+            self.page.set_viewport_size({'width': width, 'height': 850})
+            for path in PAGES:
+                if not path.startswith('product-'):
+                    continue
+                with self.subTest(path=path, width=width):
+                    self.visit(path)
+                    for theme in ('dark', 'light'):
+                        if self.page.locator('html').get_attribute('data-theme') != theme:
+                            self.page.locator('.theme-toggle').click()
+                        for i in range(1, 5):
+                            self.page.locator(f'label[for="demo-{i}"]').click()
+                            expect(self.page.locator(f'#demo-{i}')).to_be_checked()
+                            expect(self.page.locator('.demo-frame:visible')).to_have_id(f'example-{i}')
+                            expect(self.page.locator('.demo-frame:visible strong')).to_have_css('color', 'rgb(255, 255, 255)')
+                            self.assert_no_overflow()
+
     def test_product_case_routes_and_context(self):
         self.page.set_viewport_size({'width': 390, 'height': 850})
         for slug in ('vexlo', 'zadly', 'support', 'chistivo', 'tender-hunter', 'studhub-editor'):
@@ -355,6 +399,30 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 self.assert_no_overflow()
                 self.page.locator('.product-context .button').click()
                 expect(self.page.locator('#brief-example')).to_have_value(slug)
+
+    def test_optional_task_starters_preserve_edits(self):
+        for path in ('index.html', 'brief.html'):
+            self.visit(path + '?example=chistivo#project-brief')
+            goal = self.page.locator('#brief-goal')
+            action = self.page.locator('.brief-starter')
+            example = self.page.locator('#brief-example')
+            for slug in ('chistivo', 'support', 'vexlo', 'zadly', 'studhub-editor', 'tender-hunter'):
+                example.select_option(slug)
+                expect(goal).to_have_value('')
+                action.click()
+                expect(goal).to_be_focused()
+                self.assertGreater(len(goal.input_value()), 50)
+                self.assertIn(goal.input_value(), self.page.locator('#brief-message').input_value())
+                action.click()
+                expect(goal).to_have_value('')
+            action.click()
+            goal.fill('Своя задача')
+            example.select_option('support')
+            expect(action).to_be_hidden()
+            expect(goal).to_have_value('Своя задача')
+            goal.fill('')
+            example.select_option('')
+            expect(action).to_be_hidden()
 
     def test_product_brief_context_and_private_progress(self):
         self.page.set_viewport_size({'width': 390, 'height': 850})

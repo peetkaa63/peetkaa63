@@ -26,6 +26,7 @@
   <script src="./assets/main.js" defer></script>
   <title>Vexlo | Пётр Кабанов</title>
   <link rel="stylesheet" href="./assets/studio.css" media="screen">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Vexlo", "description": "Клиент находит услугу по категории и оставляет заявку без регистрации. Менеджер разбирает обращения в панели управления.", "url": "https://peetkaa63.github.io/peetkaa63/product-vexlo.html", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "Пётр Кабанов", "url": "https://peetkaa63.github.io/peetkaa63/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -60,8 +61,32 @@
       <nav class="route-links product-back" aria-label="Навигация по кейсу"><a href="./products.html#vexlo">← Product Lab</a><a href="./services.html#corporate">Направление разработки ↗</a></nav>
       <section class="tile lab-card product-case-hero" id="vexlo" aria-labelledby="product-context-title">
         <div class="product-context"><p class="eyebrow">MVP · веб-приложение</p><h2 id="product-context-title">От каталога к заявке</h2><p>Каталог и обработка обращений связывают публичный интерфейс с рабочим пространством менеджера. Клиенту не нужно создавать аккаунт только ради заявки.</p><p><strong>Для кого.</strong> Студии и сервисные команды</p><div class="route-links"><a class="button button-primary" href="./brief.html?format=corporate&amp;example=vexlo#project-brief">Обсудить похожий проект →</a></div></div>
-        <div><div class="lab-visual" aria-hidden="true"><span>SERVICE PLATFORM</span><svg viewBox="0 0 312 200" focusable="false" aria-hidden="true" fill="none" stroke-width="1.5"><rect x="48" y="34" width="216" height="132" rx="14" fill="#121a35" stroke="currentColor"/><path d="M48 61h216" stroke="currentColor"/><circle cx="64" cy="48" r="3" fill="currentColor"/><circle cx="75" cy="48" r="3" fill="currentColor" opacity=".55"/><rect x="62" y="76" width="80" height="70" rx="8" fill="currentColor" opacity=".18"/><rect x="154" y="76" width="94" height="30" rx="7" stroke="currentColor"/><rect x="154" y="116" width="94" height="30" rx="7" fill="currentColor" opacity=".35"/><path d="M88 101h28m-14-14v28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><p class="product-art-note">Концептуальная иллюстрация, не скриншот.</p></div>
+        <fieldset class="case-demo">
+          <legend>Демо · вымышленные данные</legend>
+          <div class="demo-grid"><input type="radio" name="demo" id="demo-1" aria-label="Каталог. Каталог услуг" aria-describedby="example-1" checked>
+          <label for="demo-1">Каталог</label>
+          <div class="demo-frame" id="example-1">
+            <strong>Каталог услуг</strong>
+            <div class="demo-record"><small>Категория</small><b>Разработка сайтов</b><span>Лендинг · Интернет-магазин</span></div>
+          </div><input type="radio" name="demo" id="demo-2" aria-label="Услуга. Выбор услуги" aria-describedby="example-2">
+          <label for="demo-2">Услуга</label>
+          <div class="demo-frame" id="example-2">
+            <strong>Выбор услуги</strong>
+            <div class="demo-record"><small>Услуга</small><b>Лендинг для студии</b><span>Описание услуг и форма записи</span></div>
+          </div><input type="radio" name="demo" id="demo-3" aria-label="Заявка. Заявка" aria-describedby="example-3">
+          <label for="demo-3">Заявка</label>
+          <div class="demo-frame" id="example-3">
+            <strong>Заявка</strong>
+            <div class="demo-record"><small>Клиент</small><b>Нужна запись на занятия</b><span>Связаться через Telegram</span></div>
+          </div><input type="radio" name="demo" id="demo-4" aria-label="Панель. Обработка менеджером" aria-describedby="example-4">
+          <label for="demo-4">Панель</label>
+          <div class="demo-frame" id="example-4">
+            <strong>Обработка менеджером</strong>
+            <div class="demo-record"><small>Панель менеджера</small><b>Новая заявка № 24</b><span>Лендинг · Запись на занятия</span></div>
+          </div></div>
+        </fieldset>
       </section>
+
       <div class="tiles product-detail-grid">
         <section class="tile product-detail"><p class="eyebrow">01 / Сценарий</p><h2>Как работает продукт</h2><p>Клиент находит услугу по категории и оставляет заявку без регистрации. Менеджер разбирает обращения в панели управления.</p><div class="lab-flow"><ol role="list"><li><span class="case-step-number" aria-hidden="true">01</span><div><strong>Каталог услуг</strong><p>Посетитель видит услуги, сгруппированные по категориям.</p></div></li><li><span class="case-step-number" aria-hidden="true">02</span><div><strong>Выбор услуги</strong><p>Выбирает нужную услугу и знакомится с предложением.</p></div></li><li><span class="case-step-number" aria-hidden="true">03</span><div><strong>Заявка</strong><p>Оставляет обращение без регистрации.</p></div></li><li><span class="case-step-number" aria-hidden="true">04</span><div><strong>Обработка менеджером</strong><p>Менеджер получает обращение в рабочей панели.</p></div></li></ol></div></section>
         <section class="tile product-detail"><p class="eyebrow">02 / Инженерия</p><h2>Архитектура</h2><p>Next.js и React → Prisma → PostgreSQL. Уведомления поступают в Telegram.</p><div class="product-pipeline"><p>Публичная витрина → форма заявки → серверная обработка → панель менеджера.</p></div></section>

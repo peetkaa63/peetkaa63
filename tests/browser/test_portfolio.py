@@ -360,8 +360,10 @@ class PortfolioBrowserChecks(unittest.TestCase):
                         expect(frame).to_have_count(1)
                         expect(frame).to_have_id(f'example-{i + 1}')
                         self.assertFalse(page.evaluate('document.documentElement.scrollWidth > innerWidth'))
-                    page.keyboard.press("ArrowRight")
-                    expect(controls.first).to_be_checked()
+                    # Native radio groups stop at the edge in WebKit.
+                    for i in (2, 1, 0):
+                        page.keyboard.press('ArrowLeft')
+                        expect(controls.nth(i)).to_be_checked()
         finally:
             page.close()
 
@@ -397,6 +399,30 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 self.assert_no_overflow()
                 self.page.locator('.product-context .button').click()
                 expect(self.page.locator('#brief-example')).to_have_value(slug)
+
+    def test_optional_task_starters_preserve_edits(self):
+        for path in ('index.html', 'brief.html'):
+            self.visit(path + '?example=chistivo#project-brief')
+            goal = self.page.locator('#brief-goal')
+            action = self.page.locator('.brief-starter')
+            example = self.page.locator('#brief-example')
+            for slug in ('chistivo', 'support', 'vexlo', 'zadly', 'studhub-editor', 'tender-hunter'):
+                example.select_option(slug)
+                expect(goal).to_have_value('')
+                action.click()
+                expect(goal).to_be_focused()
+                self.assertGreater(len(goal.input_value()), 50)
+                self.assertIn(goal.input_value(), self.page.locator('#brief-message').input_value())
+                action.click()
+                expect(goal).to_have_value('')
+            action.click()
+            goal.fill('Своя задача')
+            example.select_option('support')
+            expect(action).to_be_hidden()
+            expect(goal).to_have_value('Своя задача')
+            goal.fill('')
+            example.select_option('')
+            expect(action).to_be_hidden()
 
     def test_product_brief_context_and_private_progress(self):
         self.page.set_viewport_size({'width': 390, 'height': 850})

@@ -813,3 +813,10 @@ html.reduce-motion .footer-actions .button:hover { transform: none; }
   .demo-grid input:checked + label + .demo-frame .demo-record { animation: record-in 200ms ease-out; }
   @keyframes record-in { from { transform: translateY(5px); opacity: .7; } }
 }
+
+.brief-starter {
+  justify-self: start; align-self: flex-start; min-height: 44px; padding: 8px 14px;
+  border: 1px solid currentColor; border-radius: 12px; background: transparent;
+  color: var(--accent-hover); font: inherit; font-size: 14px; font-weight: 750; cursor: pointer;
+}
+.brief-starter:hover { background: var(--surface-raised); }

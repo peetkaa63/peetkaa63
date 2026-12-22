@@ -820,3 +820,20 @@ html.reduce-motion .footer-actions .button:hover { transform: none; }
   color: var(--accent-hover); font: inherit; font-size: 14px; font-weight: 750; cursor: pointer;
 }
 .brief-starter:hover { background: var(--surface-raised); }
+
+.site-header { box-shadow: inset 0 -1px #939cca24, 0 6px 22px #0808260d; }
+.site-header :is(.theme-toggle, .menu-toggle, .header-contact),
+.button.button-primary {
+  background-image: linear-gradient(155deg, #ffffff17, transparent 52%, #1712330d);
+  box-shadow: inset 0 1px #ffffff42, inset 0 -1px #15172a26;
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :root .site-header {
+    background: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root .site-header { background: var(--background); }
+}

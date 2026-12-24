@@ -1,4 +1,5 @@
 """Keep the published Product Lab in sync with its source catalogue."""
+import json
 import re
 import unittest
 
@@ -7,6 +8,19 @@ from services import SERVICES
 
 
 class ProductCatalogueTest(unittest.TestCase):
+    def test_homepage_structured_graph_matches_canonical_and_is_not_inherited(self):
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        canonical = re.search(r'rel="canonical" href="([^"]+)"', home)[1]
+        block = re.search(r'<script id="homepage-structured-data" type="application/ld\+json">(.*?)</script>', home, re.S)
+        graph = json.loads(block[1])["@graph"]
+        person, website = graph
+        self.assertEqual((person["@type"], website["@type"]), ("Person", "WebSite"))
+        self.assertEqual(person["url"], canonical)
+        self.assertEqual(website["url"], canonical)
+        self.assertEqual(website["publisher"]["@id"], person["@id"])
+        for slug in ("product-tender-hunter", "resume", "contacts"):
+            self.assertNotIn('id="homepage-structured-data"', render_page(slug, "Title", "Description", ""))
+
     def test_shared_footer_is_consistent_and_links_resolve(self):
         footer = fragment("<footer", "</footer>") + "</footer>"
         self.assertIn('class="site-footer footer-editorial"', footer)

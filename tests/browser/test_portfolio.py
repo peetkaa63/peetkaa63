@@ -400,6 +400,22 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 self.page.locator('.product-context .button').click()
                 expect(self.page.locator('#brief-example')).to_have_value(slug)
 
+    def test_flagship_brief_links_preserve_example_and_format(self):
+        self.page.set_viewport_size({'width': 390, 'height': 850})
+        for card, fmt, example, name in (
+            ('meet', 'mini-apps', 'studmeet', 'StudMeet'),
+            ('clean', 'mini-apps', 'chistivo', 'Чистиво'),
+            ('tender', 'web', 'tender-hunter', 'Tender Hunter'),
+        ):
+            with self.subTest(card=card):
+                self.visit()
+                self.page.locator(f'.flagship-{card} .flagship-actions a').last.click()
+                expect(self.page.locator('#brief-type')).to_have_value(fmt)
+                expect(self.page.locator('#brief-example')).to_have_value(example)
+                expect(self.page.locator('#brief-progress')).to_contain_text('Заполнено полей: 2 из')
+                self.assertIn(f'Пример проекта: {name}', self.page.locator('#brief-message').input_value())
+                self.assert_no_overflow()
+
     def test_optional_task_starters_preserve_edits(self):
         for path in ('index.html', 'brief.html'):
             self.visit(path + '?example=chistivo#project-brief')

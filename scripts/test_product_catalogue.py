@@ -135,6 +135,23 @@ class ProductCatalogueTest(unittest.TestCase):
             for slug, name, *_ in PRODUCTS:
                 self.assertIn(f'<option value="{slug}">{name}</option>', selector)
 
+    def test_flagship_brief_links_preserve_example_and_format(self):
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        brief_examples = []
+        for path in ("index.html", "brief.html"):
+            page = (DOCS / path).read_text(encoding="utf-8")
+            selector = page.split('id="brief-example"', 1)[1].split("</select>", 1)[0]
+            brief_examples.append(selector)
+        for card, fmt, example, name in (
+                ("meet", "mini-apps", "studmeet", "StudMeet"),
+                ("clean", "mini-apps", "chistivo", "Чистиво"),
+                ("tender", "web", "tender-hunter", "Tender Hunter")):
+            with self.subTest(card=card):
+                section = home.split(f'class="flagship-card flagship-{card}"', 1)[1].split("</article>", 1)[0]
+                self.assertIn(f'href="./brief.html?format={fmt}&amp;example={example}#project-brief"', section)
+                for selector in brief_examples:
+                    self.assertIn(f'<option value="{example}">{name}</option>', selector)
+
     def test_case_pages_match_generator_and_link_back(self):
         self.assertEqual(set(PRODUCT_CASES), {row[0] for row in PRODUCTS})
         for row in PRODUCTS:

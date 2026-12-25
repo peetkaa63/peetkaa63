@@ -1,4 +1,5 @@
 """Keep the published Product Lab in sync with its source catalogue."""
+import json
 import re
 import unittest
 
@@ -7,6 +8,19 @@ from services import SERVICES
 
 
 class ProductCatalogueTest(unittest.TestCase):
+    def test_homepage_structured_graph_matches_canonical_and_is_not_inherited(self):
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        canonical = re.search(r'rel="canonical" href="([^"]+)"', home)[1]
+        block = re.search(r'<script id="homepage-structured-data" type="application/ld\+json">(.*?)</script>', home, re.S)
+        graph = json.loads(block[1])["@graph"]
+        person, website = graph
+        self.assertEqual((person["@type"], website["@type"]), ("Person", "WebSite"))
+        self.assertEqual(person["url"], canonical)
+        self.assertEqual(website["url"], canonical)
+        self.assertEqual(website["publisher"]["@id"], person["@id"])
+        for slug in ("product-tender-hunter", "resume", "contacts"):
+            self.assertNotIn('id="homepage-structured-data"', render_page(slug, "Title", "Description", ""))
+
     def test_shared_footer_is_consistent_and_links_resolve(self):
         footer = fragment("<footer", "</footer>") + "</footer>"
         self.assertIn('class="site-footer footer-editorial"', footer)
@@ -134,6 +148,23 @@ class ProductCatalogueTest(unittest.TestCase):
             selector = page.split('id="brief-example"', 1)[1].split("</select>", 1)[0]
             for slug, name, *_ in PRODUCTS:
                 self.assertIn(f'<option value="{slug}">{name}</option>', selector)
+
+    def test_flagship_brief_links_preserve_example_and_format(self):
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        brief_examples = []
+        for path in ("index.html", "brief.html"):
+            page = (DOCS / path).read_text(encoding="utf-8")
+            selector = page.split('id="brief-example"', 1)[1].split("</select>", 1)[0]
+            brief_examples.append(selector)
+        for card, fmt, example, name in (
+                ("meet", "mini-apps", "studmeet", "StudMeet"),
+                ("clean", "mini-apps", "chistivo", "Чистиво"),
+                ("tender", "web", "tender-hunter", "Tender Hunter")):
+            with self.subTest(card=card):
+                section = home.split(f'class="flagship-card flagship-{card}"', 1)[1].split("</article>", 1)[0]
+                self.assertIn(f'href="./brief.html?format={fmt}&amp;example={example}#project-brief"', section)
+                for selector in brief_examples:
+                    self.assertIn(f'<option value="{example}">{name}</option>', selector)
 
     def test_case_pages_match_generator_and_link_back(self):
         self.assertEqual(set(PRODUCT_CASES), {row[0] for row in PRODUCTS})

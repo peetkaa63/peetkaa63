@@ -18,6 +18,8 @@ def fragment(start, end):
 
 def render_page(slug, title, description, body, *, gallery=False):
     header = HOME[:HOME.index('<main')]
+    # The homepage graph describes the site root, not generated standalone pages.
+    header = re.sub(r'  <script id="homepage-structured-data" type="application/ld\+json">.*?</script>\n', "", header, flags=re.S)
     header = header.replace('href="#top"', 'href="./index.html"').replace("в начало", "главная")
     for section in ("services", "projects", "about", "contact"):
         path = "contacts" if section == "contact" else section

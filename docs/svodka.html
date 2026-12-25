@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сводка — сравнить прайсы Excel | Пётр Кабанов</title>
+<meta name="description" content="Сводка сравнивает до пяти прайсов Excel по артикулам. Интерактивный пример показывает, как меняется стоимость закупки при выборе поставщика для каждой позиции.">
+<link rel="canonical" href="https://peetkaa63.github.io/peetkaa63/svodka.html">
+<meta name="theme-color" content="#101113">
+<script src="./assets/theme.js"></script>
+<link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/themes.css">
+<link rel="stylesheet" href="./assets/studio.css">
+<script src="./assets/main.js" defer></script>
+<style>
+#top{max-width:980px;margin:auto;padding:24px 5% 56px}
+#top header,#top .order{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#top header{padding-bottom:18px;border-bottom:1px solid var(--border)}
+#top strong{font-size:20px}
+#top h1{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.04em;margin:36px 0 16px}
+#top p{max-width:720px;color:var(--muted);margin:18px 0}
+#top section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(10px,3vw,30px);margin:26px 0}
+#top h2{font-size:20px;margin:0 0 16px}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:10px 3px;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child{text-align:left}
+.best{background:#e2f8eb;color:#096043;font-weight:700}
+input{width:76px;padding:10px 2px;font:inherit;text-align:center;border:1px solid var(--muted);border-radius:8px;color:var(--text);background:var(--surface)}
+output{display:block;font-size:22px;font-weight:bold;margin-top:18px}
+small{display:block;color:var(--muted);margin-top:12px}
+summary{cursor:pointer}
+@media(max-width:520px){table{font-size:13px}input{width:50px;height:44px}td,th{padding:8px 1px}#top header{font-size:14px;gap:4px}#top header strong{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="top">
+<header><strong>Сводка</strong><a href="./index.html">← Пётр Кабанов</a><button type="button" class="theme-toggle" hidden aria-label="Сменить тему">◐</button></header>
+<main>
+<h1>У кого дешевле купить<br>каждую позицию?</h1>
+<p>Сравните до пяти прайсов Excel на своём компьютере. «Сводка» найдёт минимальные цены по артикулам и единицам измерения и сохранит результат в XLSX.</p>
+<section>
+<h2>Пример закупки · измените количество</h2>
+<table>
+<thead><tr><th>Товар</th><th>Кол-во</th><th>Север</th><th>Восток</th></tr></thead>
+<tbody>
+<tr><th scope="row">Муфта, шт.</th><td><input aria-label="Муфты, штук" type="number" min="1" max="999" value="10" required></td><td class="best">125 ₽</td><td>140 ₽</td></tr>
+<tr><th scope="row">Труба, м</th><td><input aria-label="Труба, метров" type="number" min="1" max="999" value="5" required></td><td>120 ₽</td><td class="best">100 ₽</td></tr>
+</tbody>
+</table>
+<output aria-live="polite"></output>
+<small id="note"></small>
+</section>
+<div class="order"><strong>Ориентир для компании — 2 490 ₽</strong><a class="button button-primary" href="https://t.me/rove63?text=Здравствуйте%21%20Хочу%20обсудить%20пример%20Сводки.">Обсудить в Telegram →</a></div>
+<p>Версия 1.0 работает офлайн. В комплекте программа, инструкция и три шаблона. Для запуска нужен Chrome или Edge на компьютере.</p>
+<details><summary>Подойдут ли мои прайсы?</summary>
+<p>В XLSX нужны текстовый артикул, единица и цена в рублях. В заявке вместо цены укажите целое количество. До 10 000 строк на файл. Позиции без совпадений отмечаются для проверки. Сравнение по названиям, PDF и подбор аналогов не входят. НДС, остатки, упаковку и доставку проверяйте отдельно.</p></details>
+</main>
+</div>
+<footer class="site-footer footer-editorial">
+  <div class="container footer-inner">
+    <div class="footer-editorial-main">
+      <section class="footer-invitation" aria-labelledby="footer-invitation-title">
+        <p class="footer-eyebrow">Пётр Кабанов / разработка</p>
+        <h2 id="footer-invitation-title">Есть задача?<br>Обсудим<span>.</span></h2>
+        <p>От первого сообщения до работающего сервиса. Расскажите, что нужно создать или улучшить.</p>
+        <div class="footer-actions"><a class="button button-primary" href="https://t.me/rove63">Написать в Telegram <span aria-hidden="true">↗</span></a><a class="footer-brief-link" href="./brief.html#project-brief">Подготовить бриф <span aria-hidden="true">↗</span></a></div>
+      </section>
+      <nav class="footer-directory" aria-label="Разделы разработки"><p class="footer-eyebrow">Разработка</p><ul><li><a href="./services.html">Услуги</a></li><li><a href="./projects.html">Проекты и кейсы</a></li><li><a href="./products.html">Product Lab</a></li></ul></nav>
+      <nav class="footer-directory" aria-label="Разделы профиля"><p class="footer-eyebrow">Профиль</p><ul><li><a href="./about.html">Обо мне</a></li><li><a href="./resume.html">Резюме</a></li><li><a href="./notes.html">Технический блог</a></li><li><a href="./contacts.html">Контакты</a></li></ul></nav>
+    </div>
+    <div class="footer-editorial-bottom"><div class="footer-copyright"><a href="./index.html">© 2026 Пётр Кабанов</a><p>Москва / онлайн</p></div><div class="footer-links"><button class="motion-toggle" type="button" aria-pressed="false" hidden>Без анимации</button><a href="https://github.com/peetkaa63/peetkaa63" target="_blank" rel="noopener noreferrer">Код сайта <span aria-hidden="true">↗</span><span class="sr-only">, новая вкладка</span></a><a class="back-top" href="#top">Наверх <span aria-hidden="true">↑</span></a></div></div>
+  </div>
+</footer>
+<script>
+const fields = [...document.querySelectorAll("input")];
+const money = n => n.toLocaleString("ru-RU") + "\u00a0₽";
+function calculate() {
+  const valid = fields.every(field => field.validity.valid);
+  const [a,b] = fields.map(field => field.valueAsNumber);
+  const total = a*125 + b*100;
+  const single = Math.min(a*125+b*120,a*140+b*100);
+  document.querySelector("output").textContent = valid ?
+    "По лучшим ценам — "+money(total) : "Введите целые числа от 1 до 999";
+  document.getElementById("note").textContent = valid ?
+    "На "+money(single-total)+" дешевле, чем при покупке всего заказа у одного поставщика. Пример без доставки." : "";
+}
+document.addEventListener("input",calculate);
+calculate();
+</script>
+</body></html>

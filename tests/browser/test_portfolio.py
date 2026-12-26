@@ -75,6 +75,19 @@ class PortfolioBrowserChecks(unittest.TestCase):
         }''')
         self.assertEqual(violations, [], json.dumps(violations, ensure_ascii=False, indent=2))
 
+    def test_lab_opens_procurement_demo(self):
+        for width in (360, 1280):
+            self.page.set_viewport_size({'width': width, 'height': 850})
+            self.page.goto(self.base + 'products.html')
+            link = self.page.locator('nav[aria-label="Продукты"] a[href="./svodka.html"]')
+            self.assertEqual(link.count(), 1)
+            link.focus()
+            self.page.keyboard.press('Enter')
+            expect(self.page.locator('output')).to_contain_text('1 750')
+            self.page.locator('input').first.fill('2')
+            expect(self.page.locator('output')).to_contain_text('750')
+            self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+
     def test_accessibility_in_both_themes_and_dynamic_states(self):
         for width in (390, 1440):
             for path in PAGES:

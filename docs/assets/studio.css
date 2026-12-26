@@ -837,3 +837,28 @@ html.reduce-motion .footer-actions .button:hover { transform: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root .site-header { background: var(--background); }
 }
+
+/* Signature illustration stays outside the name and the location label. */
+.hero-editorial .hero-identity { position: relative; }
+.hero-editorial .hero-identity::after {
+  content: "";
+  position: absolute;
+  right: 2%;
+  bottom: 4%;
+  width: 21%;
+  height: 83%;
+  background: url(./knot.webp) center / contain no-repeat;
+  pointer-events: none;
+}
+.hero-editorial .hero-title { font-size: clamp(42px, 9.6vw, 134px); word-spacing: .055em; }
+.hero-editorial .hero-service-line { text-wrap: balance; }
+.hero-case-index #hero-proof-title { font-size: clamp(24px, 2.25vw, 34px); }
+.hero-case-index .hero-proof-link { padding-block: 12px; }
+@media (max-width: 520px) {
+  .hero-editorial .hero-title { font-size: 13.6vw; }
+  .hero-editorial .hero-identity::after { width: 32%; right: 0; height: 76%; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html:not(.reduce-motion) .hero-proof-arrow { transition: transform .2s ease-out; }
+  html:not(.reduce-motion) .hero-proof-link:is(:hover, :focus-visible) .hero-proof-arrow { transform: translate(3px,-3px); }
+}

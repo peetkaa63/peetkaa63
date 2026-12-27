@@ -222,7 +222,7 @@ def product_steps(slug):
     if len(labels) != 4 or len(descriptions) != 4 or not all(text.strip() for text in descriptions):
         raise ValueError(f"Invalid product flow: {slug}")
     return "".join(f'<li><span class="case-step-number" aria-hidden="true">{i:02}</span><div><strong>{escape(label)}</strong><p>{escape(description)}</p></div></li>'
-                   for i, (label, description) in enumerate(zip(labels, descriptions), 1))
+                   for i, (label, description) in enumerate(zip(labels, descriptions, strict=True), 1))
 
 
 def product_discovery(slug):
@@ -351,6 +351,7 @@ def product_case(row):
 def lab():
     links = "\n".join(f'<a href="#{escape(slug, quote=True)}">{escape(name)}</a>'
                       for slug, name, *_ in PRODUCTS)
+    links += '\n<a href="./svodka.html">Сводка · демо Excel ↗</a>'
     directory = '<nav class="route-links directory" aria-label="Продукты">' + links + '</nav>'
     cards = []
     for number, (slug, name, status, audience, scenario, architecture, service) in enumerate(PRODUCTS, 1):

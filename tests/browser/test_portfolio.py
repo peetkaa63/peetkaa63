@@ -577,7 +577,7 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 rows = self.page.locator('.project-directory-group li:visible')
                 expect(rows).to_have_count(11)
                 for term, count in (('STUDHUBMEET', 1), ('учёт', 1), ('учет', 1),
-                                    ('телеграм бот', 5), ('telegram mini app', 2),
+                                    ('телеграм бот', 5), ('telegram mini app', 2), ('MiniApp', 2), ('MiniApps', 2),
                                     ('no-match-123', 0)):
                     query.fill(term)
                     expect(rows).to_have_count(count)

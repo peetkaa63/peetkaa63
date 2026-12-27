@@ -371,7 +371,9 @@
     const empty = projectDirectory.querySelector('.project-search-empty');
     const groups = [...projectDirectory.querySelectorAll('.project-directory-group')];
     if (form && input && select && reset && status && empty && groups.length) {
-      const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g, 'е');
+      const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase('ru')
+        .replace(/ё/g, 'е')
+        .replace(/\bminiapps?\b/g, 'mini app');
       const entries = groups.map((group) => {
         const heading = group.querySelector('h4');
         const option = new Option(heading.textContent, heading.id);
@@ -549,11 +551,12 @@
     scrollPending = false;
     const root = document.documentElement;
     const distance = root.scrollHeight - root.clientHeight;
-    header?.style.setProperty('--reading-progress', distance > 0 ? String(Math.min(1, Math.max(0, window.scrollY / distance))) : '0');
+    const threshold = (header?.offsetHeight || 88) + 100;
     let current;
     sections.forEach((section) => {
-      if (section.getBoundingClientRect().top <= (header?.offsetHeight || 88) + 100) current = section.id;
+      if (section.getBoundingClientRect().top <= threshold) current = section.id;
     });
+    header?.style.setProperty('--reading-progress', distance > 0 ? String(Math.min(1, Math.max(0, window.scrollY / distance))) : '0');
     navLinks.forEach((link) => {
       // Page-level selection comes from generated HTML; section tracking must not erase it.
       if (link.getAttribute('aria-current') === 'page') return;

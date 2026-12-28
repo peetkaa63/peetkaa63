@@ -112,7 +112,7 @@
 .feature-options { min-width: 0; margin: 0; padding: 0; border: 0; }
 .feature-options legend { font-size: 15px; margin-bottom: 6px; }
 .feature-options label { display: inline-flex; gap: 7px; align-items: center; padding: 10px 12px 10px 0; cursor: pointer; }
-.feature-options input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.feature-options input { width: 24px; height: 24px; flex-shrink: 0; margin: 0; accent-color: var(--accent); }
 @media (max-width:760px) {
   .directory { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
   .directory a { display: flex; align-items: center; font-size: 12px; line-height: 1.4; padding: 10px; min-height: 48px; }
@@ -838,25 +838,46 @@ html.reduce-motion .footer-actions .button:hover { transform: none; }
   :root .site-header { background: var(--background); }
 }
 
-/* Signature illustration stays outside the name and the location label. */
-.hero-editorial .hero-identity { position: relative; }
-.hero-editorial .hero-identity::after {
-  content: "";
-  position: absolute;
-  right: 2%;
-  bottom: 4%;
-  width: 21%;
-  height: 83%;
-  background: url(./knot.webp) center / contain no-repeat;
-  pointer-events: none;
+/* Portrait and project index share the same reading order on narrow screens. */
+.hero.hero-commercial.hero-editorial {
+  display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+  gap:clamp(22px,3vw,44px) clamp(28px,5vw,68px);
+  align-items:center;
 }
-.hero-editorial .hero-title { font-size: clamp(42px, 9.6vw, 134px); word-spacing: .055em; }
-.hero-editorial .hero-service-line { text-wrap: balance; }
-.hero-case-index #hero-proof-title { font-size: clamp(24px, 2.25vw, 34px); }
-.hero-case-index .hero-proof-link { padding-block: 12px; }
-@media (max-width: 520px) {
-  .hero-editorial .hero-title { font-size: 13.6vw; }
-  .hero-editorial .hero-identity::after { width: 32%; right: 0; height: 76%; }
+.hero-editorial .hero-identity {grid-column:1;align-self:end;padding:0;border:0}
+.hero-editorial .hero-title {font-size:clamp(74px,8.35vw,126px);line-height:.96;letter-spacing:-.07em}
+.hero-editorial .hero-title>span {display:block}
+.hero-editorial .hero-portrait {
+  grid-column:2;grid-row:1/3;display:block;width:100%;height:auto;
+  border-radius:50% 50% 20px 20px;align-self:center;object-fit:cover;
+}
+.hero-editorial .hero-content {grid-column:1;align-self:start;min-width:0}
+.hero-editorial .hero-service-line {text-wrap:balance;font-size:clamp(25px,2.4vw,36px);line-height:1.13}
+.hero-editorial .hero-description {margin:16px 0 24px;line-height:1.55}
+.hero-editorial .hero-case-index {grid-column:1/-1;width:100%;max-width:none;border:0;border-top:1px solid var(--border);border-radius:0;background:none;box-shadow:none;padding:26px 0 0}
+.hero-case-index #hero-proof-title {font-size:clamp(24px,2.25vw,34px)}
+.hero-case-index .hero-proof-link {padding-block:14px}
+.hero-case-index .hero-proof-link:focus-visible {outline-offset:3px}
+@media(min-width:950px){
+  .hero-case-index .hero-proof-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .hero-case-index .hero-proof-list li{border-top:1px solid var(--border)}
+}
+@media(max-width:900px){
+  .hero.hero-commercial.hero-editorial {grid-template-columns:minmax(0,1fr) 33%;gap:24px 12px}
+  .hero-editorial .hero-portrait{grid-row:1;aspect-ratio:1;border-radius:50%}
+  .hero-editorial .hero-content{grid-column:1/-1}
+  .hero-editorial .hero-title{font-size:clamp(36px,11.8vw,86px)}
+  .hero-editorial .hero-meta{margin-bottom:14px;font-size:12px}
+  .hero-editorial .hero-meta p{font-size:clamp(10px,2.55vw,13px)}
+  .hero-editorial .hero-description{max-width:60ch}
+}
+@media(max-width:520px){
+  .hero-editorial .hero-meta{gap:4px}
+  .hero-editorial .hero-service-line{font-size:clamp(23px,6.6vw,32px)}
+  .hero-editorial .hero-description{margin:12px 0 20px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .hero-case-index .hero-proof-link:hover strong{color:var(--accent-hover)}
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   html:not(.reduce-motion) .hero-proof-arrow { transition: transform .2s ease-out; }

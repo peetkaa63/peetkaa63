@@ -270,7 +270,7 @@ class PortfolioBrowserChecks(unittest.TestCase):
         self.page.locator('.case-related a').click()
         expect(self.page).to_have_url(self.base + 'projects/testops-copilot.html')
         self.page.locator('.case-contact .button').click()
-        expect(self.page).to_have_url(self.base + 'index.html?format=automation#project-brief')
+        expect(self.page).to_have_url(self.base + 'brief.html?format=automation&example=testops#project-brief')
         expect(self.page.locator('.brief-builder')).to_be_visible()
         expect(self.page.locator('#brief-type')).to_have_value('automation')
 
@@ -435,7 +435,7 @@ class PortfolioBrowserChecks(unittest.TestCase):
             goal = self.page.locator('#brief-goal')
             action = self.page.locator('.brief-starter')
             example = self.page.locator('#brief-example')
-            for slug in ('chistivo', 'support', 'vexlo', 'zadly', 'studhub-editor', 'tender-hunter'):
+            for slug in ('studmeet', 'predlozhka', 'testops', 'chistivo', 'support', 'vexlo', 'zadly', 'studhub-editor', 'tender-hunter'):
                 example.select_option(slug)
                 expect(goal).to_have_value('')
                 action.click()
@@ -826,9 +826,11 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 expect(self.page.locator('h1')).to_be_visible()
                 self.page.locator('.case-related a').click()
                 self.page.locator('.case-contact .button').click()
-                expect(self.page).to_have_url(self.base + 'index.html?format=bot#project-brief')
+                fmt = 'mini-apps' if key == 'studmeet' else 'bot'
+                expect(self.page).to_have_url(self.base + f'brief.html?format={fmt}&example={key}#project-brief')
+                expect(self.page.locator('#brief-example')).to_have_value(key)
                 expect(self.page.locator('.brief-builder')).to_be_visible()
-                expect(self.page.locator('#brief-type')).to_have_value('bot')
+                expect(self.page.locator('#brief-type')).to_have_value(fmt)
 
     def test_telegram_case_navigation_without_javascript(self):
         context = self.browser.new_context(java_script_enabled=False, viewport={'width': 320, 'height': 900}, reduced_motion='reduce')

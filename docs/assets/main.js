@@ -281,6 +281,12 @@
       starter.hidden = !inserted && (task.value !== '' || !Object.hasOwn(starters, example.value));
       starter.textContent = inserted ? 'Отменить вставку' : 'Вставить пример задачи';
     };
+    // Only follow the selected case while the inserted text is still untouched.
+    example?.addEventListener('change', () => {
+      if (!inserted || task.value !== inserted) return;
+      inserted = Object.hasOwn(starters, example.value) ? starters[example.value] : '';
+      task.value = inserted;
+    });
     starter.addEventListener('click', () => {
       syncStarter();
       if (starter.hidden) return;

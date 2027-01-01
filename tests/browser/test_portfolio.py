@@ -413,6 +413,40 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 self.page.locator('.product-context .button').click()
                 expect(self.page.locator('#brief-example')).to_have_value(slug)
 
+    def test_scenario_to_local_draft_by_keyboard(self):
+        for width in (390, 1440):
+            self.page.set_viewport_size({'width': width, 'height': 850})
+            for index, (key, fmt, term) in enumerate((
+                ('svodka', 'automation', 'прайсы'),
+                ('learn', 'api', 'Преподаватель'),
+                ('testops', 'automation', 'генерацию'),
+            )):
+                with self.subTest(width=width, key=key):
+                    self.page.goto(self.base + ('projects.html' if width == 390 else 'index.html'))
+                    self.page.locator('.scenario-links a').nth(index).press('Enter')
+                    expect(self.page.locator('#scenario')).to_be_in_viewport()
+                    if key == 'svodka':
+                        self.page.locator('input').first.fill('2')
+                        expect(self.page.locator('output')).to_contain_text('750')
+                        expect(self.page.locator('#note')).to_contain_text('30')
+                    else:
+                        for summary in self.page.locator('#scenario summary').all():
+                            summary.press('Space')
+                            expect(summary.locator('..').locator('p')).to_be_visible()
+                        expect(self.page.locator('.scenario-actions .text-link')).to_have_attribute('href', '../resume.html')
+                    self.assert_no_overflow()
+                    self.page.locator('main a[href*="example="]').first.press('Enter')
+                    expect(self.page.locator('#brief-type')).to_have_value(fmt)
+                    expect(self.page.locator('#brief-example')).to_have_value(key)
+                    self.page.locator('.brief-starter').press('Enter')
+                    expect(self.page.locator('#brief-goal')).to_be_focused()
+                    draft = self.page.locator('#brief-message').input_value()
+                    self.assertIn(term, draft)
+                    with self.page.expect_download() as downloaded:
+                        self.page.locator('.brief-download').press('Enter')
+                    self.assertEqual(downloaded.value.path().read_text(encoding='utf-8'), draft)
+                    self.assert_no_overflow()
+
     def test_flagship_brief_links_preserve_example_and_format(self):
         self.page.set_viewport_size({'width': 390, 'height': 850})
         for card, fmt, example, name in (
@@ -448,7 +482,7 @@ class PortfolioBrowserChecks(unittest.TestCase):
             previous = goal.input_value()
             example.select_option('testops')
             self.assertNotEqual(goal.input_value(), previous)
-            self.assertIn('упавших тестов', goal.input_value())
+            self.assertIn('генерацию тестов', goal.input_value())
             draft = self.page.locator('#brief-message').input_value()
             self.assertIn(goal.input_value(), draft)
             self.assertNotIn(previous, draft)

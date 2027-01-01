@@ -709,3 +709,9 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 
 /* Focused brief fields remain clear of the sticky header on short screens. */
 .brief-field :is(input, textarea, select) { scroll-margin-block: 100px 20px; }
+
+.scenario-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px; margin-bottom: 28px; }
+.scenario-links a { position: relative; padding: 18px 38px 18px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); font-size: 15px; font-weight: 650; }
+.scenario-links small { display: block; margin-bottom: 6px; color: var(--muted); font-weight: 500; }
+.scenario-links a::after { content: '→'; position: absolute; top: 16px; right: 16px; }
+.scenario-links a:hover { background: var(--surface-raised); border-color: var(--accent); }

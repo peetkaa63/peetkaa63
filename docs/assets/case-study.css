@@ -135,3 +135,14 @@
   .case-contact h2 { font-size: 27px; }
   .case-contact .button { width: 100%; padding-inline: 18px; font-size: 12px; }
 }
+
+.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr)); gap: clamp(18px, 4vw, 64px); padding: clamp(18px, 3vw, 42px); margin-top: 32px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.scenario h2 { margin: 14px 0; font-size: clamp(25px, 3vw, 38px); line-height: 1.15; letter-spacing: -.04em; }
+.scenario p:not(.eyebrow) { margin-bottom: 10px; font-size: 15px; line-height: 1.65; color: var(--muted); overflow-wrap: anywhere; }
+.scenario details { border-bottom: 1px solid var(--border); }
+.scenario summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; cursor: pointer; font-weight: 650; }
+.scenario summary::after { content: '+'; font-size: 22px; }
+.scenario details[open] summary::after { content: '−'; }
+.scenario summary:focus-visible { outline: 3px solid var(--accent-hover); outline-offset: 3px; }
+.scenario-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; }
+.scenario details p { padding-top: 10px; }

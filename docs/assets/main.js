@@ -156,6 +156,32 @@
     if (event.key === 'portfolio-reduced-motion' || event.key === null) restoreMotionPreference();
   });
 
+  const share = document.querySelector('.case-share');
+  if (share) {
+    const url = document.querySelector('link[rel="canonical"]').href + '#scenario';
+    const native = share.querySelector('.button');
+    const manual = share.querySelector('#share-url');
+    const feedback = share.querySelector('[role="status"]');
+    share.querySelector('[data-copy]').dataset.copy = url;
+    manual.value = url;
+    manual.hidden = Boolean(window.isSecureContext && navigator.clipboard?.writeText);
+    if (navigator.share) {
+      native.hidden = false;
+      native.addEventListener('click', async () => {
+        feedback.textContent = '';
+        try {
+          await navigator.share({ title: document.title, url });
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          feedback.textContent = 'Не удалось поделиться. Скопируйте ссылку вручную.';
+          manual.hidden = false;
+          manual.focus();
+          manual.select();
+        }
+      });
+    }
+  }
+
   if (window.isSecureContext && navigator.clipboard?.writeText) {
     const copyButtons = [...document.querySelectorAll('[data-copy]')];
     let copyPending = false;
@@ -184,6 +210,7 @@
             ? 'Скопируйте имя вручную: @rove63'
             : 'Копирование недоступно. Используйте пункты выше как шаблон.');
           const fallback = document.getElementById(copyButton.dataset.copyFallback);
+          if (fallback) fallback.hidden = false;
           fallback?.focus();
           fallback?.select();
         } finally {

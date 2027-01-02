@@ -413,6 +413,66 @@ class PortfolioBrowserChecks(unittest.TestCase):
                 self.page.locator('.product-context .button').click()
                 expect(self.page.locator('#brief-example')).to_have_value(slug)
 
+    def test_case_sharing(self):
+        self.page.add_init_script('''
+            Object.defineProperty(navigator, 'share', {value: async data => {
+                if (window.failure) throw new DOMException('Unavailable', window.failure);
+                window.shared = data;
+            }});
+            Object.defineProperty(navigator, 'clipboard', {value: {writeText: async text => {
+                if (window.failure) throw new Error('Denied');
+                window.copied = text;
+            }}});
+        ''')
+        root = 'https://peetkaa63.github.io/peetkaa63/'
+        for width in (390, 1440):
+            self.page.set_viewport_size({'width': width, 'height': 850})
+            for path in ('svodka.html', 'projects/commit-to-learn.html', 'projects/testops-copilot.html'):
+                with self.subTest(path=path, width=width):
+                    self.page.goto(self.base + path + '?ref=test#scenario')
+                    expect(self.page.locator('#scenario')).to_be_in_viewport()
+                    url = root + path
+                    expect(self.page.locator('link[rel=canonical]')).to_have_attribute('href', url)
+                    for key, value in {
+                        'url': url, 'image': root + f'assets/social-{Path(path).stem}.png',
+                        'image:width': '1200', 'image:height': '630',
+                    }.items():
+                        expect(self.page.locator(f'meta[property="og:{key}"]')).to_have_attribute('content', value)
+                    share = self.page.get_by_role('button', name='Поделиться кейсом')
+                    share.press('Enter')
+                    self.assertEqual(self.page.evaluate('window.shared'), {
+                        'url': url + '#scenario', 'title': self.page.title(),
+                    })
+                    copy = self.page.get_by_role('button', name='Скопировать ссылку')
+                    copy.press('Space')
+                    expect(self.page.locator('#share-status')).to_contain_text('скопирована')
+                    self.assertEqual(self.page.evaluate('window.copied'), url + '#scenario')
+                    self.assert_no_overflow()
+                    self.assert_accessible()
+                    self.page.evaluate("window.failure = 'AbortError'")
+                    share.click()
+                    expect(self.page.locator('#share-status')).to_be_empty()
+                    manual = self.page.locator('#share-url')
+                    expect(manual).to_be_hidden()
+                    copy.click()
+                    expect(manual).to_be_focused()
+                    expect(manual).to_have_value(url + '#scenario')
+                    self.page.evaluate("window.failure = 'NotAllowedError'")
+                    share.press('Enter')
+                    expect(self.page.locator('#share-status')).to_contain_text('Не удалось поделиться')
+                    expect(manual).to_be_focused()
+                    self.assert_no_overflow()
+
+    def test_manual_case_link(self):
+        self.page.add_init_script('''
+            for (const key of ['share', 'clipboard'])
+                Object.defineProperty(navigator, key, {value: undefined});
+        ''')
+        self.page.goto(self.base + 'svodka.html#scenario')
+        expect(self.page.locator('.case-share button:visible')).to_have_count(0)
+        expect(self.page.get_by_role('textbox', name='Прямая ссылка на демо')).to_have_value(
+            'https://peetkaa63.github.io/peetkaa63/svodka.html#scenario')
+
     def test_scenario_to_local_draft_by_keyboard(self):
         for width in (390, 1440):
             self.page.set_viewport_size({'width': width, 'height': 850})

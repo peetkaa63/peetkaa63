@@ -7,13 +7,13 @@
   <meta name="description" content="TestOps Copilot — разбор командного AI/QA-проекта: путь запроса через FastAPI, фоновая генерация Celery, статусы задачи и хранение файлов тестов.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="TestOps Copilot — от запроса до тест-кейса · Пётр Кабанов">
-  <meta property="og:description" content="Как устроена фоновая генерация тестов: React, FastAPI, Celery и хранение результатов. Разбор со ссылками на исходники.">
+  <meta property="og:description" content="Демо по коду команды без вызова API. Сравните статусы успешной и неудачной генерации теста и откройте обработчик FastAPI.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://peetkaa63.github.io/peetkaa63/projects/testops-copilot.html">
-  <meta property="og:image" content="https://peetkaa63.github.io/peetkaa63/assets/social-profile.png">
+  <meta property="og:image" content="https://peetkaa63.github.io/peetkaa63/assets/social-testops-copilot.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Пётр Кабанов — веб-приложения, Telegram и Backend.">
+  <meta property="og:image:alt" content="TestOps Copilot · Демо · Пётр Кабанов">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://peetkaa63.github.io/peetkaa63/projects/testops-copilot.html">
   <link rel="sitemap" type="application/xml" href="../sitemap.xml">
@@ -71,6 +71,12 @@ return response.data</code></pre>
           <h2 id="scenario-title">Чем закончилась генерация?</h2>
           <p>TestOps Copilot · мой разбор кода команды. QA-инженер запросил тест и получил task_id со статусом pending. Выберите исход фоновой задачи.</p>
           <a class="text-link" href="https://github.com/savva643/TestOps-Copilot/blob/005db456da6225d6044f4d9a22c85c9ac68334c1/backend/core_agent_service/app/api/v1/endpoints/tasks.py#L206">Обработка статуса на GitHub →</a>
+          <div class="case-share screen-only">
+            <button type="button" class="button button-secondary" hidden>Поделиться кейсом</button>
+            <button type="button" class="text-link" data-copy data-feedback="share-status" data-success="Ссылка на демо скопирована." data-error="Скопируйте ссылку вручную." data-copy-fallback="share-url" hidden>Скопировать ссылку</button>
+            <span id="share-status" role="status"></span>
+            <textarea id="share-url" aria-label="Прямая ссылка на демо" readonly hidden></textarea>
+          </div>
         </div>
         <div>
           <details><summary>Тест готов</summary><p>Celery сообщает SUCCESS. В ответе API статус completed, прогресс 100% и результат в поле result. Сохранённые файлы запрашиваются отдельно.</p></details>

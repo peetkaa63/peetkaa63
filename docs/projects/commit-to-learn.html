@@ -7,13 +7,13 @@
   <meta name="description" content="Commit to Learn — разбор backend командной образовательной платформы: маршруты Express, права доступа и модель данных Prisma / PostgreSQL. Роль Петра — Backend Developer.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Commit to Learn — backend-разбор · Пётр Кабанов">
-  <meta property="og:description" content="Командный EdTech-проект: сценарии обучения, путь запроса и модель данных со ссылками на исходники.">
+  <meta property="og:description" content="Демо по коду команды без вызова API. Проверьте, кто может создать курс, и откройте проверку роли в Express.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://peetkaa63.github.io/peetkaa63/projects/commit-to-learn.html">
-  <meta property="og:image" content="https://peetkaa63.github.io/peetkaa63/assets/social-profile.png">
+  <meta property="og:image" content="https://peetkaa63.github.io/peetkaa63/assets/social-commit-to-learn.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Пётр Кабанов — веб-приложения, Telegram и Backend.">
+  <meta property="og:image:alt" content="Commit to Learn · Демо · Пётр Кабанов">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://peetkaa63.github.io/peetkaa63/projects/commit-to-learn.html">
   <link rel="sitemap" type="application/xml" href="../sitemap.xml">
@@ -73,6 +73,12 @@
           <h2 id="scenario-title">Кто может создать курс?</h2>
           <p>Commit to Learn · моя роль в команде — Backend Developer. Выберите, кто отправляет корректный запрос <code>POST /api/courses</code>.</p>
           <a class="text-link" href="https://github.com/savva643/pcbweb/blob/1131d863b4cdad217886f525ca6fbe192b75d0c6/backend/src/routes/courses.js#L86">Проверка роли на GitHub →</a>
+          <div class="case-share screen-only">
+            <button type="button" class="button button-secondary" hidden>Поделиться кейсом</button>
+            <button type="button" class="text-link" data-copy data-feedback="share-status" data-success="Ссылка на демо скопирована." data-error="Скопируйте ссылку вручную." data-copy-fallback="share-url" hidden>Скопировать ссылку</button>
+            <span id="share-status" role="status"></span>
+            <textarea id="share-url" aria-label="Прямая ссылка на демо" readonly hidden></textarea>
+          </div>
         </div>
         <div>
           <details><summary>Преподаватель</summary><p>Проверка роли TEACHER пройдена. При успешной записи через Prisma сервер связывает курс с преподавателем и возвращает HTTP 201.</p></details>
